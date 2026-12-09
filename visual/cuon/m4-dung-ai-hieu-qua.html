@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M4 · Dùng AI hiệu quả · Đào tạo AI cơ bản · Learn to Leap</title>
+<title>M4 · Dùng AI hiệu&nbsp;quả · Đào tạo AI cơ bản · Learn to Leap</title>
 <link rel="icon" href="../assets/logo-ltl-gon.png">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +60,8 @@
 .o-noi { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 3vw, 48px); align-items: center; min-height: 300px; }
 .o-noi .cot p { margin: 0; }
 .o-noi .tieu-vua { margin: 0; }
-.kep { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--muc); border-radius: 10px; padding: 4px 10px; font: 700 14px var(--font); }
+.kep { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--muc); border-radius: 10px; padding: 4px 10px; font: 700 14px var(--font); white-space: nowrap; }
+p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margin-top: 6px; }  /* tệp đính kèm xuống dòng riêng, không bị coi là chữ thừa cuối câu */
 .kep::before { content: ""; width: 12px; height: 15px; border-radius: 2px 5px 2px 2px; background: var(--xanh); }
 .du-an { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 18px; display: grid; gap: 12px; }
 .du-an-ten { margin: 0; font: 800 17px var(--font); }
@@ -110,6 +111,7 @@
 .doc-xuong h3 { font-size: clamp(20px, 1.8vw, 26px); }
 .tin-cay { justify-self: start; font: 700 13px var(--font); background: rgba(255, 255, 255, .75); border-radius: 99px; padding: 3px 11px; }
 .kiem-ngoai { margin-top: clamp(32px, 4vw, 56px); }
+.nen-tang { margin-top: clamp(28px, 3vw, 40px); } .nen-tang .tieu-vua { margin: 0 8px 0 0; }
 
 /* 4.2 · tự làm skill: file SKILL.md */
 .tep-md { background: #fff; border: 2.5px solid var(--muc); border-radius: 22px; overflow: hidden; }
@@ -225,7 +227,7 @@
   .bac.doc-xuong > * { min-height: 0; }
 }
 @media (max-width: 600px) {
-  .cap { grid-template-columns: 1fr; } .cap .mui { rotate: 90deg; justify-self: center; line-height: 1; }
+  .cap { grid-template-columns: 1fr; } .cap .mui { rotate: 90deg; justify-self: center; line-height: 1.3; }
   .cap-dia, .du-an-trong, .muc-kiem { grid-template-columns: 1fr; }
   .o-drive, .o-nho { grid-template-columns: 1fr; justify-items: center; }
 }
@@ -242,10 +244,10 @@
     <nav aria-label="Các chương">
       <a href="#source">Quản trị source</a>
       <a href="#skill">Skill</a>
-      <a href="#giao-viec">Giao việc</a>
+      <a href="#giao-viec">Giao&nbsp;việc</a>
       <a href="#mang-ve">Mang về</a>
     </nav>
-    <span class="phai">M4 · Dùng AI hiệu quả</span>
+    <span class="phai">M4 · Dùng AI hiệu&nbsp;quả</span>
   </div>
   <div class="tien-trinh" aria-hidden="true"></div>
 </header>
@@ -257,16 +259,16 @@
   <div class="khung hai trai-rong">
     <div>
       <p class="chuong"><b>M4</b> Đào tạo AI cơ bản</p>
-      <h1 class="khong-lo"><span aria-hidden="true">Dùng <span class="chen"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span> AI<br>hiệu quả</span><span class="an-di">Dùng AI hiệu quả</span></h1>
-      <p class="tom">Ở M1, ba trên bốn yếu tố của kết quả nằm trong tay bạn. M4 chỉ cách làm tốt cả ba: ngữ cảnh, giao việc, kiểm duyệt.</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Dùng <span class="chen"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span> AI<br>hiệu&nbsp;quả</span><span class="an-di">Dùng AI hiệu&nbsp;quả</span></h1>
+      <p class="tom">Ở M1, ba trên bốn yếu tố của kết&nbsp;quả nằm trong tay bạn. M4 chỉ cách làm tốt cả ba: ngữ cảnh, giao&nbsp;việc, kiểm duyệt.</p>
       <a class="nut" href="#source">Bắt đầu <span aria-hidden="true">↓</span></a>
     </div>
     <div class="san-khau">
-      <p class="loi" data-hien><small>Líp</small>Đưa mình tài liệu chuẩn, giao việc rõ, mình sẽ làm đúng ý bạn hơn.</p>
+      <p class="loi" data-hien><small>Líp</small>Đưa mình tài&nbsp;liệu chuẩn, giao&nbsp;việc rõ, mình sẽ làm đúng ý bạn hơn.</p>
       <div class="ms lon troi" data-ms="lip" data-vay></div>
       <ul class="ba-yt">
         <li><div class="ms troi" data-ms="ngu-canh"></div>Ngữ cảnh<small>4.1 · 4.2</small></li>
-        <li><div class="ms troi" data-ms="giao-viec" data-mood="vui"></div>Giao việc<small>4.3</small></li>
+        <li><div class="ms troi" data-ms="giao-viec" data-mood="vui"></div>Giao&nbsp;việc<small>4.3</small></li>
         <li><div class="ms troi" data-ms="kiem-duyet"></div>Kiểm duyệt<small>4.3</small></li>
       </ul>
     </div>
@@ -279,7 +281,7 @@
     <div class="dau-canh">
       <p class="chuong"><b>4.1</b> Quản trị source</p>
       <h2 class="tieu-de">Source là gì</h2>
-      <p class="ke-chuyen" data-chu>Source là tài liệu, dữ liệu bạn đặt lên bàn cho Líp. Có source, Líp biết điều LtL biết.</p>
+      <p class="ke-chuyen" data-chu>Source là tài&nbsp;liệu, dữ&nbsp;liệu bạn đặt lên bàn cho Líp. Có source, Líp biết điều LtL biết.</p>
     </div>
     <div class="truyen">
       <div class="tranh" data-hien>
@@ -287,24 +289,24 @@
           <div class="ms" data-ms="lip" data-mood="lo" style="--co:120px"></div>
           <div class="ban-nho"></div>
         </div>
-        <p><b>Không có source</b>Líp chỉ có kiến thức chung. Bảng giá, quy trình, khách hàng của LtL thì Líp không biết.</p>
+        <p><b>Không có source</b>Líp chỉ có kiến thức chung. Bảng giá, quy&nbsp;trình, khách hàng của LtL thì Líp không biết.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true">
           <div class="ms" data-ms="lip" data-mood="vui" style="--co:120px"></div>
           <div class="ban-nho"><span class="giay-to" style="--r:-4deg">Hồ sơ năng lực</span><span class="giay-to" style="--r:3deg">Bộ nhận diện</span><span class="giay-to" style="--r:-2deg">Bài mẫu tốt</span></div>
         </div>
-        <p><b>Source chuẩn</b>Líp dựa vào tài liệu gốc, bớt tự lấp chỗ trống. Cả đội dùng chung một bộ, kết quả cùng chuẩn.</p>
+        <p><b>Source chuẩn</b>Líp dựa vào tài&nbsp;liệu gốc, bớt tự lấp chỗ trống. Cả đội dùng chung một bộ, kết&nbsp;quả cùng chuẩn.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true">
           <div class="ms" data-ms="lip" style="--co:120px"></div>
           <div class="ban-nho"><span class="giay-to nham" style="--r:-4deg">Bảng giá tháng 3</span><span class="giay-to" style="--r:3deg">Bảng giá tháng 6</span><span class="giay-to" style="--r:-2deg">Bảng giá tháng 9</span></div>
         </div>
-        <p><b>Source lộn xộn</b>Ba bản bảng giá, không ghi bản nào đang dùng. Líp có thể lấy nhầm bản tháng 3.</p>
+        <p><b>Source lộn xộn</b>Ba bản bảng giá, không ghi bản nào đang&nbsp;dùng. Líp có thể lấy nhầm bản tháng 3.</p>
       </div>
     </div>
-    <p class="chot">Rác vào, rác ra: tài liệu sai, cũ thì kết quả cũng sai, cũ, <mark>mà vẫn trình bày rất thuyết phục</mark>.</p>
+    <p class="chot">Rác vào, rác ra: tài&nbsp;liệu sai, cũ thì kết&nbsp;quả cũng sai, cũ, <mark>mà vẫn trình bày rất thuyết phục</mark>.</p>
   </div>
 </section>
 
@@ -313,16 +315,16 @@
   <div class="khung">
     <div class="dau-canh">
       <h2 class="tieu-de">Bảy loại source</h2>
-      <p class="dan">Mỗi loại là một tập hồ sơ Líp cần. Bài mẫu tốt hay bị bỏ qua nhất, mà lại hiệu quả nhất.</p>
+      <p class="dan">Mỗi loại là một tập hồ sơ Líp cần. Bài mẫu tốt hay bị bỏ qua nhất, mà lại hiệu&nbsp;quả nhất.</p>
     </div>
     <div class="ho-so" data-hien>
       <div class="tap" style="--c:var(--tia)"><h3>Tri thức nền</h3><p>Công ty, sản phẩm, giải pháp.</p><span class="vd">Hồ sơ năng lực</span></div>
-      <div class="tap" style="--c:var(--xanh)"><h3>Quy trình, quy định</h3><p>Cách công ty làm việc.</p><span class="vd">Quy trình triển khai, bàn giao</span></div>
-      <div class="tap" style="--c:var(--vang)"><h3>Mẫu biểu</h3><p>Khung chuẩn của văn bản.</p><span class="vd">Mẫu hợp đồng, biên bản</span></div>
-      <div class="tap" style="--c:var(--chanh)"><h3>Dữ liệu</h3><p>Dạng bảng, cập nhật thường xuyên.</p><span class="vd">Bảng giá, danh mục thiết bị</span></div>
-      <div class="tap" style="--c:var(--cam)"><h3>Căn cứ pháp lý</h3><p>Văn bản pháp luật liên quan.</p><span class="vd">Thông tư, nghị quyết</span></div>
-      <div class="tap" style="--c:var(--hong)"><h3>Bài mẫu tốt</h3><p>Sản phẩm chất lượng đã làm.</p><span class="vd">Bài đăng có tương tác tốt</span><span class="dan-nhan den">Hiệu quả nhất</span></div>
-      <div class="tap" style="--c:var(--la)"><h3>Bộ nhận diện</h3><p>Quy chuẩn hình ảnh, giọng văn.</p><span class="vd">Logo, màu, font, cách xưng hô</span></div>
+      <div class="tap" style="--c:var(--xanh)"><h3>Quy&nbsp;trình, quy định</h3><p>Cách công ty làm&nbsp;việc.</p><span class="vd">Quy&nbsp;trình triển khai, bàn giao</span></div>
+      <div class="tap" style="--c:var(--vang)"><h3>Mẫu biểu</h3><p>Khung chuẩn của văn&nbsp;bản.</p><span class="vd">Mẫu hợp đồng, biên bản</span></div>
+      <div class="tap" style="--c:var(--chanh)"><h3>Dữ&nbsp;liệu</h3><p>Dạng bảng, cập&nbsp;nhật thường xuyên.</p><span class="vd">Bảng giá, danh mục thiết bị</span></div>
+      <div class="tap" style="--c:var(--cam)"><h3>Căn cứ pháp lý</h3><p>Văn&nbsp;bản pháp luật liên quan.</p><span class="vd">Thông tư, nghị quyết</span></div>
+      <div class="tap" style="--c:var(--hong)"><h3>Bài mẫu tốt</h3><p>Sản phẩm chất&nbsp;lượng đã làm.</p><span class="vd">Bài đăng có tương tác tốt</span><span class="dan-nhan den">Hiệu&nbsp;quả nhất</span></div>
+      <div class="tap" style="--c:var(--la)"><h3>Bộ nhận diện</h3><p>Quy chuẩn hình&nbsp;ảnh, giọng văn.</p><span class="vd">Logo, màu, font, cách xưng hô</span></div>
       <div class="o-lip"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Một bài mẫu tốt giúp mình hiểu “thế nào là đạt” nhanh hơn mọi lời mô tả.</p></div>
     </div>
   </div>
@@ -332,7 +334,7 @@
 <section class="nen-hong" id="nguyen-tac">
   <div class="khung">
     <div class="dau-canh">
-      <h2 class="tieu-de">Bảy nguyên tắc giữ source</h2>
+      <h2 class="tieu-de">Bảy nguyên&nbsp;tắc giữ source</h2>
       <p class="dan">Tên rõ, một bản chuẩn, có người trông. Người tìm nhanh, Líp cũng tìm đúng.</p>
     </div>
     <div class="hai">
@@ -345,7 +347,7 @@
             <li>bảng giá mới nhất.xlsx</li>
             <li class="anh">scan_0012.jpg</li>
           </ul>
-          <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Bản nào đang dùng?</p></div>
+          <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Bản nào đang&nbsp;dùng?</p></div>
         </div>
         <div class="o-dia sau" data-hien>
           <p class="thanh">Sau</p>
@@ -360,12 +362,12 @@
       </div>
       <ol class="so-tron" data-hien>
         <li style="--c:var(--vang)"><span><b>Một bản chuẩn duy nhất.</b> Không để “final”, “final 2” cùng tồn tại.</span></li>
-        <li style="--c:var(--chanh)"><span><b>Có phiên bản, ngày cập nhật.</b> Bản cũ chuyển vào lưu trữ.</span></li>
-        <li style="--c:var(--xanh)"><span><b>Định dạng AI đọc tốt.</b> Văn bản có tiêu đề, bảng có tên cột. Tránh ảnh chụp, bản scan, ô gộp.</span></li>
-        <li style="--c:var(--tia)"><span><b>Tên file rõ, nhất quán.</b> <code>[Phòng]_[Loại]_[Nội dung]_[Ngày]</code></span></li>
-        <li style="--c:var(--la)"><span><b>Thư mục rõ ràng.</b> Có thư mục riêng cho tài liệu chuẩn dùng chung.</span></li>
-        <li style="--c:var(--cam)"><span><b>Phân quyền.</b> Tài liệu chuẩn chỉ vài người được sửa.</span></li>
-        <li style="--c:var(--hong)"><span><b>Có người chịu trách nhiệm.</b> Mỗi bộ source một người cập nhật.</span></li>
+        <li style="--c:var(--chanh)"><span><b>Có phiên bản, ngày cập&nbsp;nhật.</b> Bản cũ chuyển vào lưu trữ.</span></li>
+        <li style="--c:var(--xanh)"><span><b>Định dạng AI đọc tốt.</b> Văn&nbsp;bản có tiêu đề, bảng có tên cột. Tránh ảnh chụp, bản scan, ô gộp.</span></li>
+        <li style="--c:var(--tia)"><span><b>Tên file rõ, nhất quán.</b> <code>[Phòng]_[Loại]_[Nội&nbsp;dung]_[Ngày]</code></span></li>
+        <li style="--c:var(--la)"><span><b>Thư mục rõ ràng.</b> Có thư mục riêng cho tài&nbsp;liệu chuẩn dùng chung.</span></li>
+        <li style="--c:var(--cam)"><span><b>Phân quyền.</b> Tài&nbsp;liệu chuẩn chỉ vài người được sửa.</span></li>
+        <li style="--c:var(--hong)"><span><b>Có người chịu trách nhiệm.</b> Mỗi bộ source một người cập&nbsp;nhật.</span></li>
       </ol>
     </div>
   </div>
@@ -391,7 +393,7 @@
       <div class="o-noi" data-o="dinh-kem" role="tabpanel" aria-label="Đính kèm">
         <div class="khung-chat">
           <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
-            <div class="bong"><small>Bạn</small><p><span class="kep">ghi-chu-cuoc-hop.docx</span></p><p>Tóm tắt giúp mình. Chỉ dựa vào tài liệu đính kèm; không có thì ghi “không có trong tài liệu”.</p></div>
+            <div class="bong"><small>Bạn</small><p><span class="kep">ghi-chu-cuoc-hop.docx</span></p><p>Tóm tắt giúp mình. Chỉ dựa vào tài&nbsp;liệu đính kèm; không có thì ghi “không có trong tài&nbsp;liệu”.</p></div>
           </div>
           <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Mình chỉ dùng file này. Sang hội thoại mới, bạn gửi lại nhé.</p></div>
         </div>
@@ -406,15 +408,15 @@
         <div class="du-an">
           <p class="du-an-ten">Project của một mảng việc</p>
           <div class="du-an-trong">
-            <div><b>Tài liệu</b><span class="giay-to">Hồ sơ năng lực</span><span class="giay-to">Bảng giá hiện hành</span><span class="giay-to">Bài mẫu tốt</span></div>
-            <div><b>Hướng dẫn</b><p class="ghi-chu">Luôn dùng số liệu trong tài liệu, không tự đưa số. Văn phong trang trọng.</p></div>
+            <div><b>Tài&nbsp;liệu</b><span class="giay-to">Hồ sơ năng lực</span><span class="giay-to">Bảng giá hiện hành</span><span class="giay-to">Bài mẫu tốt</span></div>
+            <div><b>Hướng dẫn</b><p class="ghi-chu">Luôn dùng số liệu trong tài&nbsp;liệu, không tự đưa số. Văn phong trang trọng.</p></div>
           </div>
           <div class="du-an-hoi"><span>Hội thoại 1</span><span>Hội thoại 2</span><span>Hội thoại 3</span></div>
         </div>
         <div class="cot">
           <h3 class="tieu-vua">Project</h3>
-          <p>Bộ tài liệu và hướng dẫn cố định, dùng chung cho mọi hội thoại trong đó. Mở hội thoại mới là giao việc luôn.</p>
-          <p class="nho">Có trong Claude, ChatGPT; Gemini gọi là Notebook.</p>
+          <p>Bộ tài&nbsp;liệu và hướng dẫn cố định, dùng chung cho mọi hội thoại trong đó. Mở hội thoại mới là giao&nbsp;việc luôn.</p>
+          <p class="nho">Có trong Claude, ChatGPT; Gemini&nbsp;Notebook có bản tương tự, gọi là Notebook.</p>
           <div class="dong-nhan"><span class="dan-nhan xanh">Dùng khi: một mảng việc thường xuyên</span></div>
         </div>
       </div>
@@ -432,8 +434,8 @@
         </div>
         <div class="cot">
           <h3 class="tieu-vua">Kết nối Drive</h3>
-          <p>Líp tự tìm và đọc tài liệu trên Drive khi cần. Tài liệu càng rõ, tên càng dễ hiểu, Líp càng tìm đúng đoạn cần dùng.</p>
-          <div class="dong-nhan"><span class="dan-nhan chanh">Dùng khi: tài liệu nhiều, hay thay đổi</span></div>
+          <p>Líp tự tìm và đọc tài&nbsp;liệu trên Drive khi cần. Tài&nbsp;liệu càng rõ, tên càng dễ hiểu, Líp càng tìm đúng đoạn cần dùng.</p>
+          <div class="dong-nhan"><span class="dan-nhan chanh">Dùng khi: tài&nbsp;liệu nhiều, hay thay đổi</span></div>
         </div>
       </div>
 
@@ -442,7 +444,7 @@
           <p class="tui-ten">skill/</p>
           <ul>
             <li class="bb"><b>SKILL.md</b><span>Hướng dẫn các bước</span></li>
-            <li><b>Mẫu, tài liệu</b><span>Source đi kèm nhiệm vụ</span></li>
+            <li><b>Mẫu, tài&nbsp;liệu</b><span>Source đi kèm nhiệm vụ</span></li>
           </ul>
         </div>
         <div class="cot">
@@ -466,7 +468,7 @@
         </div>
         <div class="cot">
           <h3 class="tieu-vua">File context</h3>
-          <p>Tài liệu ngắn tóm bối cảnh, quyết định đã chốt và trạng thái dự án. Đầu mỗi buổi đưa Líp đọc, Líp làm tiếp đúng chỗ đã dừng.</p>
+          <p>Tài&nbsp;liệu ngắn tóm bối cảnh, quyết định đã chốt và trạng thái dự án. Đầu mỗi buổi đưa Líp đọc, Líp làm tiếp đúng chỗ đã dừng.</p>
           <p class="nho">Khoá học này cũng được làm cùng AI qua nhiều buổi theo cách đó.</p>
           <div class="dong-nhan"><span class="dan-nhan tia">Dùng khi: dự án kéo dài nhiều buổi</span></div>
         </div>
@@ -483,8 +485,8 @@
         </div>
         <div class="cot">
           <h3 class="tieu-vua">Bộ nhớ của AI</h3>
-          <p>Một số công cụ tự ghi nhớ thông tin chung về bạn qua các hội thoại. Tiện, nhưng không thay được source chuẩn.</p>
-          <div class="dong-nhan"><span class="dan-nhan">Dùng cho: thông tin chung về bạn</span></div>
+          <p>Một số công&nbsp;cụ tự ghi nhớ thông&nbsp;tin chung về bạn qua các hội thoại. Tiện, nhưng không thay được source chuẩn.</p>
+          <div class="dong-nhan"><span class="dan-nhan">Dùng cho: thông&nbsp;tin chung về bạn</span></div>
         </div>
       </div>
     </div>
@@ -497,12 +499,12 @@
     <div class="cot">
       <p class="chuong"><b>4.2</b> Skill</p>
       <h2 class="tieu-de">Skill là gì</h2>
-      <p class="ke-chuyen" data-chu>Skill là gói năng lực đóng sẵn để Líp làm một loại việc đúng chuẩn: sổ tay quy trình viết cho AI.</p>
+      <p class="ke-chuyen" data-chu>Skill là gói năng lực đóng sẵn để Líp làm một loại việc đúng chuẩn: sổ tay quy&nbsp;trình viết cho AI.</p>
       <ul class="bon-tu">
-        <li style="--c:var(--tia)"><span><b>Prompt:</b> lời giao việc một lần.</span></li>
-        <li style="--c:var(--xanh)"><span><b>Project:</b> không gian làm việc cho một mảng việc.</span></li>
-        <li style="--c:var(--hong)"><span><b>Skill:</b> quy trình chuẩn cho một loại việc, dùng được ở mọi nơi.</span></li>
-        <li style="--c:var(--la)"><span><b>Plugin:</b> gói gồm nhiều skill, lệnh tắt và kết nối ứng dụng.</span></li>
+        <li style="--c:var(--tia)"><span><b>Prompt:</b> lời giao&nbsp;việc một lần.</span></li>
+        <li style="--c:var(--xanh)"><span><b>Project:</b> không gian làm&nbsp;việc cho một mảng việc.</span></li>
+        <li style="--c:var(--hong)"><span><b>Skill:</b> quy&nbsp;trình chuẩn cho một loại việc, dùng được ở mọi nơi.</span></li>
+        <li style="--c:var(--la)"><span><b>Plugin:</b> gói gồm nhiều skill, lệnh tắt và kết nối ứng&nbsp;dụng.</span></li>
       </ul>
     </div>
     <div class="cot">
@@ -510,7 +512,7 @@
         <p class="tui-ten">bao-cao-tuan-ltl/</p>
         <ul>
           <li class="bb"><b>SKILL.md</b><em>bắt buộc</em><span>Tên, mô tả khi nào dùng, các bước</span></li>
-          <li><b>Tài liệu tham chiếu</b><span>Văn bản, quy chuẩn, bảng số liệu</span></li>
+          <li><b>Tài&nbsp;liệu tham chiếu</b><span>Văn&nbsp;bản, quy chuẩn, bảng số liệu</span></li>
           <li><b>Mẫu</b><span>Mẫu đầu ra: Word, Excel, trình bày</span></li>
           <li><b>Ví dụ</b><span>Bài mẫu tốt để làm theo</span></li>
           <li><b>Script</b><span>Code cho việc cần chính xác tuyệt đối</span></li>
@@ -529,23 +531,23 @@
       <div class="tranh" data-hien>
         <div class="ve ngang" aria-hidden="true">
           <div class="ms" data-ms="lip" style="--co:92px"></div>
-          <div class="ke"><span class="the-skill"><b>báo cáo tuần</b>Soạn báo cáo tuần theo mẫu</span><span class="the-skill"><b>tạo slide</b>Slide từ nội dung có sẵn</span><span class="the-skill"><b>nhận diện LtL</b>Màu, font, logo</span></div>
+          <div class="ke"><span class="the-skill"><b>báo&nbsp;cáo tuần</b>Soạn báo&nbsp;cáo tuần theo mẫu</span><span class="the-skill"><b>tạo slide</b>Slide từ nội&nbsp;dung có sẵn</span><span class="the-skill"><b>nhận diện LtL</b>Màu, font, logo</span></div>
         </div>
         <p><b>1 · Đọc mô tả ngắn</b>Líp luôn đọc phần mô tả ngắn của mọi skill đang bật.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true">
-          <p class="bong-y">Viết báo cáo tuần giúp mình.</p>
-          <div class="ke"><span class="the-skill khop"><b>báo cáo tuần</b>Khớp mô tả: nạp toàn bộ</span></div>
+          <p class="bong-y">Viết báo&nbsp;cáo tuần giúp mình.</p>
+          <div class="ke"><span class="the-skill khop"><b>báo&nbsp;cáo tuần</b>Khớp mô tả: nạp toàn bộ</span></div>
         </div>
         <p><b>2 · Việc khớp mô tả</b>Líp mới nạp toàn bộ hướng dẫn của skill đó. Bạn cũng gọi tên skill được.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve ngang" aria-hidden="true">
           <div class="ms" data-ms="lip" data-mood="vui" style="--co:92px"></div>
-          <div class="ban-nho"><span class="giay-to" style="--r:-3deg">SKILL.md</span><span class="giay-to" style="--r:2deg">Mẫu báo cáo</span><span class="giay-to" style="--r:-2deg">Bài mẫu tốt</span></div>
+          <div class="ban-nho"><span class="giay-to" style="--r:-3deg">SKILL.md</span><span class="giay-to" style="--r:2deg">Mẫu báo&nbsp;cáo</span><span class="giay-to" style="--r:-2deg">Bài mẫu tốt</span></div>
         </div>
-        <p><b>3 · Mở thêm khi cần</b>Mẫu, tài liệu, script chỉ mở lúc cần. Cài nhiều skill, Líp vẫn không rối.</p>
+        <p><b>3 · Mở thêm khi cần</b>Mẫu, tài&nbsp;liệu, script chỉ mở lúc cần. Cài nhiều skill, Líp vẫn không rối.</p>
       </div>
     </div>
     <p class="chot">Vì vậy, <mark>phần mô tả quyết định</mark> skill có được dùng đúng lúc hay không.</p>
@@ -560,15 +562,16 @@
       <p class="dan">Bắt đầu từ việc cần làm. Tìm từ gần ra xa; càng xa càng phải kiểm kỹ.</p>
     </div>
     <div class="bac doc-xuong" style="--so:4">
-      <div style="--c:var(--la);--h:2" data-hien><h3>Nội bộ LtL</h3><span class="tin-cay">Tin cậy cao nhất</span><p>Skill LtL tự làm, đúng quy trình công ty.</p><div class="ms troi" data-ms="lip" data-mood="vui"></div></div>
-      <div style="--c:var(--chanh);--h:1.4" data-hien><h3>Danh mục trong Claude</h3><span class="tin-cay">Tin cậy cao</span><p>Skill của Anthropic và đối tác; plugin theo mảng việc.</p></div>
-      <div style="--c:var(--vang);--h:1.1" data-hien><h3>Kho của Anthropic</h3><span class="tin-cay">Tin cậy cao</span><p>Skill mẫu, mẫu trống để tự làm.</p><p class="mono">github.com/anthropics/skills</p></div>
-      <div style="--c:var(--hong);--h:.6" data-hien><h3>Kho cộng đồng</h3><span class="tin-cay">Tin cậy trung bình</span><p>Cá nhân, công ty chia sẻ. Phải tự kiểm tra.</p></div>
+      <div style="--c:var(--la);--h:2" data-hien><h3>Nội&nbsp;bộ&nbsp;LtL</h3><span class="tin-cay">Tin cậy cao nhất</span><p>Skill LtL tự làm, đúng quy&nbsp;trình công ty.</p><div class="ms troi" data-ms="lip" data-mood="vui"></div></div>
+      <div style="--c:var(--chanh);--h:1.4" data-hien><h3>Danh&nbsp;mục trong&nbsp;Claude</h3><span class="tin-cay">Tin cậy cao</span><p>Skill của Anthropic và đối&nbsp;tác; plugin theo mảng việc.</p></div>
+      <div style="--c:var(--vang);--h:1.1" data-hien><h3>Kho của&nbsp;Anthropic</h3><span class="tin-cay">Tin cậy cao</span><p>Skill mẫu, mẫu trống để tự làm.</p><p class="mono">github.com/anthropics/skills</p></div>
+      <div style="--c:var(--hong);--h:.6" data-hien><h3>Kho cộng&nbsp;đồng</h3><span class="tin-cay">Tin cậy trung bình</span><p>Cá nhân, công ty chia sẻ. Phải tự kiểm&nbsp;tra.</p></div>
     </div>
+    <div class="dong-nhan nen-tang" data-hien><b class="tieu-vua">Skill nền tảng ai cũng nên có:</b><span class="dan-nhan vien">Word</span><span class="dan-nhan vien">Excel</span><span class="dan-nhan vien">PowerPoint</span><span class="dan-nhan vien">PDF</span><span class="dan-nhan vien">skill-creator</span><span class="dan-nhan vien">internal-comms</span><span class="dan-nhan vien">Bộ nhận diện LtL</span></div>
     <div class="hai kiem-ngoai">
       <div class="cot">
         <h3 class="tieu-vua">Skill bên ngoài: kiểm trước khi dùng</h3>
-        <div class="dong-nhan"><span class="dan-nhan">Nguồn gốc: ai làm?</span><span class="dan-nhan vang">SKILL.md có bước nào lạ?</span><span class="dan-nhan hong">Script có gửi dữ liệu ra ngoài?</span><span class="dan-nhan xanh">Giấy phép cho dùng, cho sửa?</span><span class="dan-nhan vien">Thử bằng dữ liệu mẫu</span></div>
+        <div class="dong-nhan"><span class="dan-nhan">Nguồn gốc: ai làm?</span><span class="dan-nhan vang">SKILL.md có bước nào lạ?</span><span class="dan-nhan hong">Script có gửi dữ&nbsp;liệu ra&nbsp;ngoài?</span><span class="dan-nhan xanh">Giấy phép cho dùng, cho sửa?</span><span class="dan-nhan vien">Thử bằng dữ&nbsp;liệu mẫu</span></div>
       </div>
       <div class="noi"><div class="ms" data-ms="lip"></div><p class="loi"><small>Líp</small>Gửi mình file SKILL.md, mình đọc và nói skill làm gì, có rủi ro gì.</p></div>
     </div>
@@ -580,14 +583,14 @@
   <div class="khung hai dau">
     <div class="cot">
       <h2 class="tieu-de">Tự làm một skill</h2>
-      <p class="dan">Không cần lập trình. Mô tả quy trình, đưa tài liệu và bài mẫu tốt, để Claude tạo.</p>
+      <p class="dan">Không cần lập trình. Mô tả quy&nbsp;trình, đưa tài&nbsp;liệu và bài mẫu tốt, để Claude tạo.</p>
       <ol class="so-tron" style="--c:var(--muc);--c2:var(--giay)">
         <li><span><b>Chọn việc</b> lặp lại, có chuẩn đầu ra rõ.</span></li>
-        <li><span><b>Gom nguyên liệu:</b> quy trình, mẫu, 2–3 bài mẫu tốt.</span></li>
+        <li><span><b>Gom nguyên liệu:</b> quy&nbsp;trình, mẫu, 2–3 bài mẫu tốt.</span></li>
         <li><span><b>Tạo:</b> trò chuyện với Claude, tự viết, hoặc nâng cấp từ prompt, SOP có sẵn.</span></li>
         <li><span><b>Thử</b> trên 3–5 việc thật, khác nhau.</span></li>
         <li><span><b>Sửa</b> theo chỗ sai, chỗ chưa tốt.</span></li>
-        <li><span><b>Chia sẻ</b> và giao người phụ trách cập nhật.</span></li>
+        <li><span><b>Chia sẻ</b> và giao người phụ trách cập&nbsp;nhật.</span></li>
       </ol>
       <div class="dong-nhan"><span class="dan-nhan vien">Mặc định: chỉ bạn thấy</span><span class="dan-nhan xanh">Chia sẻ cho người, nhóm</span><span class="dan-nhan chanh">Cả công ty</span><span class="dan-nhan den" style="--r:-1deg">Tuỳ chỉnh skill có sẵn thường nhanh, chắc hơn làm mới</span></div>
       <p class="nho">Chia sẻ cho người, nhóm hay cả công ty cần gói Team, Enterprise.</p>
@@ -599,16 +602,16 @@
         <div class="ma">
           <p>---</p>
           <p><i>name:</i> bao-cao-tuan-ltl</p>
-          <p><i>description:</i> Soạn báo cáo công việc tuần theo mẫu của Learn to Leap. Dùng khi người dùng nói “viết báo cáo tuần”, “tổng hợp công việc tuần”…</p>
+          <p><i>description:</i> Soạn báo&nbsp;cáo công việc tuần theo mẫu của Learn to Leap. Dùng khi người dùng nói “viết báo&nbsp;cáo tuần”, “tổng hợp công việc tuần”…</p>
           <p>---</p>
         </div>
       </div>
       <div class="phan">
         <span class="nhan-gan">Phần thân: hướng dẫn cho AI</span>
         <div class="ma">
-          <p class="h">## Mục tiêu</p><p>Biến ghi chú rời rạc thành báo cáo tuần đọc trong 2 phút.</p>
+          <p class="h">## Mục tiêu</p><p>Biến ghi chú rời rạc thành báo&nbsp;cáo tuần đọc trong 2 phút.</p>
           <p class="h">## Đầu vào cần có</p><p>Ghi chú công việc trong tuần. Thiếu thì hỏi lại trước khi viết.</p>
-          <p class="h">## Các bước</p><p>1. Xếp việc vào 4 nhóm: Đã hoàn thành / Đang làm / Vướng mắc / Kế hoạch tuần sau.</p>
+          <p class="h">## Các bước</p><p>1. Xếp việc vào 4 nhóm: Đã hoàn thành / Đang làm / Vướng mắc / Kế&nbsp;hoạch tuần sau.</p>
           <p class="h">## Quy tắc</p><p>Tối đa 1 trang. Không thêm việc không có trong ghi chú.</p>
           <p class="h">## Checklist</p><p>[ ] Đủ 4 mục  [ ] Không có việc bịa thêm</p>
         </div>
@@ -620,9 +623,9 @@
 <!-- 4.3 · XEN -->
 <section class="xen" id="giao-viec">
   <div class="khung">
-    <p class="chuong"><b>4.3</b> Prompt giao việc</p>
+    <p class="chuong"><b>4.3</b> Prompt giao&nbsp;việc</p>
     <h2 class="cau-xen" data-hien>Bớt câu thần chú.<br>Thêm <span class="chu-sap" aria-hidden="true"><span>b</span><span>ố</span><span>i</span> <span>c</span><span>ả</span><span>n</span><span>h</span></span><span class="an-di">bối cảnh</span>.</h2>
-    <p class="dan">Prompt là toàn bộ những gì bạn đưa cho AI: yêu cầu, bối cảnh, tài liệu, ví dụ. Giao việc như cho đồng nghiệp giỏi nhưng mới vào công ty.</p>
+    <p class="dan">Prompt là toàn bộ những gì bạn đưa cho AI: yêu cầu, bối cảnh, tài&nbsp;liệu, ví dụ. Giao&nbsp;việc như cho đồng nghiệp giỏi nhưng mới vào công ty.</p>
     <div class="dong-nhan"><span class="dan-nhan vien">Prompt engineering: tìm câu chữ hay</span><span class="mui-ten" aria-hidden="true">→</span><span class="dan-nhan chanh">Context engineering: đúng và đủ bối cảnh</span></div>
   </div>
 </section>
@@ -631,13 +634,13 @@
 <section class="nen-tia" id="xay-prompt">
   <div class="khung">
     <div class="dau-canh">
-      <h2 class="tieu-de">Giao việc 6 phần</h2>
-      <p class="dan">Cùng một việc: soạn kế hoạch buổi chia sẻ nội bộ. Bật từng phần và xem bản Líp làm ra.</p>
+      <h2 class="tieu-de">Giao&nbsp;việc 6 phần</h2>
+      <p class="dan">Cùng một việc: soạn kế&nbsp;hoạch buổi chia sẻ nội&nbsp;bộ. Bật từng phần và xem bản Líp làm ra.</p>
     </div>
     <div class="xay">
       <div class="cot">
         <div class="cong-tac" role="group" aria-label="Sáu thành phần giao việc">
-          <button type="button" data-p="v" aria-pressed="false"><span class="so" aria-hidden="true">1</span><span><b>Vai trò</b><small>AI đóng vai ai?</small></span></button>
+          <button type="button" data-p="v" aria-pressed="false"><span class="so" aria-hidden="true">1</span><span><b>Vai&nbsp;trò</b><small>AI đóng vai ai?</small></span></button>
           <button type="button" data-p="b" aria-pressed="false"><span class="so" aria-hidden="true">2</span><span><b>Bối cảnh</b><small>Tình huống? Cho ai? Để làm gì?</small></span></button>
           <button type="button" data-p="n" aria-pressed="true"><span class="so" aria-hidden="true">3</span><span><b>Nhiệm vụ</b><small>Cụ thể cần làm gì?</small></span></button>
           <button type="button" data-p="t" aria-pressed="false"><span class="so" aria-hidden="true">4</span><span><b>Tiêu chí, ràng buộc</b><small>Thế nào là đạt? Tránh gì?</small></span></button>
@@ -647,13 +650,13 @@
         <div class="nut-nho"><button type="button" data-dat="vbntdm">Bật đủ 6 phần</button><button type="button" data-dat="n">Chỉ nhiệm vụ</button></div>
         <div class="khung-chat">
           <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
-            <div class="bong lenh"><small>Lời giao việc của bạn</small>
-              <p data-p="v"><span class="nhan-gan">Vai trò</span>Bạn là chuyên viên tổ chức sự kiện nội bộ, làm việc thực tế, chu đáo.</p>
-              <p data-p="b"><span class="nhan-gan">Bối cảnh</span>Công ty tổ chức buổi chia sẻ “AI cho dân văn phòng”, 15:00 thứ Sáu, phòng họp tầng 3, cho 20 đồng nghiệp chưa rành AI. Mục đích: ai cũng thử được AI cho một việc thật.</p>
-              <p data-p="n"><span class="nhan-gan">Nhiệm vụ</span>Soạn kế hoạch tổ chức buổi chia sẻ nội bộ.</p>
+            <div class="bong lenh"><small>Lời giao&nbsp;việc của bạn</small>
+              <p data-p="v"><span class="nhan-gan">Vai&nbsp;trò</span>Bạn là chuyên viên tổ chức sự kiện nội&nbsp;bộ, làm&nbsp;việc thực tế, chu đáo.</p>
+              <p data-p="b"><span class="nhan-gan">Bối cảnh</span>Công ty tổ chức buổi chia sẻ “AI cho dân văn&nbsp;phòng”, 15:00 thứ Sáu, phòng họp tầng 3, cho 20 đồng nghiệp chưa rành AI. Mục đích: ai cũng thử được AI cho một việc thật.</p>
+              <p data-p="n"><span class="nhan-gan">Nhiệm vụ</span>Soạn kế&nbsp;hoạch tổ chức buổi chia sẻ nội&nbsp;bộ.</p>
               <p data-p="t"><span class="nhan-gan">Tiêu chí, ràng buộc</span>Buổi dài 90 phút, có ít nhất 30 phút thực hành. Mỗi việc chuẩn bị có người phụ trách và hạn. Không quá 1 trang.</p>
               <p data-p="d"><span class="nhan-gan">Định dạng đầu ra</span>Chương trình và phân công trình bày dạng bảng.</p>
-              <p data-p="m"><span class="nhan-gan">Ví dụ mẫu</span>Làm theo cấu trúc kế hoạch mẫu đính kèm. <span class="kep">ke-hoach-mau.docx</span></p>
+              <p data-p="m"><span class="nhan-gan">Ví dụ mẫu</span>Làm theo cấu trúc kế&nbsp;hoạch mẫu đính kèm. <span class="kep">ke-hoach-mau.docx</span></p>
               <p class="trong">Chưa có gì. Bật một phần bên trên.</p>
             </div>
           </div>
@@ -676,17 +679,17 @@
 <section id="ky-thuat">
   <div class="khung">
     <div class="dau-canh">
-      <h2 class="tieu-de">Kỹ thuật giao việc</h2>
-      <p class="dan">Dùng khi việc lớn, việc khó, hoặc kết quả chưa ổn. Câu mẫu chép dùng được ngay.</p>
+      <h2 class="tieu-de">Kỹ thuật giao&nbsp;việc</h2>
+      <p class="dan">Dùng khi việc lớn, việc khó, hoặc kết&nbsp;quả chưa ổn. Câu mẫu chép dùng được ngay.</p>
     </div>
     <div class="ghim" data-hien>
       <div class="ghi" style="--c:var(--vang)"><h3>Chia nhỏ việc lớn</h3><p>Dàn ý → duyệt dàn ý → viết từng phần → rà soát tổng thể.</p></div>
-      <div class="ghi" style="--c:var(--tia)"><h3>Bảo AI hỏi lại</h3><p class="cau">“Trước khi làm, hãy hỏi tôi những thông tin bạn còn thiếu.”</p></div>
+      <div class="ghi" style="--c:var(--tia)"><h3>Bảo AI hỏi lại</h3><p class="cau">“Trước khi làm, hãy hỏi tôi những thông&nbsp;tin bạn còn thiếu.”</p></div>
       <div class="ghi" style="--c:var(--xanh)"><h3>Duyệt cách làm trước</h3><p class="cau">“Đề xuất cách bạn sẽ làm. Tôi duyệt rồi bạn mới làm.”</p></div>
       <div class="ghi" style="--c:var(--chanh)"><h3>Cho ví dụ</h3><p>Đưa 1–3 mẫu tốt để AI bắt chước cấu trúc và văn phong.</p></div>
-      <div class="ghi" style="--c:var(--cam)"><h3>Bảo AI tự kiểm tra</h3><p class="cau">“Đối chiếu kết quả với yêu cầu, liệt kê điểm bạn chưa chắc.”</p></div>
-      <div class="ghi" style="--c:var(--la)"><h3>Nhờ AI viết prompt</h3><p class="cau">“Viết giúp tôi lời giao việc soạn kế hoạch sự kiện, có chỗ trống để điền.”</p></div>
-      <div class="ghi" style="--c:var(--hong)"><h3>Bật suy luận</h3><p>Cho việc phức tạp: phân tích, tính toán, lập kế hoạch, so sánh phương án.</p></div>
+      <div class="ghi" style="--c:var(--cam)"><h3>Bảo AI tự kiểm&nbsp;tra</h3><p class="cau">“Đối chiếu kết&nbsp;quả với yêu cầu, liệt kê điểm bạn chưa chắc.”</p></div>
+      <div class="ghi" style="--c:var(--la)"><h3>Nhờ AI viết prompt</h3><p class="cau">“Viết giúp tôi lời giao&nbsp;việc soạn kế&nbsp;hoạch sự kiện, có chỗ trống để điền.”</p></div>
+      <div class="ghi" style="--c:var(--hong)"><h3>Bật suy luận</h3><p>Cho việc phức tạp: phân tích, tính toán, lập kế&nbsp;hoạch, so sánh phương án.</p></div>
       <div class="ghi toi"><h3>Lưu vào thư viện</h3><p>Prompt dùng tốt: lưu thành mẫu có chỗ trống. Dùng rất thường xuyên: nâng thành Project hoặc skill.</p></div>
     </div>
   </div>
@@ -704,9 +707,9 @@
         </g>
       </svg>
       <ol aria-label="Vòng phản hồi">
-        <li style="--c:var(--vang)">Giao việc</li>
+        <li style="--c:var(--vang)">Giao&nbsp;việc</li>
         <li style="--c:var(--tia)">Líp làm bản đầu</li>
-        <li style="--c:var(--xanh)">Bạn xem, kiểm tra</li>
+        <li style="--c:var(--xanh)">Bạn xem, kiểm&nbsp;tra</li>
         <li style="--c:var(--chanh)">Phản hồi cụ thể</li>
       </ol>
       <div class="ms" data-ms="lip" data-mood="vui"></div>
@@ -726,9 +729,9 @@
   <div class="khung hai">
     <div class="cot">
       <h2 class="tieu-de">Kiểm duyệt đầu ra</h2>
-      <p class="dan">Bạn chịu trách nhiệm về kết quả cuối cùng. Việc càng quan trọng, kiểm càng kỹ.</p>
+      <p class="dan">Bạn chịu trách nhiệm về kết&nbsp;quả cuối cùng. Việc càng quan trọng, kiểm càng kỹ.</p>
       <div class="muc-kiem">
-        <p style="--c:var(--chanh)"><b>Kiểm nhanh</b>Bài đăng nội bộ</p>
+        <p style="--c:var(--chanh)"><b>Kiểm nhanh</b>Bài đăng nội&nbsp;bộ</p>
         <p style="--c:var(--hong)"><b>Kiểm từng dòng</b>Hồ sơ thầu, hợp đồng, báo giá</p>
       </div>
       <div class="noi"><div class="ms" data-ms="kiem-duyet" data-mood="vui"></div><p class="loi"><small>Kiểm duyệt</small>Tích đủ sáu ô trong bảng soát rồi hẵng gửi đi.</p></div>
@@ -736,12 +739,12 @@
     <div class="bang-kiem" data-hien>
       <fieldset>
         <legend>Soát trước khi dùng</legend>
-        <label><input type="checkbox"><span><b>Số liệu, phép tính</b>Đúng với nguồn chưa? Cộng trừ đúng chưa?</span></label>
-        <label><input type="checkbox"><span><b>Tên riêng</b>Tên người, tên sản phẩm đúng chưa?</span></label>
-        <label><input type="checkbox"><span><b>Căn cứ, trích dẫn</b>Văn bản có thật, còn hiệu lực, đúng điều khoản?</span></label>
-        <label><input type="checkbox"><span><b>Chuẩn công ty</b>Đúng mẫu, đúng giọng văn, đúng bộ nhận diện?</span></label>
+        <label><input type="checkbox"><span><b>Số liệu, phép tính</b>Đúng với nguồn chưa? Cộng trừ đúng&nbsp;chưa?</span></label>
+        <label><input type="checkbox"><span><b>Tên riêng</b>Tên người, tên sản phẩm đúng&nbsp;chưa?</span></label>
+        <label><input type="checkbox"><span><b>Căn cứ, trích dẫn</b>Văn&nbsp;bản có thật, còn hiệu lực, đúng điều&nbsp;khoản?</span></label>
+        <label><input type="checkbox"><span><b>Chuẩn công ty</b>Đúng mẫu, đúng giọng văn, đúng bộ nhận&nbsp;diện?</span></label>
         <label><input type="checkbox"><span><b>Chính tả, trình bày</b>Đọc lại một lượt.</span></label>
-        <label><input type="checkbox"><span><b>Thông tin nhạy cảm</b>Có lộ điều không nên đưa ra ngoài?</span></label>
+        <label><input type="checkbox"><span><b>Thông&nbsp;tin nhạy cảm</b>Có lộ điều không nên đưa ra&nbsp;ngoài?</span></label>
       </fieldset>
       <p class="dau-duyet" aria-live="polite">Còn 6 mục chưa soát</p>
     </div>
@@ -758,22 +761,22 @@
     <div data-tab>
       <div class="tab-nut" aria-label="Nhóm thẻ">
         <button type="button" data-chon="skill" aria-selected="true">Về skill</button>
-        <button type="button" data-chon="giao">Khi giao việc</button>
+        <button type="button" data-chon="giao">Khi giao&nbsp;việc</button>
       </div>
       <div class="luoi-lat" data-o="skill" role="tabpanel" aria-label="Hiểu lầm về skill">
-        <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><q>Phải biết lập trình mới làm được skill.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Trò chuyện với Claude là tạo được. Quan trọng nhất là hiểu rõ quy trình và có bài mẫu tốt.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><q>Phải biết lập trình mới làm được skill.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Trò chuyện với Claude là tạo được. Quan trọng nhất là hiểu rõ quy&nbsp;trình và có bài mẫu tốt.</span></span></button>
         <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>Cài càng nhiều skill càng tốt.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Skill thừa, mô tả trùng nhau làm AI chọn nhầm. Chỉ cài skill thật sự dùng.</span></span></button>
-        <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>Skill nhiều người dùng là an toàn.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Vẫn phải đọc nội dung, kiểm tra script trước khi dùng với dữ liệu công ty.</span></span></button>
-        <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Làm skill xong là xong.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Skill cần thử, sửa, và cập nhật khi quy trình hoặc tài liệu thay đổi.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>Skill nhiều người dùng là an toàn.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Vẫn phải đọc nội&nbsp;dung, kiểm&nbsp;tra script trước khi dùng với dữ&nbsp;liệu công ty.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Làm skill xong là xong.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Skill cần thử, sửa, và cập&nbsp;nhật khi quy&nbsp;trình hoặc tài&nbsp;liệu thay đổi.</span></span></button>
         <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>Skill chỉ dùng được trong Claude.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Skill là chuẩn mở, hơn 70 nền tảng AI đã hỗ trợ. Thư viện skill là tài sản dùng lâu dài.</span></span></button>
-        <div class="lat-lip"><div class="ms" data-ms="lip" data-mood="ngac"></div><p class="loi"><small>Líp</small>Lật hết rồi thì sang nhóm “Khi giao việc” nhé.</p></div>
+        <div class="lat-lip"><div class="ms" data-ms="lip" data-mood="ngac"></div><p class="loi"><small>Líp</small>Lật hết rồi thì sang nhóm “Khi giao&nbsp;việc” nhé.</p></div>
       </div>
       <div class="luoi-lat" data-o="giao" role="tabpanel" aria-label="Lỗi khi giao việc" hidden>
-        <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><span class="cau">Yêu cầu quá ngắn, mơ hồ</span><span class="goi">Lật xem →</span></span><span class="mat-sau">Kết quả chung chung. Sửa: thêm bối cảnh và tiêu chí.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><span class="cau">Yêu cầu quá ngắn, mơ hồ</span><span class="goi">Lật xem →</span></span><span class="mat-sau">Kết&nbsp;quả chung chung. Sửa: thêm bối cảnh và tiêu chí.</span></span></button>
         <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><span class="cau">Nhồi nhiều việc khác nhau vào một lần</span><span class="goi">Lật xem →</span></span><span class="mat-sau">Việc nào cũng làm qua loa. Sửa: tách thành từng việc.</span></span></button>
-        <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><span class="cau">Không đưa tài liệu, để AI tự đoán</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI bịa hoặc dùng thông tin cũ. Sửa: đính kèm tài liệu gốc.</span></span></button>
-        <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><span class="cau">Tin ngay kết quả đầu tiên</span><span class="goi">Lật xem →</span></span><span class="mat-sau">Sai sót lọt ra ngoài. Sửa: kiểm duyệt trước khi dùng.</span></span></button>
-        <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><span class="cau">Gõ từ khoá như tìm Google</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI không biết bạn cần gì. Sửa: viết thành câu giao việc đầy đủ.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><span class="cau">Không đưa tài&nbsp;liệu, để AI tự đoán</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI bịa hoặc dùng thông&nbsp;tin cũ. Sửa: đính kèm tài&nbsp;liệu gốc.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><span class="cau">Tin ngay kết&nbsp;quả đầu tiên</span><span class="goi">Lật xem →</span></span><span class="mat-sau">Sai sót lọt ra ngoài. Sửa: kiểm duyệt trước khi dùng.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><span class="cau">Gõ từ khoá như tìm Google</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI không biết bạn cần gì. Sửa: viết thành câu giao&nbsp;việc đầy đủ.</span></span></button>
         <button class="lat" aria-pressed="false" style="--c:var(--hong)"><span class="trong"><span class="mat-truoc"><span class="cau">Phản hồi chung chung: “chưa hay”</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI sửa lung tung. Sửa: chỉ rõ chỗ nào, sửa thế nào.</span></span></button>
       </div>
     </div>
@@ -786,11 +789,11 @@
     <p class="chuong"><b>M4</b> Mang về</p>
     <h2 class="tieu-de">Năm ý mang về</h2>
     <ol>
-      <li data-hien><div class="ms" data-ms="ngu-canh"></div>Source quyết định chất lượng: rác vào, rác ra. Mỗi tài liệu một bản chuẩn, có người phụ trách.</li>
-      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Đặt đúng chỗ: đính kèm cho việc một lần, Project cho việc thường xuyên, skill cho quy trình chuẩn, file context cho dự án dài.</li>
-      <li data-hien><div class="ms" data-ms="tron" data-mau="tia"></div>Skill là sổ tay quy trình cho AI. Skill bên ngoài phải kiểm tra trước khi dùng.</li>
-      <li data-hien><div class="ms" data-ms="giao-viec"></div>Giao việc đủ 6 phần. Bối cảnh và tiêu chí hay bị thiếu nhất.</li>
-      <li data-hien><div class="ms" data-ms="kiem-duyet"></div>Phản hồi cụ thể, kiểm duyệt trước khi dùng. Bạn chịu trách nhiệm kết quả cuối cùng.</li>
+      <li data-hien><div class="ms" data-ms="ngu-canh"></div>Source quyết định chất&nbsp;lượng: rác vào, rác ra. Mỗi tài&nbsp;liệu một bản chuẩn, có người phụ trách.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Đặt đúng chỗ: đính kèm cho việc một lần, Project cho việc thường xuyên, skill cho quy&nbsp;trình chuẩn, file context cho dự án dài.</li>
+      <li data-hien><div class="ms" data-ms="tron" data-mau="tia"></div>Skill là sổ tay quy&nbsp;trình cho AI. Skill bên ngoài phải kiểm&nbsp;tra trước khi dùng.</li>
+      <li data-hien><div class="ms" data-ms="giao-viec"></div>Giao&nbsp;việc đủ 6 phần. Bối cảnh và tiêu chí hay bị thiếu nhất.</li>
+      <li data-hien><div class="ms" data-ms="kiem-duyet"></div>Phản hồi cụ thể, kiểm duyệt trước khi dùng. Bạn chịu trách nhiệm kết&nbsp;quả cuối cùng.</li>
     </ol>
   </div>
 </section>
@@ -799,7 +802,7 @@
 
 <footer class="chan">
   <div class="khung">
-    <div class="dong-nhan"><span class="dan-nhan">Hết M4 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M5 · Vibe coding</span><span class="dan-nhan vien">Tài liệu chuẩn, giao việc rõ</span></div>
+    <div class="dong-nhan"><span class="dan-nhan">Hết M4 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M4-2 · Skill</span><span class="dan-nhan vien">Tài&nbsp;liệu chuẩn, giao&nbsp;việc rõ</span></div>
     <div class="cum-khoi" aria-hidden="true">
       <div class="khoi" data-hinh="vuong" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
       <div class="khoi" data-hinh="hoa" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
@@ -811,26 +814,27 @@
     </div>
     <div class="hang">
       <div>
-        <p>Tiếp theo, M5: mô tả bằng lời điều bạn muốn, để AI viết code.</p>
-        <a class="nut" href="m5-vibe-coding.html">Sang M5 <span aria-hidden="true">→</span></a>
+        <p>Tiếp theo, M4-2: đi sâu vào skill, từ chỗ tìm tới cách tự làm một skill.</p>
+        <a class="nut" href="m4-2-skill.html">Sang M4-2 <span aria-hidden="true">→</span></a>
       </div>
       <div>
         <h2 class="tieu-chan">Khoá AI cơ bản</h2>
         <ul>
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
-          <li><a href="m3-cong-cu-ai.html">M3 · Công cụ AI</a></li>
-          <li><a href="m4-dung-ai-hieu-qua.html" aria-current="page">M4 · Dùng AI hiệu quả</a></li>
-          <li><a href="m5-vibe-coding.html">M5 · Vibe coding</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html" aria-current="page">M4 · Dùng AI hiệu&nbsp;quả</a></li>
+          <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
         </ul>
       </div>
       <div>
         <h2 class="tieu-chan">Mở rộng</h2>
-        <ul><li>E2 · Tự động hoá</li><li>E3 · Nội dung đa phương tiện</li><li>E5 · Đo hiệu quả</li><li>E7 · Tự cập nhật AI</li></ul>
+        <ul><li><a href="e2-tu-dong-hoa.html">E2 · Tự&nbsp;động&nbsp;hoá</a></li><li><a href="e3-noi-dung-da-phuong-tien.html">E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</a></li><li><a href="e5-do-hieu-qua.html">E5 · Đo hiệu&nbsp;quả</a></li><li><a href="e7-tu-cap-nhat-ai.html">E7 · Tự cập&nbsp;nhật AI</a></li></ul>
       </div>
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
-    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>M4 · Dùng AI hiệu quả</span></div>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M4 · Dùng AI hiệu&nbsp;quả</span></div>
   </div>
 </footer>
 

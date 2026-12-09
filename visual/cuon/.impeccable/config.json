@@ -170,6 +170,168 @@
         ],
         "createdAt": "2026-12-09T09:23:07.916Z",
         "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "e2-tu-dong-hoa.html"
+        ],
+        "createdAt": "2026-12-09T17:13:33.869Z",
+        "reason": "Claude: same shared layout as M1-M5; colour bands inset via .khung margins, cards use clamp() padding 16-32px; page builders checked screenshots at 1440/390"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "e2-tu-dong-hoa.html"
+        ],
+        "createdAt": "2026-12-09T17:13:34.206Z",
+        "reason": "Claude: headings use clamp() sizes (34-72px h2) that the static check reads at minimum; same as M1-M5"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "e2-tu-dong-hoa.html"
+        ],
+        "createdAt": "2026-12-09T17:13:34.585Z",
+        "reason": "Claude: grid-paper background is the settled LtL scroll style from the user's chosen inspiration (ID Studio poster); comes from shared ltl-cuon.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "e3-noi-dung-da-phuong-tien.html"
+        ],
+        "createdAt": "2026-12-09T17:13:34.952Z",
+        "reason": "Claude: same shared layout as M1-M5; colour bands inset via .khung margins, cards use clamp() padding 16-32px; page builders checked screenshots at 1440/390"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "e3-noi-dung-da-phuong-tien.html"
+        ],
+        "createdAt": "2026-12-09T17:13:35.383Z",
+        "reason": "Claude: headings use clamp() sizes (34-72px h2) that the static check reads at minimum; same as M1-M5"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "e3-noi-dung-da-phuong-tien.html"
+        ],
+        "createdAt": "2026-12-09T17:13:35.783Z",
+        "reason": "Claude: grid-paper background is the settled LtL scroll style from the user's chosen inspiration (ID Studio poster); comes from shared ltl-cuon.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "e5-do-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T17:13:36.206Z",
+        "reason": "Claude: same shared layout as M1-M5; colour bands inset via .khung margins, cards use clamp() padding 16-32px; page builders checked screenshots at 1440/390"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "e5-do-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T17:13:36.566Z",
+        "reason": "Claude: headings use clamp() sizes (34-72px h2) that the static check reads at minimum; same as M1-M5"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "e5-do-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T17:13:37.000Z",
+        "reason": "Claude: grid-paper background is the settled LtL scroll style from the user's chosen inspiration (ID Studio poster); comes from shared ltl-cuon.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "e7-tu-cap-nhat-ai.html"
+        ],
+        "createdAt": "2026-12-09T17:13:37.467Z",
+        "reason": "Claude: same shared layout as M1-M5; colour bands inset via .khung margins, cards use clamp() padding 16-32px; page builders checked screenshots at 1440/390"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "e7-tu-cap-nhat-ai.html"
+        ],
+        "createdAt": "2026-12-09T17:13:37.904Z",
+        "reason": "Claude: headings use clamp() sizes (34-72px h2) that the static check reads at minimum; same as M1-M5"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "e7-tu-cap-nhat-ai.html"
+        ],
+        "createdAt": "2026-12-09T17:13:38.444Z",
+        "reason": "Claude: grid-paper background is the settled LtL scroll style from the user's chosen inspiration (ID Studio poster); comes from shared ltl-cuon.css"
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "e3-noi-dung-da-phuong-tien.html"
+        ],
+        "createdAt": "2026-12-09T17:13:56.554Z",
+        "reason": "Claude: flat drawn shape illustrations are the user's chosen style (Google Labs footer inspiration), same family as M1-M5 drawings"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "e5-do-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T17:13:57.174Z",
+        "reason": "Claude: flagged rule is the shared mark highlight (.nen-toi mark, inset underline on dark bands), a text highlight not a card side border"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "e5-do-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T17:13:58.032Z",
+        "reason": "Claude: hatching marks the 'left out' review time in the calculator bar when the toggle is off; it encodes data, not surface decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m4-2-skill.html"
+        ],
+        "createdAt": "2026-12-09T17:16:50.658Z",
+        "reason": "Claude: same shared layout as M1-M5; colour bands inset via .khung margins, cards use clamp() padding 16-32px; builder checked screenshots at 1440/390"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m4-2-skill.html"
+        ],
+        "createdAt": "2026-12-09T17:16:50.921Z",
+        "reason": "Claude: headings use clamp() sizes (34-72px h2) that the static check reads at minimum; same as M1-M5"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m4-2-skill.html"
+        ],
+        "createdAt": "2026-12-09T17:16:51.244Z",
+        "reason": "Claude: grid-paper background is the settled LtL scroll style from the user's chosen inspiration (ID Studio poster); comes from shared ltl-cuon.css"
       }
     ]
   }

@@ -17,7 +17,7 @@
 .dang li { display: grid; grid-template-columns: 76px minmax(220px, .9fr) 1.2fr 1.1fr; gap: 8px clamp(16px, 2.4vw, 32px); align-items: center; padding: 14px 0; border-top: 2.5px solid var(--muc); }
 .dang li:last-child { border-bottom: 2.5px solid var(--muc); }
 .dang svg { width: 76px; height: 76px; }
-.dang h3 { font: 900 clamp(26px, 3vw, 44px)/1 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0; }
+.dang h3 { font: 900 clamp(26px, 3vw, 44px)/1.25 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0; }
 .dang p { margin: 0; }
 .dang .vd { font-weight: 700; }
 .dang .vd span { font: 500 13px var(--mono); display: block; color: var(--muc-2); }
@@ -43,7 +43,7 @@
 .hinh > .ms { --co: min(100%, 210px); }
 .hinh .dong-nhan { justify-content: center; gap: 10px 8px; }
 .hinh .dan-nhan { font-size: 14px; padding: 7px 13px; }
-.thang h3 { font: 900 clamp(28px, 3vw, 44px)/1 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0 0 12px; }
+.thang h3 { font: 900 clamp(28px, 3vw, 44px)/1.25 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0 0 12px; }
 .thang .dinh { font-size: 19px; max-width: 50ch; margin: 0 0 14px; }
 .thong-so { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 18px; font-size: 16px; }
 .thong-so b { font-weight: 800; }
@@ -72,7 +72,7 @@
 /* tàu hoả / taxi */
 .hai-duong { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.4vw, 32px); }
 .hai-duong .minh-hoa { display: grid; gap: 14px; align-content: start; }
-.hai-duong h3 { font: 900 clamp(24px, 2.4vw, 34px)/1 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0; }
+.hai-duong h3 { font: 900 clamp(24px, 2.4vw, 34px)/1.25 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0; }
 .hai-duong svg { width: 100%; height: auto; }
 .ga { list-style: none; margin: -6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; font: 700 14px/1.3 var(--font); }
 .hai-dau { display: flex; justify-content: space-between; gap: 12px; margin: -6px 0 0; font: 700 14px/1.3 var(--font); }
@@ -208,7 +208,7 @@
       <a class="nut" href="#vi-sao">Bắt đầu <span aria-hidden="true">↓</span></a>
     </div>
     <div class="san-khau">
-      <p class="loi" data-hien><small>Líp</small>Mình có thể chỉ trò chuyện, có thêm công cụ, hay tự làm cả chuỗi việc. Tuỳ loại bạn chọn!</p>
+      <p class="loi" data-hien><small>Líp</small>Mình có thể chỉ trò chuyện, có thêm công&nbsp;cụ, hay tự làm cả chuỗi việc. Tuỳ loại bạn chọn!</p>
       <div class="ms lon troi" data-ms="lip" data-vay></div>
       <div class="ban-be" aria-hidden="true">
         <div class="ms troi" data-ms="lip" data-dang="dau" data-mau="xanh"></div><div class="ms troi" data-ms="lip" data-dang="dau" data-mau="vang" data-mood="vui"></div>
@@ -238,21 +238,21 @@
   <div class="khung">
     <div class="dau-canh">
       <p class="chuong"><b>Chương 1</b> Hai cách phân loại</p>
-      <h2 class="tieu-de">Theo dạng nội dung</h2>
-      <p class="dan">Cách thứ nhất: xem Líp xử lý loại nội dung nào.</p>
+      <h2 class="tieu-de">Theo dạng nội&nbsp;dung</h2>
+      <p class="dan">Cách thứ nhất: xem Líp xử lý loại nội&nbsp;dung nào.</p>
     </div>
     <ul class="dang">
       <li data-hien>
         <svg viewBox="-8 -8 80 80" aria-hidden="true"><rect x="-6.7" y="-6.7" width="77.4" height="77.4" rx="23" fill="#fff" stroke="#121016" stroke-width="2.5"/><rect x="13" y="6" width="38" height="52" rx="8" fill="#FFE94D" stroke="#121016" stroke-width="3"/><path d="M22 21h20M22 30h20M22 39h12" stroke="#121016" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <h3>Văn bản</h3><p>Viết, tóm tắt, dịch, phân tích, trích xuất thông tin.</p><p class="vd"><span>Ví dụ</span>Tóm tắt tài liệu dài, soạn kế hoạch.</p>
+        <h3>Văn&nbsp;bản</h3><p>Viết, tóm tắt, dịch, phân tích, trích xuất thông&nbsp;tin.</p><p class="vd"><span>Ví dụ</span>Tóm tắt tài&nbsp;liệu dài, soạn kế&nbsp;hoạch.</p>
       </li>
       <li data-hien>
         <svg viewBox="-8 -8 80 80" aria-hidden="true"><rect x="-6.7" y="-6.7" width="77.4" height="77.4" rx="23" fill="#F5BDF2" stroke="#121016" stroke-width="2.5"/><rect x="6" y="10" width="52" height="44" rx="9" fill="#fff" stroke="#121016" stroke-width="3"/><circle cx="44" cy="23" r="5" fill="#F2935C"/><path d="M9 50l15-17 11 12 7-7 13 13" fill="none" stroke="#121016" stroke-width="3.5" stroke-linejoin="round"/></svg>
-        <h3>Hình ảnh</h3><p>Tạo ảnh từ mô tả, sửa ảnh, đọc nội dung trong ảnh.</p><p class="vd"><span>Ví dụ</span>Ảnh minh hoạ poster, đọc số liệu từ ảnh chụp bảng.</p>
+        <h3>Hình&nbsp;ảnh</h3><p>Tạo ảnh từ mô tả, sửa ảnh, đọc nội&nbsp;dung trong ảnh.</p><p class="vd"><span>Ví dụ</span>Ảnh minh hoạ poster, đọc số liệu từ ảnh chụp bảng.</p>
       </li>
       <li data-hien>
         <svg viewBox="-8 -8 80 80" aria-hidden="true"><rect x="-6.7" y="-6.7" width="77.4" height="77.4" rx="23" fill="#7B93F5" stroke="#121016" stroke-width="2.5"/><path d="M8 32v0M18 22v20M28 12v40M38 20v24M48 26v12M56 30v4" stroke="#121016" stroke-width="5" stroke-linecap="round"/></svg>
-        <h3>Âm thanh</h3><p>Giọng nói thành chữ, chữ thành giọng đọc, tạo nhạc.</p><p class="vd"><span>Ví dụ</span>Ghi âm cuộc họp thành biên bản.</p>
+        <h3>Âm&nbsp;thanh</h3><p>Giọng&nbsp;nói thành chữ, chữ thành giọng đọc, tạo nhạc.</p><p class="vd"><span>Ví dụ</span>Ghi âm cuộc họp thành biên bản.</p>
       </li>
       <li data-hien>
         <svg viewBox="-8 -8 80 80" aria-hidden="true"><rect x="-6.7" y="-6.7" width="77.4" height="77.4" rx="23" fill="#F2935C" stroke="#121016" stroke-width="2.5"/><rect x="6" y="12" width="52" height="40" rx="10" fill="#fff" stroke="#121016" stroke-width="3"/><path d="M27 23v18l14-9z" fill="#121016" stroke="#121016" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -260,12 +260,12 @@
       </li>
       <li data-hien>
         <svg viewBox="-8 -8 80 80" aria-hidden="true"><rect x="-6.7" y="-6.7" width="77.4" height="77.4" rx="23" fill="#DCEB6E" stroke="#121016" stroke-width="2.5"/><path d="M22 18L8 32l14 14M42 18l14 14-14 14M36 12l-8 40" fill="none" stroke="#121016" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Lập trình</h3><p>Viết, sửa, giải thích code, dựng ứng dụng.</p><p class="vd"><span>Ví dụ</span>Công cụ tính toán nhỏ, trang khảo sát.</p>
+        <h3>Lập trình</h3><p>Viết, sửa, giải thích code, dựng ứng&nbsp;dụng.</p><p class="vd"><span>Ví dụ</span>Công&nbsp;cụ tính toán nhỏ, trang khảo sát.</p>
       </li>
     </ul>
     <div class="da-pt">
-      <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Mình đọc được chữ, ảnh, file và viết được code: gọi là <b>đa phương thức</b>. Muốn tạo ảnh thật đẹp thì nên dùng công cụ tạo ảnh chuyên dụng.</p></div>
-      <p class="nho" style="margin:0;max-width:34ch">Claude, ChatGPT, Gemini đều đa phương thức, nhưng mỗi công cụ có thế mạnh riêng: xem M3.</p>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Mình đọc được chữ, ảnh, file và viết được code: gọi là <b>đa phương thức</b>. Muốn tạo ảnh thật đẹp thì nên dùng công&nbsp;cụ tạo ảnh chuyên dụng.</p></div>
+      <p class="nho" style="margin:0;max-width:34ch">Claude, ChatGPT, Gemini đều đa phương thức, nhưng mỗi công&nbsp;cụ có thế mạnh riêng: xem M3.</p>
     </div>
   </div>
 </section>
@@ -284,14 +284,14 @@
     <div class="dau-canh">
       <p class="chuong"><b>Chương 2</b> Thang tự chủ</p>
       <h2 class="tieu-de">Bảy bậc tự chủ</h2>
-      <p class="dan">Bấm từng bậc để xem Líp làm một bản báo cáo. Càng lên cao, Líp tự làm càng nhiều, điểm duyệt của bạn càng quan trọng.</p>
+      <p class="dan">Bấm từng bậc để xem Líp làm một bản báo&nbsp;cáo. Càng lên cao, Líp tự làm càng nhiều, điểm duyệt của bạn càng quan trọng.</p>
     </div>
     <div class="thang" data-tab>
       <div class="tab-nut" aria-label="Các loại AI theo mức tự chủ">
         <button data-chon="chat" aria-selected="true" style="--c:var(--chanh);--h:0"><span class="ms" data-ms="lip" data-dang="dau"></span><span class="so">1</span><span>Chatbot</span></button>
-        <button data-chon="tich-hop" style="--c:var(--vang);--h:0"><span class="ms" data-ms="lip" data-dang="dau"></span><span class="so">2</span><span>AI tích hợp</span></button>
-        <button data-chon="cong-cu" style="--c:var(--la);--h:1"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><span class="so">3</span><span>Trợ lý có công cụ</span></button>
-        <button data-chon="tim" style="--c:var(--xanh);--h:2"><span class="ms" data-ms="lip" data-dang="dau"></span><span class="so">4</span><span>Tìm kiếm, nghiên cứu</span></button>
+        <button data-chon="tich-hop" style="--c:var(--vang);--h:0"><span class="ms" data-ms="lip" data-dang="dau"></span><span class="so">2</span><span>AI tích&nbsp;hợp</span></button>
+        <button data-chon="cong-cu" style="--c:var(--la);--h:1"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><span class="so">3</span><span>Trợ&nbsp;lý có công&nbsp;cụ</span></button>
+        <button data-chon="tim" style="--c:var(--xanh);--h:2"><span class="ms" data-ms="lip" data-dang="dau"></span><span class="so">4</span><span>Tìm&nbsp;kiếm, nghiên&nbsp;cứu</span></button>
         <button data-chon="workflow" style="--c:var(--cam);--h:2"><span class="ms" data-ms="lip" data-dang="dau"></span><span class="so">5</span><span>Workflow tự động</span></button>
         <button data-chon="agent" style="--c:var(--tia);--h:3"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><span class="so">6</span><span>AI agent</span></button>
         <button data-chon="da" style="--c:var(--hong);--h:4"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><span class="so">7</span><span>Đa tác tử</span></button>
@@ -314,12 +314,12 @@
 
       <div data-o="tich-hop" role="tabpanel" aria-label="AI tích hợp" hidden>
         <div class="hinh">
-          <div class="cua-so" aria-hidden="true"><div class="thanh"><i></i><i></i><i></i> Báo cáo.docx</div><div class="than"><div class="dong"><i></i><i></i><i></i></div><div class="ms" data-ms="lip" data-mood="vui"></div></div></div>
+          <div class="cua-so" aria-hidden="true"><div class="thanh"><i></i><i></i><i></i> Báo&nbsp;cáo.docx</div><div class="than"><div class="dong"><i></i><i></i><i></i></div><div class="ms" data-ms="lip" data-mood="vui"></div></div></div>
           <div class="dong-nhan"><span class="dan-nhan vien">Chỉ trong phần mềm đó</span></div>
         </div>
         <div>
-          <h3>AI tích hợp</h3>
-          <p class="dinh">Líp nằm sẵn trong phần mềm quen thuộc, ngay chỗ bạn đang làm. Tiện, nhưng thường hẹp hơn một trợ lý chuyên dụng.</p>
+          <h3>AI tích&nbsp;hợp</h3>
+          <p class="dinh">Líp nằm sẵn trong phần mềm quen thuộc, ngay chỗ bạn đang làm. Tiện, nhưng thường hẹp hơn một trợ&nbsp;lý chuyên dụng.</p>
           <p class="thong-so"><span><b>Ai dẫn dắt:</b> bạn, ngay trong phần mềm</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i></i><i></i><i></i><i></i></span>thấp</span></p>
           <ol class="duong"><li class="ban">Bạn đang soạn trong Docs</li><li>Líp viết nháp, tóm tắt tại chỗ</li><li class="ban">Bạn sửa</li></ol>
           <p class="vi-du">Ví dụ: Gemini trong Google Docs, Sheets · Copilot trong Word, Excel · AI trong Canva.</p>
@@ -332,10 +332,10 @@
           <div class="dong-nhan"><span class="dan-nhan">Tìm web</span><span class="dan-nhan vang">Đọc, tạo file</span><span class="dan-nhan xanh">Chạy code</span><span class="dan-nhan tia">Kết nối Drive, lịch</span></div>
         </div>
         <div>
-          <h3>Trợ lý có công cụ</h3>
-          <p class="dinh">Chatbot có thêm công cụ, nên lấy được dữ liệu thật và tạo ra file thật. Bạn vẫn dẫn dắt.</p>
+          <h3>Trợ&nbsp;lý có công&nbsp;cụ</h3>
+          <p class="dinh">Chatbot có thêm công&nbsp;cụ, nên lấy được dữ&nbsp;liệu thật và tạo ra file thật. Bạn vẫn dẫn dắt.</p>
           <p class="thong-so"><span><b>Ai dẫn dắt:</b> bạn</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i></i><i></i><i></i></span>thấp – vừa</span></p>
-          <ol class="duong"><li class="ban">Bạn gửi file Excel, hỏi tổng theo nhóm</li><li>Líp chạy code để tính</li><li>Líp trả bảng, biểu đồ</li><li class="ban">Bạn kiểm tra</li></ol>
+          <ol class="duong"><li class="ban">Bạn gửi file Excel, hỏi tổng theo nhóm</li><li>Líp chạy code để tính</li><li>Líp trả bảng, biểu đồ</li><li class="ban">Bạn kiểm&nbsp;tra</li></ol>
           <p class="vi-du">Tính bằng máy, không phải đoán. Ví dụ: Claude đọc file, tìm web, kết nối Drive.</p>
         </div>
       </div>
@@ -346,24 +346,24 @@
           <div class="dong-nhan"><span class="dan-nhan">Tìm web</span><span class="dan-nhan xanh">Đọc nhiều nguồn</span><span class="dan-nhan vang">Trích dẫn nguồn</span></div>
         </div>
         <div>
-          <h3>Tìm kiếm, nghiên cứu</h3>
-          <p class="dinh">Bạn đặt câu hỏi; Líp tự tìm nhiều nguồn, đọc, đối chiếu rồi viết câu trả lời hoặc báo cáo có trích dẫn nguồn.</p>
+          <h3>Tìm&nbsp;kiếm, nghiên&nbsp;cứu</h3>
+          <p class="dinh">Bạn đặt câu hỏi; Líp tự tìm nhiều nguồn, đọc, đối chiếu rồi viết câu trả lời hoặc báo&nbsp;cáo có trích dẫn nguồn.</p>
           <p class="thong-so"><span><b>Ai dẫn dắt:</b> bạn đặt câu hỏi, Líp tự tìm</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></span>vừa</span></p>
-          <ol class="duong"><li class="ban">Bạn đặt câu hỏi</li><li>Líp lên kế hoạch tìm</li><li>Líp đọc hàng chục nguồn</li><li>Líp viết báo cáo kèm nguồn</li><li class="duyet">Bạn mở nguồn kiểm tra</li></ol>
-          <p class="vi-du">Tìm nhanh: Perplexity. Nghiên cứu sâu: Deep Research trong Claude, ChatGPT, Gemini.</p>
+          <ol class="duong"><li class="ban">Bạn đặt câu hỏi</li><li>Líp lên kế&nbsp;hoạch tìm</li><li>Líp đọc hàng chục nguồn</li><li>Líp viết báo&nbsp;cáo kèm nguồn</li><li class="duyet">Bạn mở nguồn kiểm&nbsp;tra</li></ol>
+          <p class="vi-du">Tìm nhanh: Perplexity. Nghiên&nbsp;cứu sâu: Deep Research trong Claude, ChatGPT, Gemini.</p>
         </div>
       </div>
 
       <div data-o="workflow" role="tabpanel" aria-label="Workflow tự động" hidden>
         <div class="hinh">
           <div class="ms" data-ms="lip" data-mau="cam"></div>
-          <div class="dong-nhan"><span class="dan-nhan">Chạy khi có sự kiện</span><span class="dan-nhan tia">Kết nối ứng dụng</span></div>
+          <div class="dong-nhan"><span class="dan-nhan">Chạy khi có sự kiện</span><span class="dan-nhan tia">Kết nối ứng&nbsp;dụng</span></div>
         </div>
         <div>
           <h3>Workflow tự động</h3>
-          <p class="dinh">Chuỗi bước do người thiết kế sẵn, tự chạy khi có sự kiện. Vài bước do Líp làm: đọc, phân loại, tóm tắt, soạn thảo.</p>
-          <p class="thong-so"><span><b>Ai dẫn dắt:</b> kịch bản do người thiết kế</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></span>vừa, đường đi cố định</span></p>
-          <ol class="duong"><li class="ban">Bạn thiết kế kịch bản một lần</li><li class="su-kien">Có file số liệu mới</li><li>Líp tóm tắt</li><li>Líp điền vào mẫu báo cáo</li><li class="duyet">Bạn theo dõi, duyệt</li></ol>
+          <p class="dinh">Chuỗi bước do người thiết&nbsp;kế sẵn, tự chạy khi có sự kiện. Vài bước do Líp làm: đọc, phân loại, tóm tắt, soạn thảo.</p>
+          <p class="thong-so"><span><b>Ai dẫn dắt:</b> kịch bản do người thiết&nbsp;kế</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></span>vừa, đường đi cố định</span></p>
+          <ol class="duong"><li class="ban">Bạn thiết&nbsp;kế kịch bản một lần</li><li class="su-kien">Có file số liệu mới</li><li>Líp tóm tắt</li><li>Líp điền vào mẫu báo&nbsp;cáo</li><li class="duyet">Bạn theo dõi, duyệt</li></ol>
           <p class="vi-du">Lần nào cũng chạy giống nhau. Ví dụ: n8n, Make, Zapier, Apps Script.</p>
         </div>
       </div>
@@ -371,21 +371,21 @@
       <div data-o="agent" role="tabpanel" aria-label="AI agent" hidden>
         <div class="hinh">
           <div class="ms" data-ms="lip" data-mood="vui" data-vay></div>
-          <div class="dong-nhan"><span class="dan-nhan">Tìm file</span><span class="dan-nhan vang">Đọc tài liệu</span><span class="dan-nhan xanh">Duyệt web</span><span class="dan-nhan tia">Chạy lệnh</span><span class="dan-nhan cam">Tạo file</span></div>
+          <div class="dong-nhan"><span class="dan-nhan">Tìm file</span><span class="dan-nhan vang">Đọc tài&nbsp;liệu</span><span class="dan-nhan xanh">Duyệt web</span><span class="dan-nhan tia">Chạy lệnh</span><span class="dan-nhan cam">Tạo file</span></div>
         </div>
         <div>
           <h3>AI agent</h3>
-          <p class="dinh">Bạn giao mục tiêu, không giao từng bước. Líp tự lập kế hoạch, chọn công cụ, làm nhiều bước, tự kiểm tra rồi báo lại.</p>
-          <p class="thong-so"><span><b>Ai dẫn dắt:</b> Líp tự lập kế hoạch</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i></span>cao</span></p>
-          <ol class="duong"><li class="ban">Bạn giao mục tiêu</li><li>Líp lập kế hoạch</li><li>Líp mở từng file, gom số liệu</li><li>Gặp file lạ, Líp tự tìm cách đọc</li><li class="duyet">Bạn quyết ở điểm quan trọng</li><li>Líp báo lại kèm ghi chú</li></ol>
-          <p class="vi-du">Ví dụ: Claude Code, Claude Cowork, ChatGPT Work.</p>
+          <p class="dinh">Bạn giao mục tiêu, không giao từng bước. Líp tự lập kế&nbsp;hoạch, chọn công&nbsp;cụ, làm nhiều bước, tự kiểm&nbsp;tra rồi báo lại.</p>
+          <p class="thong-so"><span><b>Ai dẫn dắt:</b> Líp tự lập kế&nbsp;hoạch</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i></span>cao</span></p>
+          <ol class="duong"><li class="ban">Bạn giao mục tiêu</li><li>Líp lập kế&nbsp;hoạch</li><li>Líp mở từng file, gom số liệu</li><li>Gặp file lạ, Líp tự tìm cách đọc</li><li class="duyet">Bạn quyết ở điểm quan trọng</li><li>Líp báo lại kèm ghi chú</li></ol>
+          <p class="vi-du">Ví dụ: Claude&nbsp;Code, Claude&nbsp;Cowork, ChatGPT&nbsp;Work.</p>
         </div>
       </div>
 
       <div data-o="da" role="tabpanel" aria-label="Đa tác tử" hidden>
         <div class="hinh">
           <div class="nhom">
-            <div><div class="ms" data-ms="lip" data-mau="xanh"></div><span class="dan-nhan trang">Nghiên cứu</span></div>
+            <div><div class="ms" data-ms="lip" data-mau="xanh"></div><span class="dan-nhan trang">Nghiên&nbsp;cứu</span></div>
             <div><div class="ms" data-ms="lip" data-mau="vang" data-mood="vui"></div><span class="dan-nhan trang">Viết</span></div>
             <div><div class="ms" data-ms="lip" data-mau="la"></div><span class="dan-nhan trang">Thẩm định</span></div>
             <div><div class="ms" data-ms="lip" data-mau="cam" data-mood="vui"></div><span class="dan-nhan trang">Trình bày</span></div>
@@ -393,9 +393,9 @@
         </div>
         <div>
           <h3>Đa tác tử</h3>
-          <p class="dinh">Nhiều agent phối hợp, mỗi agent một vai, như một nhóm làm việc. Hiện chủ yếu người có kỹ thuật dùng, đang dần vào sản phẩm phổ thông.</p>
+          <p class="dinh">Nhiều agent phối hợp, mỗi agent một vai, như một nhóm làm&nbsp;việc. Hiện chủ yếu người có kỹ thuật dùng, đang dần vào sản phẩm phổ thông.</p>
           <p class="thong-so"><span><b>Ai dẫn dắt:</b> nhiều Líp phối hợp</span><span><b>Tự chủ:</b><span class="pip" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></span>rất cao</span></p>
-          <ol class="duong"><li class="ban">Bạn giao mục tiêu</li><li>Líp nghiên cứu tìm thông tin</li><li>Líp viết soạn nội dung</li><li>Líp thẩm định soát lỗi</li><li>Líp trình bày dàn trang</li><li class="duyet">Bạn duyệt</li></ol>
+          <ol class="duong"><li class="ban">Bạn giao mục tiêu</li><li>Líp nghiên&nbsp;cứu tìm thông&nbsp;tin</li><li>Líp viết soạn nội&nbsp;dung</li><li>Líp thẩm định soát lỗi</li><li>Líp trình bày dàn trang</li><li class="duyet">Bạn duyệt</li></ol>
         </div>
       </div>
     </div>
@@ -446,18 +446,18 @@
           <path d="M366 46V8" stroke="#121016" stroke-width="4" stroke-linecap="round"/><path d="M368 8h26l-7 9 7 9h-26z" fill="#FFE94D" stroke="#121016" stroke-width="3" stroke-linejoin="round"/>
           <g transform="translate(328 25)"><rect x="-22" y="-15" width="44" height="26" rx="9" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="-12" y="-9" width="24" height="10" rx="4" fill="#24183D"/><circle cx="-11" cy="12" r="5" fill="#121016"/><circle cx="11" cy="12" r="5" fill="#121016"/></g>
         </svg>
-        <p class="hai-dau"><span>Bạn: chỉ đặt đích</span><span>Đích: báo cáo xong</span></p>
+        <p class="hai-dau"><span>Bạn: chỉ đặt&nbsp;đích</span><span>Đích: báo&nbsp;cáo xong</span></p>
         <div class="dong-nhan" aria-live="polite"><span class="dan-nhan binh">Mỗi lần có thể đi một đường khác</span><span class="dan-nhan tia khi-bn">Líp tự tìm đường khác</span></div>
         <dl class="so-sanh">
-          <dt>Bạn đưa</dt><dd>Mục tiêu, Líp tự lập kế hoạch</dd>
+          <dt>Bạn đưa</dt><dd>Mục tiêu, Líp tự lập kế&nbsp;hoạch</dd>
           <dt>Ổn định</dt><dd>Thấp hơn: mỗi lần có thể làm khác</dd>
           <dt>Hợp với</dt><dd>Việc phức tạp, mỗi lần một khác</dd>
         </dl>
       </div>
     </div>
     <div class="chot-duong">
-      <p class="phat-bieu" data-hien>Người vẽ đường: <mark>workflow</mark>.</p>
-      <p class="phat-bieu" data-hien>Người đặt đích: <mark>agent</mark>.</p>
+      <p class="phat-bieu" data-hien>Người vẽ&nbsp;đường: <mark>workflow</mark>.</p>
+      <p class="phat-bieu" data-hien>Người đặt&nbsp;đích: <mark>agent</mark>.</p>
     </div>
   </div>
 </section>
@@ -468,7 +468,7 @@
     <div class="dau-canh">
       <p class="chuong"><b>Chương 4</b> Kiểm soát</p>
       <h2 class="tieu-de">Tin đến đâu, giao đến đó</h2>
-      <p class="dan">Giao việc cho AI như giao cho nhân viên: mức tự chủ tăng dần theo độ tin cậy.</p>
+      <p class="dan">Giao&nbsp;việc cho AI như giao cho nhân viên: mức tự chủ tăng dần theo độ tin cậy.</p>
     </div>
     <div class="truyen">
       <div class="tranh" data-hien>
@@ -476,21 +476,21 @@
           <div class="ms" data-ms="lip" data-mood="lo" style="--co:110px"></div>
           <div class="ban-nho"><span class="giay-to" style="--r:-4deg">Đoạn 1 · đã kiểm</span><span class="giay-to" style="--r:3deg">Đoạn 2 · đã kiểm</span><span class="giay-to" style="--r:-2deg">Đoạn 3</span></div>
         </div>
-        <p><b>Việc mới, việc quan trọng</b>Như nhân viên thử việc: dùng chatbot, trợ lý; bạn kiểm tra từng bước.</p>
+        <p><b>Việc mới, việc quan trọng</b>Như nhân viên thử việc: dùng chatbot, trợ&nbsp;lý; bạn kiểm&nbsp;tra từng bước.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true" style="--nen:#E9F7C9">
           <div class="ms" data-ms="lip" data-mood="vui" style="--co:110px"></div>
-          <div class="ban-nho" style="background:var(--la)"><span class="giay-to" style="--r:-3deg">Cả bản báo cáo</span><span class="giay-to" style="--r:2deg">Duyệt kết quả</span></div>
+          <div class="ban-nho" style="background:var(--la)"><span class="giay-to" style="--r:-3deg">Cả bản báo&nbsp;cáo</span><span class="giay-to" style="--r:2deg">Duyệt kết&nbsp;quả</span></div>
         </div>
-        <p><b>Việc đã quen, đã kiểm chứng</b>Như nhân viên lâu năm: có thể tự động hoá hoặc giao agent; bạn duyệt kết quả và quyết định quan trọng.</p>
+        <p><b>Việc đã quen, đã kiểm chứng</b>Như nhân viên lâu năm: có thể tự&nbsp;động&nbsp;hoá hoặc giao agent; bạn duyệt kết&nbsp;quả và quyết định quan trọng.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true" style="--nen:var(--hong-nhat)">
           <div class="ms" data-ms="lip" data-mood="ngac" style="--co:96px"></div>
-          <div class="van-ban"><span>Thông báo gửi đối tác</span><i></i><i></i><span class="cho">Chờ bạn duyệt</span></div>
+          <div class="van-ban"><span>Thông báo gửi đối&nbsp;tác</span><i></i><i></i><span class="cho">Chờ bạn duyệt</span></div>
         </div>
-        <p><b>Con người trong vòng lặp</b>Đặt điểm duyệt ở bước quan trọng: Líp soạn xong văn bản gửi ra ngoài thì dừng chờ bạn, không tự gửi.</p>
+        <p><b>Con người trong vòng lặp</b>Đặt điểm duyệt ở bước quan trọng: Líp soạn xong văn&nbsp;bản gửi ra ngoài thì dừng chờ bạn, không tự gửi.</p>
       </div>
     </div>
     <div class="hai rui-ro">
@@ -510,15 +510,15 @@
       <div>
         <p class="chuong"><b>Chương 5</b> Khái niệm liên quan</p>
         <h2 class="tieu-de">Động cơ và chiếc xe</h2>
-        <p class="dan">Mô hình là bộ não AI. Ứng dụng là nơi bạn dùng bộ não đó. Cùng một chiếc xe có thể lắp động cơ mạnh hay động cơ tiết kiệm.</p>
+        <p class="dan">Mô&nbsp;hình là bộ não AI. Ứng&nbsp;dụng là nơi bạn dùng bộ não đó. Cùng một chiếc xe có thể lắp động cơ mạnh hay động cơ tiết kiệm.</p>
       </div>
       <div class="xe" data-hien>
         <div class="mui" aria-hidden="true"><i></i><i></i></div>
         <div class="than">
-          <p class="nhan-xe">Ứng dụng = chiếc xe</p>
+          <p class="nhan-xe">Ứng&nbsp;dụng = chiếc xe</p>
           <div class="dong-nhan"><span class="dan-nhan trang">Claude trên web</span><span class="dan-nhan trang">Trên máy tính</span><span class="dan-nhan trang">Trên điện thoại</span></div>
           <div class="dong-co">
-            <p class="nhan-xe">Mô hình = động cơ</p>
+            <p class="nhan-xe">Mô&nbsp;hình = động cơ</p>
             <div class="dong-nhan"><span class="dan-nhan">Claude Fable</span><span class="dan-nhan tia">Claude Opus</span><span class="dan-nhan xanh">Claude Sonnet</span><span class="dan-nhan cam">Claude Haiku</span></div>
           </div>
         </div>
@@ -526,9 +526,9 @@
       </div>
     </div>
     <div class="ba co-may">
-      <div data-hien><div class="ve-co"><div class="ms" data-ms="banh" data-mau="xanh" style="--s:1"></div></div><h3>Mô hình lớn</h3><p>Thông minh nhất, cho việc phức tạp. Chậm hơn, tốn lượt dùng hơn.</p></div>
-      <div data-hien><div class="ve-co"><div class="ms" data-ms="vuong" data-mau="vang" data-mood="vui" style="--s:.74"></div></div><h3>Mô hình vừa</h3><p>Cân bằng năng lực và tốc độ, hợp phần lớn việc hằng ngày.</p></div>
-      <div data-hien><div class="ve-co"><div class="ms" data-ms="tron" data-mau="la" style="--s:.5"></div></div><h3>Mô hình nhỏ</h3><p>Nhanh, rẻ, cho việc đơn giản với khối lượng lớn.</p></div>
+      <div data-hien><div class="ve-co"><div class="ms" data-ms="banh" data-mau="xanh" style="--s:1"></div></div><h3>Mô&nbsp;hình lớn</h3><p>Thông minh nhất, cho việc phức tạp. Chậm hơn, tốn lượt dùng hơn.</p></div>
+      <div data-hien><div class="ve-co"><div class="ms" data-ms="vuong" data-mau="vang" data-mood="vui" style="--s:.74"></div></div><h3>Mô&nbsp;hình vừa</h3><p>Cân bằng năng lực và tốc độ, hợp phần lớn việc hằng ngày.</p></div>
+      <div data-hien><div class="ve-co"><div class="ms" data-ms="tron" data-mau="la" style="--s:.5"></div></div><h3>Mô&nbsp;hình nhỏ</h3><p>Nhanh, rẻ, cho việc đơn giản với khối lượng lớn.</p></div>
     </div>
   </div>
 </section>
@@ -538,19 +538,19 @@
   <div class="khung">
     <div class="dau-canh">
       <h2 class="tieu-de">Líp có thêm đôi tay</h2>
-      <p class="dan">Công cụ và kết nối giúp Líp chạm vào thế giới bên ngoài khung chat.</p>
+      <p class="dan">Công&nbsp;cụ và kết nối giúp Líp chạm vào thế giới bên ngoài khung chat.</p>
     </div>
     <div class="truoc-sau">
       <div data-hien>
-        <h3>Không có công cụ</h3>
+        <h3>Không có công&nbsp;cụ</h3>
         <div class="tay"><div class="ms" data-ms="lip" data-mood="lo"></div><p><b>Líp chỉ nói được.</b> Trả lời bằng chữ, còn mọi việc bên ngoài bạn tự làm.</p></div>
         <p class="loi"><small>Líp</small>Bảng gợi ý đây. Bạn tự chép vào bảng tính và tự tạo lịch nhé!</p>
       </div>
       <div class="sau" data-hien>
-        <h3>Có công cụ, kết nối</h3>
+        <h3>Có công&nbsp;cụ, kết nối</h3>
         <div class="tay"><div class="ms" data-ms="lip" data-mood="vui" data-vay></div>
-          <div class="cot" style="gap:14px"><p><b>Líp làm được.</b> Lấy dữ liệu thật, tạo ra sản phẩm thật.</p>
-          <div class="dong-nhan"><span class="dan-nhan">Tìm kiếm web</span><span class="dan-nhan vang">Đọc Google Drive</span><span class="dan-nhan xanh">Ghi vào bảng tính</span><span class="dan-nhan cam">Tạo sự kiện trên lịch</span></div></div>
+          <div class="cot" style="gap:14px"><p><b>Líp làm được.</b> Lấy dữ&nbsp;liệu thật, tạo ra sản phẩm thật.</p>
+          <div class="dong-nhan"><span class="dan-nhan">Tìm&nbsp;kiếm web</span><span class="dan-nhan vang">Đọc Google Drive</span><span class="dan-nhan xanh">Ghi vào bảng tính</span><span class="dan-nhan cam">Tạo sự kiện trên lịch</span></div></div>
         </div>
       </div>
     </div>
@@ -561,12 +561,12 @@
 <section class="nen-toi" id="mcp">
   <div class="khung">
     <div class="dau-canh">
-      <h2 class="tieu-de">Cổng USB-C cho AI</h2>
-      <p class="dan">MCP là chuẩn mở do Anthropic giới thiệu năm 2024. Ứng dụng làm cổng kết nối một lần, nhiều công cụ AI cắm vào dùng được.</p>
+      <h2 class="tieu-de">Cổng <span class="lien">USB-C</span> cho AI</h2>
+      <p class="dan">MCP là chuẩn mở do Anthropic giới thiệu năm 2024. Ứng&nbsp;dụng làm cổng kết nối một lần, nhiều công&nbsp;cụ AI cắm vào dùng được.</p>
     </div>
     <div class="mcp">
       <div class="ben" data-hien>
-        <p>Nhiều công cụ AI</p>
+        <p>Nhiều công&nbsp;cụ AI</p>
         <div class="dau-ai" aria-hidden="true"><div class="ms" data-ms="lip" data-dang="dau" data-mau="xanh"></div><div class="ms" data-ms="lip" data-dang="dau"></div><div class="ms" data-ms="lip" data-dang="dau" data-mau="chanh" data-mood="vui"></div></div>
       </div>
       <div class="cong" data-hien>
@@ -581,12 +581,12 @@
         <b>MCP</b>
       </div>
       <div class="ben" data-hien>
-        <p>Nhiều ứng dụng, nguồn dữ liệu</p>
-        <div class="dong-nhan"><span class="dan-nhan">Kho tài liệu</span><span class="dan-nhan vang">Bảng tính</span><span class="dan-nhan xanh">Lịch</span><span class="dan-nhan tia">Hộp thư</span></div>
+        <p>Nhiều ứng&nbsp;dụng, nguồn dữ&nbsp;liệu</p>
+        <div class="dong-nhan"><span class="dan-nhan">Kho tài&nbsp;liệu</span><span class="dan-nhan vang">Bảng tính</span><span class="dan-nhan xanh">Lịch</span><span class="dan-nhan tia">Hộp thư</span></div>
       </div>
     </div>
     <div class="hai">
-      <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Thấy ứng dụng ghi “có kết nối MCP” hay “có connector cho Claude”: mình làm việc trực tiếp được với ứng dụng đó.</p></div>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Thấy ứng&nbsp;dụng ghi “có kết nối MCP” hay “có connector cho Claude”: mình làm&nbsp;việc trực tiếp được với ứng&nbsp;dụng đó.</p></div>
       <p class="nho" style="margin:0;max-width:44ch">Bạn không cần biết kỹ thuật của MCP. Từ 12/2025, MCP do Agentic AI Foundation thuộc Linux Foundation quản lý.</p>
     </div>
   </div>
@@ -603,14 +603,14 @@
     <div class="hai trai-rong">
       <ol class="chon">
         <li data-hien><p>Chỉ cần viết, hỏi, phân tích, và bạn tự dẫn dắt?</p><span class="dan-nhan chanh">Chatbot</span></li>
-        <li data-hien><p>Cần đọc file, tính toán chính xác, tạo file, lấy dữ liệu từ Drive?</p><span class="dan-nhan">Trợ lý có công cụ</span></li>
-        <li data-hien><p>Cần thông tin mới, tổng hợp từ nhiều nguồn bên ngoài?</p><span class="dan-nhan xanh">Tìm kiếm, nghiên cứu sâu</span></li>
-        <li data-hien><p>Đang làm trong một phần mềm, chỉ cần hỗ trợ nhanh tại chỗ?</p><span class="dan-nhan vang">AI tích hợp</span></li>
+        <li data-hien><p>Cần đọc file, tính toán chính xác, tạo file, lấy dữ&nbsp;liệu từ Drive?</p><span class="dan-nhan">Trợ&nbsp;lý có công&nbsp;cụ</span></li>
+        <li data-hien><p>Cần thông&nbsp;tin mới, tổng hợp từ nhiều nguồn bên ngoài?</p><span class="dan-nhan xanh">Tìm&nbsp;kiếm, nghiên&nbsp;cứu sâu</span></li>
+        <li data-hien><p>Đang làm trong một phần mềm, chỉ cần hỗ trợ nhanh tại chỗ?</p><span class="dan-nhan vang">AI tích&nbsp;hợp</span></li>
         <li data-hien><p>Việc lặp lại thường xuyên, các bước giống nhau mọi lần?</p><span class="dan-nhan cam">Workflow tự động</span></li>
         <li data-hien><p>Việc nhiều bước, mỗi lần mỗi khác, bạn chỉ muốn đặt mục tiêu?</p><span class="dan-nhan tia">AI agent</span></li>
       </ol>
       <div class="ke-ben">
-        <p class="loi" data-hien><small>Líp</small>Việc mới hay việc quan trọng thì bắt đầu ở bậc thấp: chatbot, trợ lý. Quen rồi mới giao mình nhiều hơn.</p>
+        <p class="loi" data-hien><small>Líp</small>Việc mới hay việc quan trọng thì bắt đầu ở bậc thấp: chatbot, trợ&nbsp;lý. Quen rồi mới giao mình nhiều hơn.</p>
         <div class="ms troi" data-ms="lip" data-mood="vui"></div>
       </div>
     </div>
@@ -622,10 +622,10 @@
   <div class="khung">
     <h2 class="tieu-de">Bốn hiểu lầm</h2>
     <div class="luoi-lat">
-      <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>AI nào cũng như nhau.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Mỗi loại một mức tự chủ, một thế mạnh. Chọn sai loại thì kết quả kém.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>AI nào cũng như nhau.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Mỗi loại một mức tự chủ, một thế mạnh. Chọn sai loại thì kết&nbsp;quả kém.</span></span></button>
       <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>Agent là tốt nhất, việc gì cũng dùng agent.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Agent kém ổn định hơn, cần kiểm soát hơn. Việc lặp lại, quy tắc rõ thì workflow hợp hơn.</span></span></button>
-      <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Chatbot không làm được gì nhiều.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Chatbot có công cụ và tài liệu tốt đã giải quyết được phần lớn việc văn phòng.</span></span></button>
-      <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>Tự động hoá thì không cần con người nữa.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Luôn cần người thiết kế, người theo dõi và điểm duyệt ở bước quan trọng.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Chatbot không làm được gì nhiều.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Chatbot có công&nbsp;cụ và tài&nbsp;liệu tốt đã giải quyết được phần lớn việc văn&nbsp;phòng.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>Tự&nbsp;động&nbsp;hoá thì không cần con người nữa.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Luôn cần người thiết&nbsp;kế, người theo dõi và điểm duyệt ở bước quan trọng.</span></span></button>
     </div>
   </div>
 </section>
@@ -636,11 +636,11 @@
     <p class="chuong"><b>Chương 7</b> Mang về</p>
     <h2 class="tieu-de">Năm ý mang về</h2>
     <ol>
-      <li data-hien><div class="ms" data-ms="hoa" data-mau="tia"></div>Phân loại AI theo dạng nội dung (văn bản, hình ảnh, âm thanh, video, lập trình) và theo mức tự chủ.</li>
-      <li data-hien><div class="ms" data-ms="lip" data-dang="dau"></div>Theo mức tự chủ: chatbot → trợ lý có công cụ → workflow tự động → agent → đa tác tử.</li>
-      <li data-hien><div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div>Workflow: con người vẽ đường, AI đi theo. Agent: con người đặt đích, AI tự tìm đường.</li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="tia"></div>Phân loại AI theo dạng nội&nbsp;dung (văn&nbsp;bản, hình&nbsp;ảnh, âm&nbsp;thanh, video, lập trình) và theo mức tự chủ.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau"></div>Theo mức tự chủ: chatbot → trợ&nbsp;lý có công&nbsp;cụ → workflow tự động → agent → đa tác tử.</li>
+      <li data-hien><div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div>Workflow: con người vẽ&nbsp;đường, AI đi theo. Agent: con người đặt&nbsp;đích, AI tự tìm đường.</li>
       <li data-hien><div class="ms" data-ms="vuong" data-mau="vang"></div>AI càng tự chủ thì càng cần điểm duyệt của con người.</li>
-      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Mô hình là động cơ, ứng dụng là chiếc xe. Công cụ và kết nối (MCP) giúp AI chạm vào các hệ thống khác.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Mô&nbsp;hình là động cơ, ứng&nbsp;dụng là chiếc xe. Công&nbsp;cụ và kết nối (MCP) giúp AI chạm vào các hệ thống khác.</li>
     </ol>
   </div>
 </section>
@@ -649,7 +649,7 @@
 
 <footer class="chan">
   <div class="khung">
-    <div class="dong-nhan"><span class="dan-nhan">Hết M2 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M3 · Công cụ AI</span><span class="dan-nhan vien">Càng tự chủ, càng cần duyệt</span></div>
+    <div class="dong-nhan"><span class="dan-nhan">Hết M2 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M3 · Công&nbsp;cụ AI</span><span class="dan-nhan vien">Càng tự chủ, càng cần duyệt</span></div>
     <div class="cum-khoi" aria-hidden="true">
       <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
       <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
@@ -661,7 +661,7 @@
     </div>
     <div class="hang">
       <div>
-        <p>Tiếp theo, M3: các công cụ AI và tính chất của từng công cụ.</p>
+        <p>Tiếp theo, M3: các công&nbsp;cụ AI và tính chất của từng công&nbsp;cụ.</p>
         <a class="nut" href="m3-cong-cu-ai.html">Sang M3 <span aria-hidden="true">→</span></a>
       </div>
       <div>
@@ -669,18 +669,19 @@
         <ul>
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html" aria-current="page">M2 · Các loại AI</a></li>
-          <li><a href="m3-cong-cu-ai.html">M3 · Công cụ AI</a></li>
-          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu quả</a></li>
-          <li><a href="m5-vibe-coding.html">M5 · Vibe coding</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
+          <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
         </ul>
       </div>
       <div>
         <h2 class="tieu-chan">Mở rộng</h2>
-        <ul><li>E2 · Tự động hoá</li><li>E3 · Nội dung đa phương tiện</li><li>E5 · Đo hiệu quả</li><li>E7 · Tự cập nhật AI</li></ul>
+        <ul><li><a href="e2-tu-dong-hoa.html">E2 · Tự&nbsp;động&nbsp;hoá</a></li><li><a href="e3-noi-dung-da-phuong-tien.html">E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</a></li><li><a href="e5-do-hieu-qua.html">E5 · Đo hiệu&nbsp;quả</a></li><li><a href="e7-tu-cap-nhat-ai.html">E7 · Tự cập&nbsp;nhật AI</a></li></ul>
       </div>
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
-    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>M2 · Các loại AI</span></div>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M2 · Các loại AI</span></div>
   </div>
 </footer>
 

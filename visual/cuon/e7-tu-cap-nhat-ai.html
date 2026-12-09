@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E7 · Tự cập&nbsp;nhật AI · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của E7 ===== */
+/* tiêu đề mở đầu dài hơn các module: nhỏ lại một chút để "nhật [Líp] AI" vừa một dòng */
+.mo-dau .khong-lo { font-size: clamp(46px, 7.2vw, 108px); }
+
+/* bốn bước (dùng lại ở chương 4) */
+.buoc4 { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; font: 700 15px/1.3 var(--font); }
+.buoc4 li { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 99px; border: 2.5px solid var(--muc); background: #fff; white-space: nowrap; }
+.buoc4 li + li { margin-left: 30px; }
+.buoc4 li + li::before { content: "→"; position: absolute; left: -25px; font-weight: 900; color: var(--muc); }
+.buoc4 li span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tia-nhat); font-weight: 900; }
+.buoc4 .dang { background: var(--muc); color: var(--giay); }
+.buoc4 .dang span { background: var(--hong); color: var(--muc); }
+
+/* chương 1: hôm nay / vài tháng sau */
+.han-dung .dau-o { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.han-dung .dau-o .ms { --co: 64px; }
+.phieu-l { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.phieu { margin: 0; background: #fff; border: 2.5px solid var(--muc); border-radius: 18px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; font-size: 16px; line-height: 1.4; }
+.phieu b { font: 900 clamp(19px, 1.7vw, 24px)/1.2 var(--font); }
+.phieu.cu { border-style: dashed; }
+.dau-moc { justify-self: start; rotate: -2deg; font: 800 14px/1.45 var(--font); text-transform: uppercase; color: var(--hong-chu); border: 2.5px solid var(--hong-chu); border-radius: 8px; padding: 4px 9px; }
+
+/* cây: lá đổi nhanh, gốc đổi chậm */
+.cay { margin: 0; display: grid; justify-items: center; }
+.cay .tan { width: 100%; background: var(--la); border-radius: 140px 140px 44px 44px / 110px 110px 44px 44px; padding: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 52px) clamp(26px, 3vw, 36px); display: grid; gap: 16px; justify-items: center; text-align: center; }
+.cay .tan .dong-nhan { justify-content: center; }
+.cay .than { width: 46px; height: clamp(34px, 4vw, 54px); background: var(--tim-than); }
+.cay .goc { width: 100%; background: var(--muc); color: var(--giay); border-radius: 30px; padding: clamp(22px, 3vw, 34px); }
+.cay .tang { font: 900 clamp(22px, 2.2vw, 30px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
+.cay .goc ul { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.cay-ben { display: grid; gap: 18px; align-content: center; }
+
+/* gạch vàng không thấy trên nền vàng: đổi sang gạch trắng */
+.nen-vang mark { box-shadow: inset 0 -.4em #fff; }
+
+/* xen */
+.xen .dong-nhan { justify-content: center; }
+
+/* năm từ */
+.tu5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.tu5 .the { padding: 20px; gap: 8px; }
+.tu5 .dau-tu { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; }
+.tu5 .dau-tu svg { width: 52px; }
+.tu5 .the h3 { font-size: clamp(19px, 1.5vw, 22px); }
+.tu5 .mono { margin: 0; color: var(--muc); }
+.tu5 .the p { font-size: 16px; line-height: 1.45; }
+.tu5 .the .luu-y { background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+
+/* bốn nguồn */
+.nguon4 .the { gap: 10px; }
+.dau-nguon { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 84px; }
+.dau-nguon .ms { --co: 72px; }
+.dau-nguon .dan-nhan { font-size: 14px; padding: 7px 14px; }
+.nguon4 .the h3 { font-weight: 900; text-transform: uppercase; line-height: 1.2; letter-spacing: -.02em; }
+.nguon4 .vd { font-size: 16px; line-height: 1.45; }
+.duoc, .luu { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.45; }
+.duoc b, .luu b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 900 15px/1 var(--font); background: var(--la); }
+.luu b { background: var(--hong); }
+
+/* tin kém tin cậy */
+.dau-hieu { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font: 700 clamp(18px, 1.6vw, 22px)/1.35 var(--font); }
+.dau-hieu li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; }
+.so { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--hong); color: var(--muc); font: 900 16px/1 var(--font); }
+.dau-hieu .so { width: 40px; height: 40px; font-size: 18px; }
+.bai-dang { margin: 0; background: #fff; color: var(--muc); border-radius: 28px; padding: clamp(20px, 2.6vw, 32px); display: grid; gap: 16px; rotate: -1deg; }
+.bai-dang figcaption { font: 500 13px var(--mono); color: var(--muc-2); }
+.bai-dau { display: flex; align-items: center; gap: 12px; }
+.bai-dau .avt { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--cam); display: grid; place-items: center; font: 900 22px/1 var(--font); }
+.bai-dau p { margin: 0; display: grid; gap: 6px; font-size: 15px; }
+.bai-dau p b { font-size: 17px; }
+.dong-so { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center; margin: 0; }
+.bai-dang .tit { font: 900 clamp(21px, 2.1vw, 29px)/1.3 var(--font); text-transform: uppercase; letter-spacing: -.02em; }
+.nut-gia { justify-self: start; background: var(--muc); color: var(--giay); border-radius: 99px; padding: 10px 18px; font: 700 16px/1.3 var(--font); }
+
+/* bộ lọc */
+.pheu { margin: 0; display: grid; justify-items: center; }
+.tin-vao { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; padding-inline: 3%; margin-bottom: 14px; }
+.tin-vao .giay-to:nth-child(4n+1) { --r: -4deg; } .tin-vao .giay-to:nth-child(4n+2) { --r: 3deg; }
+.tin-vao .giay-to:nth-child(4n+3) { --r: -2deg; } .tin-vao .giay-to:nth-child(4n) { --r: 5deg; }
+.mieng { width: 100%; height: clamp(70px, 8vw, 110px); background: var(--tim); clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%); }
+.pheu .noi { margin-top: 12px; }
+.pheu .noi .ms { --co: 96px; }
+.mui { font: 900 28px/1 var(--font); margin: 10px 0; }
+.tin-ra { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; }
+
+/* thử lọc */
+.loc-tin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+.tin-loc { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 20px; display: grid; gap: 12px; }
+.nguon-tin { margin: 0; display: flex; align-items: center; gap: 8px; font: 500 13px/1.4 var(--mono); color: var(--muc-2); }
+.nguon-tin::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.tin-loc h3 { font: 800 clamp(18px, 1.5vw, 21px)/1.35 var(--font); margin: 0; }
+.chon { display: flex; flex-wrap: wrap; gap: 8px; }
+.chon button { min-height: 44px; border: 2.5px solid var(--muc); background: var(--giay); border-radius: 99px; padding: 8px 14px; font: 700 15px/1.2 var(--font); white-space: nowrap; cursor: pointer; transition: transform .15s var(--ease), background .15s; }
+.chon button:hover { transform: translateY(-2px); }
+.chon [data-k="thu"][aria-pressed="true"] { background: var(--la); }
+.chon [data-k="theo"][aria-pressed="true"] { background: var(--vang); }
+.chon [data-k="bo"][aria-pressed="true"] { background: var(--muc); color: var(--giay); }
+.ket-loc { margin: 0; font-weight: 800; }
+.giai-loc { margin: 0; background: var(--tia-nhat); border-radius: 14px; padding: 10px 14px; font-size: 16px; line-height: 1.45; }
+.tong-loc { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; background: var(--muc); color: var(--giay); border-radius: 26px; padding: 16px 22px; }
+.tong-loc > .ms { --co: 60px; }
+.trang-thai { margin: 0; flex: 1 1 280px; font: 700 18px/1.4 var(--font); }
+.dem-l { display: flex; flex-wrap: wrap; gap: 8px; }
+.dem { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 6px 14px; font: 700 15px/1.3 var(--font); background: var(--la); color: var(--muc); white-space: nowrap; }
+.dem.theo { background: var(--vang); } .dem.bo { background: var(--giay); }
+.tong-loc .nut { background: var(--giay); color: var(--muc); padding: 11px 22px; font-size: 16px; }
+.tong-loc .nut:hover { background: var(--tim); color: #fff; }
+
+/* thử có kiểm soát */
+.phieu-thu { position: relative; background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: clamp(34px, 3.4vw, 44px) clamp(20px, 2.6vw, 34px) clamp(22px, 2.6vw, 32px); display: grid; gap: 16px; }
+.phieu-thu .kep { position: absolute; top: -16px; left: 50%; translate: -50% 0; width: 110px; height: 30px; border-radius: 10px; background: var(--tim-than); }
+.phieu-thu h3 { font: 900 clamp(22px, 2.2vw, 30px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
+.phieu-thu ul, .hop-voi { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.phieu-thu li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 16px; line-height: 1.45; }
+.phieu-thu li b { display: block; font: 800 18px/1.3 var(--font); }
+.o-tich { width: 34px; height: 34px; border: 2.5px solid var(--muc); border-radius: 9px; background: var(--la); display: grid; place-items: center; }
+.o-tich svg { width: 20px; }
+
+/* ghi lại và chia sẻ */
+.tranh .ve .ms { --co: 104px; }
+.tranh .ve .ban-be .ms { --co: 50px; }
+.tranh .ve svg.hop-ho-so { width: min(100%, 190px); }
+.giay-to.tot { background: var(--la); }
+.ba-noi { margin-top: clamp(32px, 4vw, 52px); }
+.ba-noi .the { grid-template-columns: 64px 1fr; align-items: start; column-gap: 16px; }
+.ba-noi .the > svg { width: 64px; grid-row: span 2; }
+.ba-noi .the p { font-size: 16px; line-height: 1.45; }
+.ket-chia-se { margin: clamp(28px, 3.5vw, 44px) 0 0; max-width: 44ch; }
+
+/* rà soát: lịch một năm */
+.lich-nam { background: #fff; border: 2.5px solid var(--muc); border-radius: 28px; overflow: hidden; }
+.lich-dau { background: var(--tim); color: #fff; padding: 16px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.lich-dau b { font: 900 clamp(20px, 2vw, 26px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.02em; }
+.lich-dau span { font: 500 13px/1.4 var(--mono); }
+.quy4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.2vw, 14px); padding: clamp(14px, 2vw, 22px); }
+.quy4 > div { display: grid; gap: 8px; align-content: start; }
+.quy4 h3 { margin: 0; text-align: center; font: 800 15px/1.3 var(--font); }
+.quy4 > div > span { display: grid; place-items: center; min-height: 52px; border-radius: 12px; background: var(--giay); font: 800 clamp(17px, 1.6vw, 21px)/1.2 var(--font); }
+.quy4 .ra { background: var(--tia); padding: 6px 0 8px; gap: 2px; }
+.quy4 .ra .ms { --co: 42px; }
+.lich-chu { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 22px 20px; font-size: 15px; }
+.lich-chu .ms { --co: 34px; }
+.hoi-lai { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.hoi-lai li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; font: 700 clamp(18px, 1.6vw, 21px)/1.35 var(--font); }
+.dau-hoi { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--vang); border: 2.5px solid var(--muc); font: 900 20px/1 var(--font); }
+.hoi-lai small { display: block; margin-top: 2px; font: 500 15px/1.4 var(--font); color: var(--muc-2); }
+
+/* AI champion: cầu nối */
+.cau-noi { display: grid; grid-template-columns: 1fr minmax(24px, .45fr) auto minmax(24px, .45fr) 1fr; align-items: center; gap: 12px; background: #fff; border: 2.5px solid var(--muc); border-radius: 30px; padding: clamp(20px, 3vw, 36px); margin-bottom: clamp(30px, 3.6vw, 46px); }
+.ben { display: grid; justify-items: center; text-align: center; gap: 10px; }
+.ben b { font: 800 17px/1.3 var(--font); max-width: 20ch; }
+.ben .ban-be { gap: 6px; }
+.ben .ban-be .ms { --co: 58px; }
+.ben > .ms { --co: 86px; }
+.ben.giua > .ms { --co: clamp(110px, 11vw, 150px); }
+.day { height: 0; border-top: 3px dashed var(--muc); }
+.vai5 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: v; }
+.vai5 li { counter-increment: v; background: var(--c); border-radius: 24px; padding: 18px; display: grid; gap: 8px; align-content: start; font-size: 16px; line-height: 1.45; }
+.vai5 li::before { content: counter(v); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 900 16px/1 var(--font); }
+.vai5 b { font: 900 clamp(19px, 1.6vw, 23px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.02em; }
+
+/* ai hợp: thẻ đeo */
+.hop-voi { margin-bottom: 28px; }
+.hop-voi li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; font: 700 clamp(18px, 1.6vw, 21px)/1.35 var(--font); }
+.the-deo { margin: 0; display: grid; justify-items: center; }
+.day-deo { width: 26px; height: clamp(56px, 6vw, 90px); background: var(--tim); }
+.the-ten { width: min(100%, 310px); background: #fff; border: 2.5px solid var(--muc); border-radius: 28px; padding: 16px 22px 26px; display: grid; justify-items: center; gap: 8px; text-align: center; rotate: 2deg; }
+.lo-deo { width: 56px; height: 12px; border-radius: 99px; background: var(--giay); border: 2.5px solid var(--muc); margin-bottom: 4px; }
+.the-ten .anh { width: 100%; background: var(--tia); border-radius: 20px; padding: 14px; display: grid; place-items: center; }
+.the-ten .anh .ms { --co: 132px; }
+.ten-chuc { margin: 4px 0 0; font: 900 clamp(26px, 2.6vw, 34px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.03em; }
+.ten-phong { margin: 0; font: 500 13px/1.4 var(--mono); color: var(--muc-2); }
+
+@media (max-width: 1100px) {
+  .tu5 { grid-template-columns: repeat(3, 1fr); }
+  .vai5 { grid-template-columns: repeat(3, 1fr); }
+  .loc-tin { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 820px) {
+  .tu5 { grid-template-columns: 1fr 1fr; }
+  .cau-noi { grid-template-columns: 1fr; }
+  .day { width: 0; height: 30px; border-top: 0; border-left: 3px dashed var(--muc); justify-self: center; }
+}
+@media (max-width: 700px) {
+  .vai5 { grid-template-columns: 1fr 1fr; }
+  .loc-tin { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .tu5, .vai5 { grid-template-columns: 1fr; }
+  .phieu-l { grid-template-columns: 1fr; }
+  .buoc4 { gap: 8px; } .buoc4 li + li { margin-left: 0; } .buoc4 li + li::before { content: none; }
+  .ba-noi .the { grid-template-columns: 1fr; } .ba-noi .the > svg { grid-row: auto; }
+}
+/* chuyển động riêng (nhấc nút khi rê chuột) đã bị tắt bởi quy tắc prefers-reduced-motion chung trong ltl-cuon.css */
+</style>
+</head>
+<body>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#vi-sao">Vì sao</a>
+      <a href="#nguon">Nguồn tin</a>
+      <a href="#thu-loc">Thử lọc tin</a>
+      <a href="#champion">AI champion</a>
+    </nav>
+    <span class="phai">E7 · Tự cập&nbsp;nhật AI</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>E7</b> Mở rộng · bài cuối</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Tự cập<br><span class="lien">nhật <span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span> AI</span></span><span class="an-di">Tự cập&nbsp;nhật AI</span></h1>
+      <p class="tom">AI đổi theo tuần, theo tháng. Khoá học chỉ là điểm bắt đầu; thứ giữ được lâu là nền tảng và thói quen tự&nbsp;cập&nbsp;nhật.</p>
+      <a class="nut" href="#vi-sao">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Mình thay đổi theo tuần, theo tháng. Cùng học cách theo kịp&nbsp;nhé!</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="ban-be" aria-hidden="true">
+        <div class="ms troi" data-ms="banh" data-mau="xanh"></div><div class="ms troi" data-ms="vuong" data-mau="vang" data-mood="vui"></div>
+        <div class="ms troi" data-ms="co" data-mau="cam"></div><div class="ms troi" data-ms="hoa" data-mau="la" data-mood="vui"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÌ SAO: HẠN SỬ DỤNG -->
+<section class="nen-tia" id="vi-sao">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 1</b> Vì sao</p>
+      <h2 class="tieu-de">Kiến&nbsp;thức có hạn&nbsp;sử&nbsp;dụng</h2>
+      <p class="ke-chuyen" data-chu>AI thay đổi theo tuần, theo tháng: mô&nbsp;hình mới, tính&nbsp;năng mới, giá mới, công&nbsp;cụ mới. Công&nbsp;cụ cũ cũng đổi cách&nbsp;dùng.</p>
+    </div>
+    <div class="truoc-sau han-dung">
+      <div data-hien>
+        <div class="dau-o"><h3>Hôm nay</h3><div class="ms" data-ms="lip" data-dang="dau"></div></div>
+        <div class="phieu-l">
+          <p class="phieu"><b>Mẹo hay</b>Đang rất có&nbsp;ích.</p>
+          <p class="phieu"><b>Giới hạn</b>AI chưa làm&nbsp;được.</p>
+        </div>
+      </div>
+      <div class="sau" data-hien>
+        <div class="dau-o"><h3>Vài tháng sau</h3><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div></div>
+        <div class="phieu-l">
+          <p class="phieu cu"><b>Mẹo hay</b><span class="dau-moc">Thừa: AI đã tự làm tốt&nbsp;hơn</span></p>
+          <p class="phieu cu"><b>Giới hạn</b><span class="dau-moc">Biến mất sau một lần cập&nbsp;nhật</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỔI NHANH, ĐỔI CHẬM -->
+<section class="nen-vang">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Lá đổi&nbsp;nhanh, gốc đổi&nbsp;chậm</h2>
+      <p class="dan">Kiến thức về AI có hai lớp. Mỗi lớp một cách&nbsp;học.</p>
+    </div>
+    <div class="hai">
+      <figure class="cay" data-hien>
+        <div class="tan">
+          <p class="tang">Đổi nhanh</p>
+          <div class="dong-nhan">
+            <span class="dan-nhan trang">Tên công&nbsp;cụ</span><span class="dan-nhan trang">Tính năng</span><span class="dan-nhan trang">Giá</span>
+            <span class="dan-nhan trang">Giao diện</span><span class="dan-nhan trang">Thứ hạng các mô&nbsp;hình</span>
+          </div>
+        </div>
+        <div class="than" aria-hidden="true"></div>
+        <div class="goc">
+          <p class="tang">Đổi chậm</p>
+          <ul>
+            <li>AI dự đoán, không tra cứu</li>
+            <li>Chất&nbsp;lượng đầu ra phụ&nbsp;thuộc ngữ&nbsp;cảnh</li>
+            <li>Cần kiểm duyệt</li>
+            <li>Con người chịu trách&nbsp;nhiệm</li>
+          </ul>
+        </div>
+      </figure>
+      <div class="cay-ben">
+        <p class="phat-bieu" data-hien>Học kỹ <mark>gốc</mark>, cập&nbsp;nhật&nbsp;lá.</p>
+        <p class="dan">Học kỹ phần thay đổi chậm. Cập&nbsp;nhật thường xuyên phần thay đổi&nbsp;nhanh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XEN -->
+<section class="xen">
+  <div class="khung">
+    <p class="cau-xen" data-hien>Khoá học chỉ là<br>điểm <span class="chu-sap" aria-hidden="true"><span>b</span><span>ắ</span><span>t</span> <span>đ</span><span>ầ</span><span>u</span></span><span class="an-di">bắt đầu</span>.</p>
+    <p class="dan">Thứ giữ được lâu là nền tảng và thói quen tự&nbsp;cập&nbsp;nhật.</p>
+    <div class="dong-nhan">
+      <span class="dan-nhan chanh">Bản chất AI</span><span class="dan-nhan xanh">Cách giao&nbsp;việc</span><span class="dan-nhan vang">Quản trị source</span>
+      <span class="dan-nhan tia">Tư duy đo lường</span><span class="dan-nhan den">Thói quen tự cập&nbsp;nhật</span>
+    </div>
+  </div>
+</section>
+
+<!-- NĂM TỪ -->
+<section class="nen-hong" id="tu-ngu">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 2</b> Từ ngữ</p>
+      <h2 class="tieu-de">Năm từ trong tin&nbsp;AI</h2>
+      <p class="dan">Biết năm từ này, đọc tin về AI là hiểu tin đang nói&nbsp;gì.</p>
+    </div>
+    <div class="tu5">
+      <div class="the xanh dac" data-hien>
+        <div class="dau-tu"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="26" width="44" height="30" rx="5" fill="#fff" stroke="#121016" stroke-width="3"/><rect x="6" y="16" width="52" height="12" rx="4" fill="#F07A95" stroke="#121016" stroke-width="3"/><path d="M32 16V56" stroke="#121016" stroke-width="3"/><path d="M32 16c-4-10-16-10-14-2M32 16c4-10 16-10 14-2" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg><h3>Phát hành mô&nbsp;hình</h3></div>
+        <p class="mono">model release</p>
+        <p>Hãng AI ra mô&nbsp;hình mới, hoặc phiên bản mới của mô&nbsp;hình&nbsp;cũ.</p>
+      </div>
+      <div class="the chanh dac" data-hien>
+        <div class="dau-tu"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 6H42L54 18V58H12Z" fill="#fff" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M42 6V18H54" fill="none" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M20 29h4M30 29h16M20 39h4M30 39h16M20 49h4M30 49h10" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg><h3>Ghi chú phát&nbsp;hành</h3></div>
+        <p class="mono">release notes, changelog</p>
+        <p>Danh sách thay đổi mỗi lần cập&nbsp;nhật: tính năng mới, sửa lỗi, đổi cách&nbsp;dùng.</p>
+      </div>
+      <div class="the tia dac" data-hien>
+        <div class="dau-tu"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 56H58" stroke="#121016" stroke-width="3" stroke-linecap="round"/><rect x="12" y="34" width="10" height="22" fill="#fff" stroke="#121016" stroke-width="3"/><rect x="27" y="14" width="10" height="42" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="42" y="26" width="10" height="30" fill="#fff" stroke="#121016" stroke-width="3"/></svg><h3>Benchmark</h3></div>
+        <p class="mono">bài kiểm&nbsp;tra chuẩn</p>
+        <p>So năng lực các mô&nbsp;hình: toán, lập trình, suy&nbsp;luận…</p>
+        <p class="luu-y"><b>Chỉ để tham khảo.</b> Quan trọng là làm tốt việc thật của&nbsp;bạn.</p>
+      </div>
+      <div class="the la dac" data-hien>
+        <div class="dau-tu"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M27 6V24L10 52a4 4 0 0 0 3.5 6h37a4 4 0 0 0 3.5-6L37 24V6Z" fill="#fff"/><path d="M16.5 41.5H47.5L53.5 52a3.6 3.6 0 0 1-3.1 5.5H13.6a3.6 3.6 0 0 1-3.1-5.5Z" fill="#F2935C"/><circle cx="28" cy="48" r="3" fill="#fff"/><circle cx="38" cy="51" r="2" fill="#fff"/><path d="M23 6H41M27 6V24L10 52a4 4 0 0 0 3.5 6h37a4 4 0 0 0 3.5-6L37 24V6" fill="none" stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Bản thử&nbsp;nghiệm</h3></div>
+        <p class="mono">beta, research preview</p>
+        <p>Tính năng mới cho người dùng thử; có thể chưa ổn định, còn thay&nbsp;đổi.</p>
+      </div>
+      <div class="the vang dac" data-hien>
+        <div class="dau-tu"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M18 38L22 54H30L27 41" fill="#fff" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M8 26H18L42 12V52L18 38H8Z" fill="#F07A95" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M50 22l6-4M52 32h7M50 42l6 4" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg><h3>Hype</h3></div>
+        <p class="mono">sự thổi phồng</p>
+        <p>Được nhắc rất nhiều trên mạng, nhưng chưa chắc hữu ích cho việc của&nbsp;bạn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BỐN NGUỒN -->
+<section id="nguon">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 3</b> Nguồn tin</p>
+      <h2 class="tieu-de">Bốn loại nguồn&nbsp;tin</h2>
+      <p class="dan">Mỗi loại có điểm mạnh và chỗ cần lưu&nbsp;ý. <mark>Ưu tiên nguồn chính&nbsp;thức.</mark></p>
+    </div>
+    <div class="bon nguon4">
+      <div class="the" data-hien>
+        <div class="dau-nguon"><div class="ms" data-ms="banh" data-mau="xanh" data-mood="vui"></div><span class="dan-nhan den">Ưu&nbsp;tiên</span></div>
+        <h3>Chính thức</h3>
+        <p class="vd">Trang tin tức, release notes, tài&nbsp;liệu hướng dẫn, khoá học miễn phí của Anthropic, OpenAI, Google.</p>
+        <p class="duoc"><b aria-label="Ưu điểm">+</b><span>Chính xác, đầy đủ.</span></p>
+        <p class="luu"><b aria-label="Lưu ý">!</b><span>Có thể nhiều chi tiết kỹ thuật.</span></p>
+      </div>
+      <div class="the" data-hien>
+        <div class="dau-nguon"><div class="ms" data-ms="vuong" data-mau="vang"></div></div>
+        <h3>Tổng hợp</h3>
+        <p class="vd">Bản tin AI hằng tuần, kênh YouTube, podcast về&nbsp;AI.</p>
+        <p class="duoc"><b aria-label="Ưu điểm">+</b><span>Tiết kiệm thời&nbsp;gian, có phân tích.</span></p>
+        <p class="luu"><b aria-label="Lưu ý">!</b><span>Chọn nguồn uy tín; một số nguồn giật tít.</span></p>
+      </div>
+      <div class="the" data-hien>
+        <div class="dau-nguon"><div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div></div>
+        <h3>Cộng&nbsp;đồng</h3>
+        <p class="vd">Nhóm, diễn đàn về AI trong và ngoài&nbsp;nước.</p>
+        <p class="duoc"><b aria-label="Ưu điểm">+</b><span>Kinh nghiệm thực tế, mẹo dùng.</span></p>
+        <p class="luu"><b aria-label="Lưu ý">!</b><span>Nhiều thông&nbsp;tin chưa kiểm chứng.</span></p>
+      </div>
+      <div class="the" data-hien>
+        <div class="dau-nguon"><div class="ms" data-ms="hoa" data-mau="la"></div></div>
+        <h3>Nội&nbsp;bộ</h3>
+        <p class="vd">AI champion các phòng, buổi chia sẻ, kho chia sẻ&nbsp;chung.</p>
+        <p class="duoc"><b aria-label="Ưu điểm">+</b><span>Gắn với việc thật của LtL.</span></p>
+        <p class="luu"><b aria-label="Lưu ý">!</b><span>Cần duy trì đều đặn.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIN KÉM TIN CẬY -->
+<section class="nen-toi" id="tin-kem">
+  <div class="khung hai">
+    <div>
+      <h2 class="tieu-de">Nhận&nbsp;ra tin kém tin&nbsp;cậy</h2>
+      <p class="dan">Gặp những dấu hiệu này thì cảnh&nbsp;giác.</p>
+      <ol class="dau-hieu">
+        <li data-hien><span class="so">1</span>Tiêu đề giật&nbsp;gân</li>
+        <li data-hien><span class="so">2</span>Không dẫn nguồn gốc của thông&nbsp;tin</li>
+        <li data-hien><span class="so">3</span>Chủ yếu để bán khoá học, bán sản&nbsp;phẩm</li>
+        <li data-hien><span class="so">4</span>Hứa hẹn kết&nbsp;quả mà không có ví dụ cụ&nbsp;thể</li>
+      </ol>
+    </div>
+    <figure class="bai-dang" data-hien>
+      <figcaption>Bài đăng giả định, chỉ là ví dụ</figcaption>
+      <div class="bai-dau">
+        <span class="avt" aria-hidden="true">?</span>
+        <p><b>Một trang trên mạng</b><span class="dong-so"><span class="so">2</span><span>Nguồn: không ghi</span></span></p>
+      </div>
+      <p class="dong-so tit"><span class="so">1</span><span>AI thay thế 100% nhân viên! Công&nbsp;cụ này sẽ khiến bạn&nbsp;giàu</span></p>
+      <p class="dong-so"><span class="so">4</span><span>Làm nhanh gấp bội, đảm bảo thành&nbsp;công.</span></p>
+      <p class="dong-so"><span class="so">3</span><span class="nut-gia">Mua khoá học&nbsp;ngay</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- BỘ LỌC -->
+<section id="loc">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 4</b> Phương pháp</p>
+      <h2 class="tieu-de">Bốn bước tự&nbsp;cập&nbsp;nhật</h2>
+      <ol class="buoc4" aria-label="Bốn bước tự cập nhật"><li class="dang" aria-current="step"><span>1</span>Lọc</li><li><span>2</span>Thử</li><li><span>3</span>Ghi lại, chia sẻ</li><li><span>4</span>Rà soát</li></ol>
+    </div>
+    <div class="hai">
+      <div>
+        <h3 class="tieu-vua">Lọc: chỉ giữ điều giúp&nbsp;được việc của&nbsp;mình</h3>
+        <p class="dan">Không cần biết mọi công&nbsp;cụ mới. Với mỗi tin, tự hỏi một câu. Nếu không, bỏ&nbsp;qua.</p>
+      </div>
+      <figure class="pheu" data-hien>
+        <div class="tin-vao" aria-hidden="true">
+          <span class="giay-to">Mô&nbsp;hình mới</span><span class="giay-to">Bảng xếp hạng</span><span class="giay-to">Mẹo hay</span>
+          <span class="giay-to">Công&nbsp;cụ lạ</span><span class="giay-to">Tin giật tít</span><span class="giay-to">Bản beta</span>
+          <span class="giay-to">Giá mới</span><span class="giay-to">Khoá học bí kíp</span><span class="giay-to">Giao diện mới</span>
+        </div>
+        <div class="mieng" aria-hidden="true"></div>
+        <div class="noi"><div class="ms" data-ms="lip"></div><p class="loi">Tin này có giúp việc bạn làm hằng tuần&nbsp;không?</p></div>
+        <span class="mui" aria-hidden="true">↓</span>
+        <figcaption class="tin-ra"><span class="dan-nhan">Tính năng đọc bảng tính</span><span class="dan-nhan">Mẹo soạn báo&nbsp;cáo</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- THỬ LỌC -->
+<section class="nen-tia" id="thu-loc">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Thử lọc sáu&nbsp;tin</h2>
+      <p class="dan">Giả sử hằng tuần bạn soạn văn&nbsp;bản, làm báo&nbsp;cáo, tổng hợp số liệu. Xếp mỗi tin vào một ô, rồi xem Líp xếp thế&nbsp;nào.</p>
+      <span class="dan-nhan den">Tin giả định, chỉ là ví dụ</span>
+    </div>
+    <div class="loc-tin">
+      <article class="tin-loc" data-dung="thu" style="--c:var(--xanh)">
+        <p class="nguon-tin">Ví dụ 1 · Ghi chú phát hành, nguồn chính thức</p>
+        <h3>Công&nbsp;cụ AI bạn đang&nbsp;dùng giờ đọc được file bảng&nbsp;tính và tự vẽ biểu&nbsp;đồ.</h3>
+        <div class="chon" role="group" aria-label="Xếp tin ví dụ 1"><button type="button" data-k="thu" aria-pressed="false">Đáng thử ngay</button><button type="button" data-k="theo" aria-pressed="false">Để theo dõi</button><button type="button" data-k="bo" aria-pressed="false">Bỏ qua</button></div>
+        <p class="ket-loc" aria-live="polite"></p>
+        <p class="giai-loc" hidden>Nguồn chính thức, giúp đúng việc tổng hợp số liệu hằng tuần. Thử trên một bảng nhỏ, số liệu không nhạy cảm, rồi so với cách đang&nbsp;làm.</p>
+      </article>
+      <article class="tin-loc" data-dung="bo" style="--c:var(--hong)">
+        <p class="nguon-tin">Ví dụ 2 · Bài đăng mạng xã hội, không ghi nguồn</p>
+        <h3>AI sẽ thay thế 100% nhân viên văn&nbsp;phòng!</h3>
+        <div class="chon" role="group" aria-label="Xếp tin ví dụ 2"><button type="button" data-k="thu" aria-pressed="false">Đáng thử ngay</button><button type="button" data-k="theo" aria-pressed="false">Để theo dõi</button><button type="button" data-k="bo" aria-pressed="false">Bỏ qua</button></div>
+        <p class="ket-loc" aria-live="polite"></p>
+        <p class="giai-loc" hidden>Tiêu đề giật gân, không dẫn nguồn: hai dấu hiệu của nguồn kém tin&nbsp;cậy.</p>
+      </article>
+      <article class="tin-loc" data-dung="theo" data-cung="thu" style="--c:var(--vang)">
+        <p class="nguon-tin">Ví dụ 3 · Bản tin AI hằng tuần, nguồn tổng hợp</p>
+        <h3>Mô&nbsp;hình mới của một hãng AI vừa đứng&nbsp;đầu bảng&nbsp;benchmark.</h3>
+        <div class="chon" role="group" aria-label="Xếp tin ví dụ 3"><button type="button" data-k="thu" aria-pressed="false">Đáng thử ngay</button><button type="button" data-k="theo" aria-pressed="false">Để theo dõi</button><button type="button" data-k="bo" aria-pressed="false">Bỏ qua</button></div>
+        <p class="ket-loc" aria-live="polite"></p>
+        <p class="giai-loc" hidden>Benchmark chỉ để tham khảo. Điều quan trọng là mô&nbsp;hình làm tốt việc thật của bạn: khi công&nbsp;cụ của bạn có mô&nbsp;hình này, thử trên một việc&nbsp;nhỏ.</p>
+      </article>
+      <article class="tin-loc" data-dung="thu" data-cung="theo" style="--c:var(--cam)">
+        <p class="nguon-tin">Ví dụ 4 · Nhóm cộng&nbsp;đồng về AI</p>
+        <h3>Mẹo: đưa AI báo&nbsp;cáo tuần&nbsp;trước làm&nbsp;mẫu để soạn báo&nbsp;cáo tuần&nbsp;này, kèm ảnh trước và&nbsp;sau.</h3>
+        <div class="chon" role="group" aria-label="Xếp tin ví dụ 4"><button type="button" data-k="thu" aria-pressed="false">Đáng thử ngay</button><button type="button" data-k="theo" aria-pressed="false">Để theo dõi</button><button type="button" data-k="bo" aria-pressed="false">Bỏ qua</button></div>
+        <p class="ket-loc" aria-live="polite"></p>
+        <p class="giai-loc" hidden>Cộng&nbsp;đồng cho mẹo thực tế nhưng chưa kiểm chứng. Mẹo này giúp đúng việc hằng tuần và có ví dụ cụ thể: thử trên một bản nhỏ để tự kiểm&nbsp;chứng.</p>
+      </article>
+      <article class="tin-loc" data-dung="bo" style="--c:var(--tia)">
+        <p class="nguon-tin">Ví dụ 5 · Quảng cáo khoá học</p>
+        <h3>Bí kíp AI: dùng công&nbsp;cụ này, bạn sẽ giàu. Chỉ còn 3&nbsp;suất!</h3>
+        <div class="chon" role="group" aria-label="Xếp tin ví dụ 5"><button type="button" data-k="thu" aria-pressed="false">Đáng thử ngay</button><button type="button" data-k="theo" aria-pressed="false">Để theo dõi</button><button type="button" data-k="bo" aria-pressed="false">Bỏ qua</button></div>
+        <p class="ket-loc" aria-live="polite"></p>
+        <p class="giai-loc" hidden>Chủ yếu để bán khoá học, hứa hẹn mà không có ví dụ cụ&nbsp;thể.</p>
+      </article>
+      <article class="tin-loc" data-dung="bo" data-cung="theo" style="--c:var(--xanh)">
+        <p class="nguon-tin">Ví dụ 6 · Ghi chú phát hành, nguồn chính thức</p>
+        <h3>Công&nbsp;cụ AI bạn đang&nbsp;dùng có tính&nbsp;năng dựng video từ kịch&nbsp;bản, đang là bản thử&nbsp;nghiệm.</h3>
+        <div class="chon" role="group" aria-label="Xếp tin ví dụ 6"><button type="button" data-k="thu" aria-pressed="false">Đáng thử ngay</button><button type="button" data-k="theo" aria-pressed="false">Để theo dõi</button><button type="button" data-k="bo" aria-pressed="false">Bỏ qua</button></div>
+        <p class="ket-loc" aria-live="polite"></p>
+        <p class="giai-loc" hidden>Nguồn chính thức, nhưng bạn không làm video hằng tuần. Không giúp được việc của mình thì bỏ&nbsp;qua.</p>
+      </article>
+    </div>
+    <div class="tong-loc">
+      <div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>
+      <p class="trang-thai" aria-live="polite">Chưa xếp tin nào. Chọn một ô dưới mỗi tin.</p>
+      <div class="dem-l">
+        <span class="dem">Đáng thử ngay <b data-dem="thu">0</b></span><span class="dem theo">Để theo dõi <b data-dem="theo">0</b></span><span class="dem bo">Bỏ qua <b data-dem="bo">0</b></span>
+      </div>
+      <button type="button" class="nut xep-lai" hidden>Xếp lại <span aria-hidden="true">↺</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- THỬ CÓ KIỂM SOÁT -->
+<section id="thu">
+  <div class="khung hai">
+    <div>
+      <ol class="buoc4" aria-label="Bốn bước tự cập nhật"><li><span>1</span>Lọc</li><li class="dang" aria-current="step"><span>2</span>Thử</li><li><span>3</span>Ghi lại, chia sẻ</li><li><span>4</span>Rà soát</li></ol>
+      <h2 class="tieu-de">Thử có kiểm&nbsp;soát</h2>
+      <p class="dan">Tin đã qua bộ lọc thì thử. Thử nhỏ, an toàn, và so sánh&nbsp;thật.</p>
+      <div class="noi" data-hien><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Công&nbsp;cụ lạ? Đọc chính sách dữ&nbsp;liệu trước khi đưa tài&nbsp;liệu công ty vào&nbsp;nhé.</p></div>
+    </div>
+    <div class="phieu-thu" data-hien>
+      <span class="kep" aria-hidden="true"></span>
+      <h3>Phiếu thử</h3>
+      <ul>
+        <li><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Một việc thật, nhỏ</b>Ví dụ: tóm tắt một biên bản&nbsp;họp.</span></li>
+        <li><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Dữ&nbsp;liệu không nhạy cảm</b>Không có thông&nbsp;tin khách hàng, tài&nbsp;chính.</span></li>
+        <li><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Công&nbsp;cụ ngoài: xem chính sách dữ&nbsp;liệu</b>Trước khi đưa bất kỳ tài&nbsp;liệu công ty nào&nbsp;vào.</span></li>
+        <li><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>So với cách đang làm</b>Có thật sự tốt hơn&nbsp;không?</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GHI LẠI VÀ CHIA SẺ -->
+<section class="nen-vang" id="chia-se">
+  <div class="khung">
+    <div class="dau-canh">
+      <ol class="buoc4" aria-label="Bốn bước tự cập nhật"><li><span>1</span>Lọc</li><li><span>2</span>Thử</li><li class="dang" aria-current="step"><span>3</span>Ghi lại, chia sẻ</li><li><span>4</span>Rà soát</li></ol>
+      <h2 class="tieu-de">Ghi lại và chia&nbsp;sẻ</h2>
+      <p class="dan">Cái gì hiệu&nbsp;quả thì ghi lại, đưa vào kho chia sẻ chung để cả công ty&nbsp;dùng.</p>
+    </div>
+    <div class="truyen">
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:#fff" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="vui"></div>
+          <div class="dong-nhan" style="justify-content:center"><span class="giay-to">Cách đang làm</span><span class="giay-to tot">Cách mới: tốt hơn</span></div>
+        </div>
+        <p><b>Thử thấy hiệu&nbsp;quả</b>So xong, cách mới tốt hơn&nbsp;thật.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--tia)" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-dang="dau"></div>
+          <div class="dong-nhan" style="justify-content:center"><span class="giay-to">Prompt mẫu</span><span class="giay-to">Cách làm</span><span class="giay-to">Kết&nbsp;quả</span></div>
+        </div>
+        <p><b>Ghi lại</b>Prompt mẫu, cách làm, kết&nbsp;quả.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--chanh)" aria-hidden="true">
+          <svg class="hop-ho-so" viewBox="0 0 160 116" focusable="false"><rect x="30" y="10" width="68" height="58" rx="6" fill="#fff" stroke="#121016" stroke-width="3" transform="rotate(-8 64 39)"/><rect x="62" y="8" width="68" height="58" rx="6" fill="#F5BDF2" stroke="#121016" stroke-width="3" transform="rotate(7 96 37)"/><path d="M6 36a6 6 0 0 1 6-6h40l10 10h86a6 6 0 0 1 6 6v58a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6Z" fill="#FFE94D" stroke="#121016" stroke-width="3" stroke-linejoin="round"/></svg>
+          <div class="ban-be"><div class="ms" data-ms="banh" data-mau="xanh" data-mood="vui"></div><div class="ms" data-ms="vuong" data-mau="cam"></div><div class="ms" data-ms="hoa" data-mau="tia" data-mood="vui"></div><div class="ms" data-ms="tron" data-mau="la"></div></div>
+        </div>
+        <p><b>Đưa vào kho chung</b>Cả công ty dùng, không ai phải mày mò lại từ&nbsp;đầu.</p>
+      </div>
+    </div>
+    <div class="ba ba-noi">
+      <div class="the" data-hien>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 16a4 4 0 0 1 4-4h14l6 6h24a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4Z" fill="#FFE94D" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M6 26H58" stroke="#121016" stroke-width="3"/></svg>
+        <h3>Kho chia&nbsp;sẻ&nbsp;chung</h3>
+        <p>Một nơi cố định, ví dụ thư mục trên Drive: prompt mẫu, danh sách skill, hướng dẫn dùng, trường hợp làm thành&nbsp;công.</p>
+      </div>
+      <div class="the" data-hien>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="14" y="6" width="36" height="24" rx="4" fill="#fff" stroke="#121016" stroke-width="3"/><path d="M21 15h14M21 22h22" stroke="#6C43B1" stroke-width="3" stroke-linecap="round"/><g fill="#F5BDF2" stroke="#121016" stroke-width="3"><circle cx="14" cy="42" r="6"/><circle cx="32" cy="42" r="6"/><circle cx="50" cy="42" r="6"/><path d="M5 60a9 9 0 0 1 18 0M23 60a9 9 0 0 1 18 0M41 60a9 9 0 0 1 18 0"/></g></svg>
+        <h3>Buổi chia&nbsp;sẻ định&nbsp;kỳ</h3>
+        <p>Các phòng chia sẻ cách dùng AI hiệu&nbsp;quả, khó khăn gặp&nbsp;phải.</p>
+      </div>
+      <div class="the" data-hien>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 10H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H22l-8 8V36H10a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="#7B93F5" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M48 24h6a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-2v8l-8-8H30a4 4 0 0 1-4-4v-4" fill="#fff" stroke="#121016" stroke-width="3" stroke-linejoin="round"/></svg>
+        <h3>Kênh trao&nbsp;đổi</h3>
+        <p>Một nhóm chat chung để hỏi đáp nhanh, chia sẻ&nbsp;mẹo.</p>
+      </div>
+    </div>
+    <p class="dan ket-chia-se">Mỗi cách dùng hay được chia sẻ là một lần <mark>cả công ty cùng tiến&nbsp;lên</mark>, thay vì mỗi người tự mày mò lại từ&nbsp;đầu.</p>
+  </div>
+</section>
+
+<!-- RÀ SOÁT ĐỊNH KỲ -->
+<section id="ra-soat">
+  <div class="khung hai">
+    <div class="lich-nam" data-hien>
+      <div class="lich-dau"><b>Lịch rà soát</b><span>12 tháng · ví dụ: mỗi quý</span></div>
+      <div class="quy4">
+        <div><h3>Quý 1</h3><span>1</span><span>2</span><span class="ra"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span>3</span></div>
+        <div><h3>Quý 2</h3><span>4</span><span>5</span><span class="ra"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span>6</span></div>
+        <div><h3>Quý 3</h3><span>7</span><span>8</span><span class="ra"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span>9</span></div>
+        <div><h3>Quý 4</h3><span>10</span><span>11</span><span class="ra"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span>12</span></div>
+      </div>
+      <p class="lich-chu"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span>Tháng có Líp: ngồi lại rà&nbsp;soát.</p>
+    </div>
+    <div>
+      <ol class="buoc4" aria-label="Bốn bước tự cập nhật"><li><span>1</span>Lọc</li><li><span>2</span>Thử</li><li><span>3</span>Ghi lại, chia sẻ</li><li class="dang" aria-current="step"><span>4</span>Rà soát</li></ol>
+      <h2 class="tieu-de">Rà&nbsp;soát định&nbsp;kỳ</h2>
+      <p class="dan">Định kỳ, ví dụ mỗi quý, xem lại các công&nbsp;cụ, Project, skill đang&nbsp;dùng.</p>
+      <ul class="hoi-lai">
+        <li data-hien><span class="dau-hoi" aria-hidden="true">?</span>Còn phù hợp&nbsp;không?</li>
+        <li data-hien><span class="dau-hoi" aria-hidden="true">?</span>Có tính năng mới nào làm tốt hơn&nbsp;không?</li>
+        <li data-hien><span class="dau-hoi" aria-hidden="true">?</span><span class="hoi">Tài&nbsp;liệu trong Project, skill còn đúng&nbsp;không?<small>Ví dụ: bảng giá, văn&nbsp;bản pháp&nbsp;lý.</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AI CHAMPION -->
+<section class="nen-hong" id="champion">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 5</b> AI champion</p>
+      <h2 class="tieu-de">AI&nbsp;champion là&nbsp;ai</h2>
+      <p class="ke-chuyen" data-chu>Người ở mỗi phòng đi&nbsp;trước về AI, làm cầu&nbsp;nối giữa phòng với người phụ&nbsp;trách chuyển&nbsp;đổi&nbsp;số của công&nbsp;ty.</p>
+    </div>
+    <div class="cau-noi" data-hien>
+      <div class="ben"><div class="ban-be" aria-hidden="true"><div class="ms" data-ms="banh" data-mau="xanh"></div><div class="ms" data-ms="vuong" data-mau="vang" data-mood="vui"></div><div class="ms" data-ms="tron" data-mau="tia"></div></div><b>Đồng nghiệp trong&nbsp;phòng</b></div>
+      <span class="day" aria-hidden="true"></span>
+      <div class="ben giua"><div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div><span class="dan-nhan den">AI champion</span></div>
+      <span class="day" aria-hidden="true"></span>
+      <div class="ben"><div class="ms" data-ms="hoa" data-mau="la"></div><b>Người phụ&nbsp;trách chuyển&nbsp;đổi&nbsp;số</b></div>
+    </div>
+    <h3 class="tieu-vua">Năm vai&nbsp;trò</h3>
+    <ol class="vai5">
+      <li data-hien style="--c:var(--la)"><b>Thử nghiệm</b>Thử trước công&nbsp;cụ, tính năng mới liên quan đến việc của&nbsp;phòng.</li>
+      <li data-hien style="--c:var(--vang)"><b>Hỗ trợ</b>Giúp đồng nghiệp trong phòng khi gặp khó khăn với&nbsp;AI.</li>
+      <li data-hien style="--c:var(--xanh)"><b>Thu thập</b>Gom cách dùng hay, khó khăn, đề xuất của&nbsp;phòng.</li>
+      <li data-hien style="--c:var(--tia)"><b>Đề xuất</b>Đề xuất skill mới, cải tiến skill, Project cho&nbsp;phòng.</li>
+      <li data-hien style="--c:var(--cam)"><b>Kết nối</b>Chia sẻ kinh nghiệm giữa các phòng; báo&nbsp;cáo người phụ trách chuyển đổi&nbsp;số.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- AI HỢP -->
+<section id="ai-hop">
+  <div class="khung hai">
+    <div>
+      <h2 class="tieu-de">Ai hợp làm AI&nbsp;champion</h2>
+      <ul class="hop-voi">
+        <li data-hien><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hứng thú với AI và công nghệ, chủ động tìm&nbsp;hiểu.</li>
+        <li data-hien><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hiểu rõ công việc của&nbsp;phòng.</li>
+        <li data-hien><span class="o-tich" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sẵn lòng chia sẻ, hỗ trợ đồng&nbsp;nghiệp.</li>
+      </ul>
+      <h3 class="tieu-vua">Không nhất thiết phải&nbsp;là</h3>
+      <div class="dong-nhan"><span class="dan-nhan vien">Trưởng phòng</span><span class="dan-nhan vien">Người giỏi kỹ thuật nhất</span></div>
+    </div>
+    <figure class="the-deo" data-hien>
+      <div class="day-deo" aria-hidden="true"></div>
+      <div class="the-ten">
+        <span class="lo-deo" aria-hidden="true"></span>
+        <div class="anh"><div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div></div>
+        <p class="ten-chuc">AI champion</p>
+        <p class="ten-phong">Phòng của bạn</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh nen-tia" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>Chương 6</b> Mang về</p>
+    <h2 class="tieu-de">Năm ý mang&nbsp;về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>AI thay&nbsp;đổi rất nhanh; khoá&nbsp;học chỉ là điểm bắt&nbsp;đầu. Thói&nbsp;quen tự&nbsp;cập&nbsp;nhật quan&nbsp;trọng hơn kiến&nbsp;thức về một công&nbsp;cụ cụ&nbsp;thể.</li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="la"></div>Học kỹ phần thay&nbsp;đổi chậm (bản&nbsp;chất, cách giao&nbsp;việc, quản&nbsp;trị source), cập&nbsp;nhật thường&nbsp;xuyên phần thay&nbsp;đổi nhanh (công&nbsp;cụ, tính&nbsp;năng).</li>
+      <li data-hien><div class="ms" data-ms="banh" data-mau="xanh"></div>Ưu&nbsp;tiên nguồn chính&nbsp;thức; cảnh&nbsp;giác với tin giật&nbsp;gân, không dẫn&nbsp;nguồn.</li>
+      <li data-hien><div class="ms" data-ms="vuong" data-mau="vang"></div>Phương&nbsp;pháp: lọc → thử có kiểm&nbsp;soát → ghi&nbsp;lại và chia&nbsp;sẻ → rà&nbsp;soát định&nbsp;kỳ.</li>
+      <li data-hien><div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div>AI&nbsp;champion ở mỗi phòng giúp việc học AI lan&nbsp;toả và bền&nbsp;vững.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết khoá rồi!</span><span class="dan-nhan chanh">Khoá học chỉ là điểm bắt đầu</span><span class="dan-nhan vien">Lọc, thử, chia sẻ, rà soát</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="co" data-mau="cam" data-mood="vui" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" data-vay style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="hoa" data-mau="la" data-mood="vui" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Cảm ơn bạn đã đi cùng Líp đến bài cuối. Giữ thói quen tự cập&nbsp;nhật, và mang cách dùng hay đến buổi chia sẻ&nbsp;nhé!</p>
+        <a class="nut" href="index.html">Về trang khoá học <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
+          <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul>
+          <li><a href="e2-tu-dong-hoa.html">E2 · Tự&nbsp;động&nbsp;hoá</a></li>
+          <li><a href="e3-noi-dung-da-phuong-tien.html">E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</a></li>
+          <li><a href="e5-do-hieu-qua.html">E5 · Đo hiệu&nbsp;quả</a></li>
+          <li><a href="e7-tu-cap-nhat-ai.html" aria-current="page">E7 · Tự cập&nbsp;nhật AI</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>E7 · Tự cập&nbsp;nhật AI</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+<script>
+/* E7: thử lọc sáu tin ví dụ. data-dung: ô Líp chọn; data-cung: ô khác cũng hợp lý. */
+(() => {
+  const loc = document.querySelector('.loc-tin');
+  if (!loc) return;
+  const TEN = { thu: 'Đáng thử ngay', theo: 'Để theo dõi', bo: 'Bỏ qua' };
+  const the = [...loc.querySelectorAll('.tin-loc')], tong = document.querySelector('.tong-loc');
+  const trang = tong.querySelector('.trang-thai'), lai = tong.querySelector('.xep-lai');
+  console.assert(the.every(t => TEN[t.dataset.dung]), 'E7: có tin thiếu ô Líp chọn');
+  const hop = t => t.dataset.chon === t.dataset.dung || (t.dataset.cung || '').split(' ').includes(t.dataset.chon);
+  const giu = the.filter(t => t.dataset.dung === 'thu').length;
+  const capNhat = () => {
+    const xong = the.filter(t => t.dataset.chon);
+    for (const k in TEN) tong.querySelector(`[data-dem="${k}"]`).textContent = xong.filter(t => t.dataset.chon === k).length;
+    trang.textContent = !xong.length ? 'Chưa xếp tin nào. Chọn một ô dưới mỗi tin.'
+      : xong.length < the.length ? `Đã xếp ${xong.length}/${the.length} tin.`
+      : `Xong! ${xong.filter(hop).length}/${the.length} tin bạn xếp hợp lý. ${the.length} tin vào, Líp chỉ giữ ${giu} tin để&nbsp;thử&nbsp;ngay.`;
+    lai.hidden = !xong.length;
+  };
+  loc.addEventListener('click', e => {
+    const b = e.target.closest('.chon button');
+    if (!b) return;
+    const t = b.closest('.tin-loc');
+    t.dataset.chon = b.dataset.k;
+    t.querySelectorAll('.chon button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const nhan = t.dataset.chon === t.dataset.dung ? 'Giống Líp' : hop(t) ? 'Cũng hợp lý' : 'Líp xếp khác';
+    t.querySelector('.ket-loc').textContent = `${nhan}. Líp xếp: ${TEN[t.dataset.dung]}.`;
+    t.querySelector('.giai-loc').hidden = false;
+    capNhat();
+  });
+  lai.addEventListener('click', () => {
+    the.forEach(t => {
+      delete t.dataset.chon;
+      t.querySelectorAll('.chon button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      t.querySelector('.ket-loc').textContent = '';
+      t.querySelector('.giai-loc').hidden = true;
+    });
+    capNhat();
+    the[0].querySelector('button').focus();
+  });
+  capNhat();
+})();
+</script>
+</body>
+</html>

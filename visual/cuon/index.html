@@ -16,9 +16,10 @@
 .lo-trinh a { display: grid; grid-template-columns: 1fr auto auto; gap: clamp(16px, 2.4vw, 32px); align-items: center; text-decoration: none; padding: clamp(16px, 2vw, 24px) clamp(18px, 2.6vw, 36px); border-radius: 34px; background: var(--c); transition: transform .2s var(--ease); }
 .lo-trinh a:hover { transform: translateX(8px); }
 .lo-trinh .ms { --co: clamp(72px, 8vw, 116px); }
-.lo-trinh .so { font: 900 clamp(40px, 5.4vw, 80px)/.9 var(--font); letter-spacing: -.04em; min-width: 2.2em; }
+.lo-trinh .so { font: 900 clamp(40px, 5.4vw, 80px)/.9 var(--font); letter-spacing: -.04em; min-width: 2.7em; white-space: nowrap; }
+.lo-trinh + .tieu-vua { margin-top: clamp(40px, 5vw, 64px); }
 .lo-trinh .nut-di { font: 900 clamp(28px, 3vw, 44px) var(--font); }
-.lo-trinh h3 { font: 900 clamp(24px, 2.8vw, 40px)/1 var(--font); letter-spacing: -.03em; text-transform: uppercase; margin: 0 0 8px; }
+.lo-trinh h3 { font: 900 clamp(24px, 2.8vw, 40px)/1.25 var(--font); letter-spacing: -.03em; text-transform: uppercase; margin: 0 0 8px; }
 .lo-trinh p { margin: 0; font-size: clamp(16px, 1.4vw, 19px); max-width: 52ch; }
 .lo-trinh .giua { display: grid; grid-template-columns: auto 1fr; gap: 0 clamp(14px, 2vw, 28px); align-items: center; }
 .lo-trinh .giua .so { grid-row: span 2; }
@@ -44,13 +45,13 @@
 <section class="mo-dau">
   <div class="khung hai">
     <div>
-      <p class="chuong"><b>Nội bộ LtL</b> Khoá AI cơ bản · 5 module</p>
+      <p class="chuong"><b>Nội&nbsp;bộ LtL</b> Khoá AI cơ bản · 5 module</p>
       <h1 class="khong-lo">Học AI<br>cùng <span class="chen" role="img" aria-label="Líp"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span></h1>
-      <p class="tom">Năm bài đọc ngắn, cuộn từ trên xuống. Học xong, bạn biết AI làm việc thế nào, chọn công cụ nào và giao việc sao cho ra kết quả.</p>
+      <p class="tom">Năm bài đọc ngắn, cuộn từ trên xuống. Học xong, bạn biết AI làm&nbsp;việc thế nào, chọn công&nbsp;cụ nào và giao&nbsp;việc sao cho ra kết&nbsp;quả.</p>
       <a class="nut" href="m1-ban-chat-ai.html">Bắt đầu từ M1 <span aria-hidden="true">→</span></a>
     </div>
     <div class="san-khau">
-      <p class="loi" data-hien><small>Líp</small>Mình là Líp, trợ lý AI của bạn trong cả khoá học này.</p>
+      <p class="loi" data-hien><small>Líp</small>Mình là Líp, trợ&nbsp;lý AI của bạn trong cả khoá học này.</p>
       <div class="ms lon troi" data-ms="lip" data-vay></div>
     </div>
   </div>
@@ -61,20 +62,38 @@
     <h2 class="tieu-de">Lộ trình</h2>
     <ol class="lo-trinh">
       <li data-hien><a href="m1-ban-chat-ai.html" style="--c:var(--tia)">
-        <div class="giua"><span class="so">M1</span><h3>Bản chất AI</h3><p>AI làm việc thế nào, vì sao nó tự tin nói sai, và công thức cho kết quả tốt.</p></div>
+        <div class="giua"><span class="so">M1</span><h3>Bản chất AI</h3><p>AI làm&nbsp;việc thế nào, vì sao nó tự tin nói sai, và công thức cho kết&nbsp;quả tốt.</p></div>
         <div class="ms" data-ms="lip" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
       <li data-hien><a href="m2-cac-loai-ai.html" style="--c:var(--xanh)">
-        <div class="giua"><span class="so">M2</span><h3>Các loại AI</h3><p>Chatbot, trợ lý, workflow và agent khác nhau ở mức tự làm, và cần kiểm soát bao nhiêu.</p></div>
+        <div class="giua"><span class="so">M2</span><h3>Các loại AI</h3><p>Chatbot, trợ&nbsp;lý, workflow và agent khác nhau ở mức tự làm, và cần kiểm soát bao nhiêu.</p></div>
         <div class="ms" data-ms="banh" data-mau="vang"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
       <li data-hien><a href="m3-cong-cu-ai.html" style="--c:var(--chanh)">
-        <div class="giua"><span class="so">M3</span><h3>Công cụ AI</h3><p>Chọn công cụ theo việc cần làm, dùng an toàn với dữ liệu công ty.</p></div>
+        <div class="giua"><span class="so">M3</span><h3>Công&nbsp;cụ AI</h3><p>Chọn công&nbsp;cụ theo việc cần làm, dùng an toàn với dữ&nbsp;liệu công ty.</p></div>
         <div class="ms" data-ms="vuong" data-mau="cam"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
       <li data-hien><a href="m4-dung-ai-hieu-qua.html" style="--c:var(--vang)">
-        <div class="giua"><span class="so">M4</span><h3>Dùng AI hiệu quả</h3><p>Quản trị source, dùng skill, viết prompt giao việc rõ ràng.</p></div>
+        <div class="giua"><span class="so">M4</span><h3>Dùng AI hiệu&nbsp;quả</h3><p>Quản trị source, dùng skill, viết prompt giao&nbsp;việc rõ ràng.</p></div>
         <div class="ms" data-ms="co" data-mau="hong" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="m4-2-skill.html" style="--c:var(--cam)">
+        <div class="giua"><span class="so">M4-2</span><h3>Skill</h3><p>Skill là gì, tìm ở đâu, nên dùng skill nào, tự tạo và tuỳ chỉnh skill cho việc của mình.</p></div>
+        <div class="ms" data-ms="tron" data-mau="tia" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
       <li data-hien><a href="m5-vibe-coding.html" style="--c:var(--hong)">
-        <div class="giua"><span class="so">M5</span><h3>Vibe coding</h3><p>Mô tả bằng lời, AI viết công cụ nhỏ cho bạn; bạn thử và kiểm tra.</p></div>
+        <div class="giua"><span class="so">M5</span><h3>Vibe&nbsp;coding</h3><p>Mô tả bằng lời, AI viết công&nbsp;cụ nhỏ cho bạn; bạn thử và kiểm&nbsp;tra.</p></div>
         <div class="ms" data-ms="hoa" data-mau="la"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+    </ol>
+    <h2 class="tieu-vua">Mở rộng, sau khoá cơ bản</h2>
+    <ol class="lo-trinh">
+      <li data-hien><a href="e2-tu-dong-hoa.html" style="--c:var(--la)">
+        <div class="giua"><span class="so">E2</span><h3>Tự&nbsp;động&nbsp;hoá</h3><p>Để phần mềm làm thay chuỗi việc lặp lại; việc nào nên, việc nào không nên tự&nbsp;động&nbsp;hoá.</p></div>
+        <div class="ms" data-ms="vuong" data-mau="xanh"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="e3-noi-dung-da-phuong-tien.html" style="--c:var(--tia)">
+        <div class="giua"><span class="so">E3</span><h3>Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</h3><p>AI tạo hình&nbsp;ảnh, video, âm&nbsp;thanh, slide; giữ đúng thương&nbsp;hiệu và lưu&nbsp;ý bản&nbsp;quyền.</p></div>
+        <div class="ms" data-ms="hoa" data-mau="vang" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="e5-do-hieu-qua.html" style="--c:var(--chanh)">
+        <div class="giua"><span class="so">E5</span><h3>Đo hiệu&nbsp;quả</h3><p>So trước và sau khi dùng AI bằng số liệu; chọn chỉ&nbsp;số, viết KPI cho phòng.</p></div>
+        <div class="ms" data-ms="banh" data-mau="hong"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="e7-tu-cap-nhat-ai.html" style="--c:var(--xanh)">
+        <div class="giua"><span class="so">E7</span><h3>Tự cập&nbsp;nhật AI</h3><p>Nguồn tin đáng tin, cách lọc tin, thói quen cập&nbsp;nhật và vai&nbsp;trò AI champion.</p></div>
+        <div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
     </ol>
   </div>
 </section>
@@ -85,10 +104,9 @@
       <h2 class="tieu-de">Cách học</h2>
       <div class="dong-nhan"><span class="dan-nhan">Cuộn từ trên xuống</span><span class="dan-nhan vang">Bấm thử phần tương tác</span><span class="dan-nhan tia">Lật thẻ hiểu lầm</span><span class="dan-nhan xanh">Đọc ý mang về cuối bài</span></div>
     </div>
-    <div class="cot">
-      <h2 class="tieu-de">Mở rộng</h2>
-      <p class="dan">Sau khoá cơ bản, sẽ có thêm các module mở rộng.</p>
-      <div class="dong-nhan"><span class="dan-nhan vien">E2 · Tự động hoá</span><span class="dan-nhan vien">E3 · Nội dung đa phương tiện</span><span class="dan-nhan vien">E5 · Đo hiệu quả</span><span class="dan-nhan vien">E7 · Tự cập nhật AI</span></div>
+    <div class="noi">
+      <div class="ms" data-ms="lip" data-mood="vui"></div>
+      <p class="loi"><small>Líp</small>Học lần lượt M1 đến M5, rồi chọn phần mở rộng hợp với việc của bạn.</p>
     </div>
   </div>
 </section>
@@ -106,7 +124,7 @@
       <div class="ms" data-ms="giao-viec" style="--co:clamp(80px,9vw,130px)"></div>
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
-    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>Trang khoá học</span></div>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>Trang khoá học</span></div>
   </div>
 </footer>
 

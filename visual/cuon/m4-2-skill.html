@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4-2 · Skill · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của M4-2 · chữ đậm nhiều dòng giữ line-height ≥ 1.2 (dấu tiếng Việt) ===== */
+.cau-chot { font: 800 clamp(22px, 2.4vw, 34px)/1.3 var(--font); letter-spacing: -.02em; max-width: 36ch; margin: 36px 0 0; }
+.ma { font: 500 13px var(--mono); overflow-wrap: anywhere; }
+
+/* mở đầu: kệ sổ tay nhỏ */
+.ke-nho { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; }
+.so-nho { position: relative; display: grid; align-content: end; width: clamp(66px, 19vw, 78px); aspect-ratio: 78 / 100; padding: 8px 8px 10px 18px; border: 2.5px solid var(--muc); border-radius: 5px 14px 14px 5px; background: var(--c); font: 800 13px/1.2 var(--font); rotate: var(--r, 0deg); }
+.so-nho::before { content: ""; position: absolute; left: 7px; top: 7px; bottom: 7px; border-left: 2.5px dotted var(--muc); }
+
+/* 1 · sổ tay có thẻ mục */
+/* sổ: gáy là một hàng lỗ đóng gáy (không dùng viền màu một bên) */
+.so-tay, .so-bia, .so-lt { position: relative; }
+.so-tay::before, .so-bia::before, .so-lt::before { content: ""; position: absolute; left: 12px; top: 16px; bottom: 16px; border-left: 3px dotted var(--muc); opacity: .5; }
+.so-tay { background: #fff; border: 2.5px solid var(--muc); border-radius: 12px 30px 30px 12px; padding: 24px 0 24px 38px; display: grid; gap: 14px; }
+.so-tay-ten { margin: 0; padding-right: 24px; font: 800 18px/1.3 var(--font); }
+.so-tay-ten .ma { display: inline-block; background: var(--tia-nhat); border-radius: 8px; padding: 2px 8px; margin-right: 6px; }
+.moc { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.moc li { display: grid; grid-template-columns: minmax(0, 1fr) 30px; gap: 14px; }
+.moc li > div { display: grid; gap: 3px; justify-items: start; padding-top: 10px; border-top: 2px dashed #DAD4E6; }
+.moc li:first-child > div { border-top: 0; padding-top: 0; }
+.moc b { font-weight: 800; }
+.moc em { font: 700 13px var(--font); font-style: normal; background: var(--hong); padding: 2px 10px; border-radius: 99px; }
+.moc span { font-size: 15px; line-height: 1.45; color: var(--muc-2); }
+.moc li::after { content: ""; background: var(--c); border: 2.5px solid var(--muc); border-right: 0; border-radius: 12px 0 0 12px; }
+
+/* 2 · bốn thứ dùng cùng nhau */
+.vai-dau { display: flex; align-items: center; gap: 12px; }
+.vai-dau .ms { --co: 54px; }
+.vai dl { margin: 0; display: grid; gap: 8px; }
+.vai dl div { border-top: 2px solid rgba(18, 16, 22, .14); padding-top: 8px; }
+.vai dt { font: 500 13px var(--mono); color: var(--muc-2); }
+.vai dd { margin: 0; font-weight: 700; font-size: 16px; line-height: 1.4; }
+.the.toi.vai dt { color: #CFC8DE; }
+.the.toi.vai dl div { border-color: rgba(247, 246, 242, .25); }
+.ket-hop { margin-top: clamp(32px, 4vw, 56px); }
+.long { background: var(--tia-nhat); border: 2.5px solid var(--muc); border-radius: 30px; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 14px; }
+.long-ten { margin: 0; font: 800 18px/1.3 var(--font); }
+.long .khung-chat { padding: 16px; }
+
+/* 3 · chuẩn mở: mốc thời gian */
+.moc-tg { list-style: none; margin: 0 0 clamp(32px, 4vw, 56px); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
+.moc-tg li { position: relative; display: grid; gap: 8px; align-content: start; border-top: 3px solid var(--giay); padding-top: 24px; }
+.moc-tg li::before { content: ""; position: absolute; top: -11px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--hong); }
+.moc-tg b { font: 900 clamp(26px, 2.6vw, 38px)/1.2 var(--font); letter-spacing: -.03em; color: var(--vang); }
+.moc-tg .ma { color: #CFC8DE; }
+.so-lon { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.so-lon p { margin: 0; border-radius: 26px; padding: 20px 22px; background: #2A2433; font-weight: 600; font-size: 16px; line-height: 1.45; }
+.so-lon b { display: block; font: 900 clamp(40px, 4.6vw, 72px)/1.2 var(--font); letter-spacing: -.04em; color: var(--tia); white-space: nowrap; }
+.nen-toi .loi { background: var(--giay); }
+
+/* 4 · tìm từ gần ra xa, phiếu kiểm */
+.duong-tim { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: n; }
+.duong-tim li { counter-increment: n; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; margin-left: var(--x, 0px); background: #fff; border: 2.5px solid var(--muc); border-radius: 22px; padding: 14px 16px; }
+.duong-tim li::before { content: counter(n); grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); font: 900 18px var(--font); }
+.duong-tim li > * { grid-column: 2; }
+.duong-tim b { font: 800 18px/1.3 var(--font); }
+.duong-tim span { font-size: 15px; line-height: 1.45; }
+.duong-tim .tin-cay { justify-self: start; font: 700 13px/1.35 var(--font); background: var(--c); border-radius: 99px; padding: 3px 11px; margin-top: 4px; }
+.cach-tim { margin-top: 26px; }
+.phieu { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 26px; display: grid; gap: 14px; }
+.phieu h3 { font: 900 clamp(20px, 2vw, 26px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
+.phieu > p { margin: 0; font-size: 16px; color: var(--muc-2); }
+.phieu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.phieu li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 16px; line-height: 1.45; }
+.phieu li::before { content: ""; width: 22px; height: 22px; border: 2.5px solid var(--muc); border-radius: 7px; margin-top: 1px; }
+.phieu li b { display: block; font-weight: 800; }
+
+/* 5 · skill nền tảng: bìa sổ */
+.ke-bia { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; align-items: start; }
+.so-bia { background: var(--c); border: 2.5px solid var(--muc); border-radius: 8px 26px 26px 8px; padding: 18px 18px 20px 34px; display: grid; gap: 8px; justify-items: start; }
+.so-bia h3 { font: 800 19px/1.3 var(--font); margin: 0; }
+.so-bia .ma { background: rgba(255, 255, 255, .75); border-radius: 99px; padding: 2px 10px; }
+.so-bia p { margin: 0; font-size: 15px; line-height: 1.5; }
+.so-bia .ai-dung { font-weight: 600; }
+.so-bia .canh { background: #fff; border-radius: 12px; padding: 7px 11px; font-weight: 700; font-size: 14px; line-height: 1.4; }
+.o-lip { display: grid; justify-items: center; align-content: center; gap: 12px; padding: 8px; }
+.o-lip .ms { --co: 110px; }
+.o-lip .loi { font-size: 15px; }
+
+/* 6 · theo phòng: skill nội bộ */
+.phong { display: grid; gap: 20px; }
+.ke-lt { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; align-items: start; }
+.so-lt { background: var(--c, var(--tia)); border: 2.5px solid var(--muc); border-radius: 8px 26px 26px 8px; padding: 18px 20px 20px 36px; display: grid; gap: 8px; align-content: start; }
+.so-lt .dau-lt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; }
+.nhan-lt { font: 800 13px var(--font); background: var(--muc); color: var(--giay); border-radius: 99px; padding: 2px 10px; }
+.so-lt .ma { background: rgba(255, 255, 255, .75); border-radius: 99px; padding: 2px 10px; }
+.so-lt h3 { font: 800 20px/1.3 var(--font); margin: 0; }
+.so-lt p { margin: 0; font-size: 15px; line-height: 1.5; }
+.so-lt .ghi-lt { background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 14px; line-height: 1.45; }
+.so-lt ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+
+/* 7 · Líp chọn skill nào: chồng sổ tay */
+.chon-skill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); align-items: start; }
+.chon-trai { display: grid; gap: 22px; }
+.viec { display: flex; flex-wrap: wrap; gap: 10px; }
+.viec button { display: inline-flex; align-items: center; gap: 10px; text-align: left; padding: 10px 16px; border-radius: 18px; border: 2.5px solid var(--muc); background: #fff; font: 700 16px/1.35 var(--font); cursor: pointer; text-wrap: balance; transition: background .15s, transform .15s var(--ease); }
+.viec button:hover { transform: translateY(-2px); }
+.viec button::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid currentColor; }
+.viec button[aria-pressed="true"] { background: var(--muc); color: var(--giay); }
+.viec button[aria-pressed="true"]::before { background: var(--vang); border-color: var(--vang); }
+.chon-trai .noi { align-items: flex-start; }
+.loi-chon { max-width: none; flex: 1; }
+.loi-chon > span { display: block; margin-top: 6px; font-weight: 500; font-size: 16px; line-height: 1.45; }
+.chong-so { list-style: none; margin: 0; padding: 0 0 0; display: grid; gap: 6px; border-bottom: 14px solid var(--muc); border-radius: 0 0 8px 8px; }
+.cuon-so { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 26px 0 calc(26px + var(--x, 0px)); padding: 9px 16px 9px 30px; background: var(--c, #fff); border: 2.5px solid var(--muc); border-radius: 6px 16px 16px 6px; transition: margin .35s var(--ease), background .25s; }
+.cuon-so::before { content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; border-left: 2.5px dotted var(--muc); }
+.cuon-so b { font: 800 16px/1.3 var(--font); flex: 1 1 auto; }
+.cuon-so .ma { color: var(--muc-2); }
+.cuon-so .ms { --co: 30px; display: none; }
+.cuon-so.khop { margin-left: 0; margin-right: 52px; background: var(--vang); }
+.cuon-so.khop .ms { display: block; }
+.cuon-so.loai { background: transparent; border-style: dashed; }
+.cuon-so.loai b { text-decoration: line-through 2.5px var(--hong-chu); }
+
+/* 8 · ba cách tạo: bước, file ZIP */
+.o-cach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.buoc { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: n; }
+.buoc li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 16px; line-height: 1.45; }
+.buoc li::before { content: counter(n); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 900 15px var(--font); }
+.buoc li > span { padding-top: 4px; }
+.buoc i { font-style: normal; font-family: var(--mono); font-size: 14px; }
+.hai-zip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.zip { background: #fff; border: 2.5px solid var(--muc); border-radius: 20px; overflow: hidden; display: grid; align-content: start; }
+.zip-ten { margin: 0; padding: 8px 14px; background: var(--muc); color: var(--giay); font: 500 13px/1.4 var(--mono); overflow-wrap: anywhere; }
+.zip ul { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 6px; font: 500 14px/1.4 var(--mono); }
+.zip li { overflow-wrap: anywhere; }
+.zip .l1 { padding-left: 18px; } .zip .l2 { padding-left: 36px; }
+.zip-ket { margin: 0 14px 14px; justify-self: start; font: 800 14px/1.35 var(--font); border-radius: 10px; padding: 4px 10px; }
+.zip-ket.dung { background: var(--la); } .zip-ket.sai { background: var(--hong); }
+.nang-cap { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 14px; }
+.nang-cap .cot { gap: 10px; justify-items: start; }
+.nang-cap .mui { font: 900 30px var(--font); }
+.nang-cap .so-nho { width: 104px; font-size: 16px; }
+.nho-m4 { margin: 26px 0 0; }
+
+/* 9 · viết mô tả */
+.ma-md { margin: 0; font: 500 14px/1.6 var(--mono); background: #F4F1F8; border-radius: 14px; padding: 12px 14px; overflow-wrap: anywhere; }
+.truoc-sau > .sau .ma-md { background: #fff; }
+.ma-md i { font-style: normal; color: var(--tim); }
+.ma-md mark { box-shadow: inset 0 -.45em var(--vang); }
+.nguyen-tac { margin-top: clamp(32px, 4vw, 56px); }
+
+/* 10 · không để bí mật */
+.tep-mat { background: var(--giay); color: var(--muc); border-radius: 22px; overflow: hidden; display: grid; }
+.tep-mat-ten { margin: 0; padding: 10px 18px; background: var(--hong); font: 500 14px var(--mono); }
+.dong-mat { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 18px; border-top: 2px solid #E6E1EE; font: 500 14px/1.5 var(--mono); }
+.dong-mat:first-of-type { border-top: 0; }
+.dong-mat s { text-decoration: line-through 2.5px var(--hong-chu); overflow-wrap: anywhere; }
+.dong-mat em { font: 800 13px var(--font); font-style: normal; background: var(--hong); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+.dau-cam { justify-self: start; margin: 4px 18px 18px; rotate: -3deg; font: 900 clamp(15px, 1.5vw, 19px)/1.2 var(--font); text-transform: uppercase; color: var(--hong-chu); border: 3px solid var(--hong-chu); border-radius: 10px; padding: 5px 12px; }
+.bi-mat-ba .dan-nhan { font-size: clamp(18px, 1.8vw, 22px); padding: 12px 22px; }
+.ngoai-vao { margin-top: clamp(32px, 4vw, 56px); }
+
+/* 11 · tuỳ chỉnh: bản gốc → bản LtL */
+.doi { display: grid; gap: 10px; }
+.ban-skill { background: #fff; border: 2.5px solid var(--muc); border-radius: 24px; padding: 18px 20px; display: grid; gap: 10px; justify-items: start; }
+.ban-skill.ltl { background: var(--muc); color: var(--giay); border-color: var(--muc); }
+.ban-skill h3 { margin: 0; font: 800 20px/1.3 var(--font); }
+.ban-skill p { margin: 0; font-size: 15px; line-height: 1.5; }
+.ban-skill .ma-md { width: 100%; }
+.nhan-ban { font: 500 13px var(--mono); border-radius: 99px; padding: 2px 10px; background: var(--tia-nhat); color: var(--muc); }
+.o-mau { display: flex; gap: 6px; }
+.o-mau i { width: 30px; height: 30px; border-radius: 50%; background: var(--m); box-shadow: 0 0 0 2px var(--muc); }
+.ban-skill.ltl .o-mau i { box-shadow: 0 0 0 2px var(--giay); }
+.ban-skill ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+.mui-xuong { justify-self: center; font: 900 28px/1 var(--font); }
+.ba-luu { margin-top: clamp(32px, 4vw, 56px); align-items: start; }
+.ba-luu h3 { margin: 0; }
+.ds-gon { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 15px; line-height: 1.45; }
+.ds-gon b { font-weight: 800; }
+
+/* 12 · chia sẻ: ai thấy skill; thẻ danh mục */
+.tang { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.tang li { display: grid; gap: 6px; }
+.tang li > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.tang b { font-weight: 800; }
+.tang .ai-thay { font-size: 15px; color: var(--muc-2); }
+.vach-tang { height: 16px; width: var(--w); border-radius: 99px; background: var(--c); box-shadow: inset 0 0 0 2px var(--muc); }
+.tang .ghi-tang { font-size: 14px; color: var(--muc-2); line-height: 1.45; }
+.the-muc { background: #fff; border: 2.5px solid var(--muc); border-radius: 10px 10px 26px 26px; overflow: hidden; }
+.the-muc-ten { margin: 0; padding: 10px 18px; background: var(--tim); color: #fff; font: 800 15px/1.3 var(--font); }
+.the-muc dl { margin: 0; padding: 16px 18px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 16px; font-size: 15px; line-height: 1.45; }
+.the-muc dt { font: 500 13px/1.6 var(--mono); color: var(--muc-2); }
+.the-muc dd { margin: 0; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .chon-skill { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .moc-tg, .so-lon, .o-cach { grid-template-columns: 1fr; }
+  .duong-tim li { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .hai-zip { grid-template-columns: 1fr; }
+  .cuon-so { margin-inline: 14px; }
+  .cuon-so.khop { margin-left: 0; margin-right: 28px; }
+  .nang-cap { grid-template-columns: 1fr; justify-items: center; }
+  .nang-cap .cot { justify-items: center; }
+  .nang-cap .mui { rotate: 90deg; }
+  .chon-trai .noi { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#so-tay">Skill là gì</a>
+      <a href="#tim">Tìm và chọn</a>
+      <a href="#tu-lam">Tự làm</a>
+      <a href="#tuy-chinh">Tuỳ chỉnh</a>
+    </nav>
+    <span class="phai">M4-2 · Skill</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai trai-rong">
+    <div>
+      <p class="chuong"><b>M4-2</b> Bài chuyên sâu sau M4</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Skill là<br>sổ tay <span class="chen"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span></span><span class="an-di">Skill là sổ tay nghề của Líp</span></h1>
+      <p class="tom">M4 đã giới thiệu skill. Bài này đi sâu: tìm skill ở đâu, nên dùng skill nào, tự làm và tuỳ chỉnh skill cho đúng LtL.</p>
+      <a class="nut" href="#so-tay">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Gặp đúng việc, mình mới mở đúng sổ&nbsp;tay.</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="ke-nho" aria-hidden="true">
+        <span class="so-nho" style="--c:var(--vang);--r:-4deg">Báo<br>cáo</span>
+        <span class="so-nho" style="--c:var(--hong);--r:2deg">Poster</span>
+        <span class="so-nho" style="--c:var(--xanh);--r:-1deg">Slide</span>
+        <span class="so-nho" style="--c:var(--la);--r:3deg">Bảng tính</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · SỔ TAY NGHỀ -->
+<section class="nen-vang" id="so-tay">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 1</b> Skill là gì</p>
+      <h2 class="tieu-de">Sổ&nbsp;tay&nbsp;nghề cho&nbsp;Líp</h2>
+      <p class="ke-chuyen" data-chu>Nhân viên mới có sổ&nbsp;tay quy&nbsp;trình tốt thì làm đúng ngay từ&nbsp;đầu. Líp có skill tốt cũng vậy.</p>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Skill là gói năng lực đóng sẵn để mình làm một loại việc đúng&nbsp;chuẩn.</p></div>
+    </div>
+    <div class="so-tay" data-hien>
+      <p class="so-tay-ten"><span class="ma">ten-skill/</span> Mỗi skill là một thư&nbsp;mục</p>
+      <ol class="moc">
+        <li style="--c:var(--hong)"><div><b>SKILL.md</b><em>bắt buộc</em><span>Tên skill, mô tả khi nào dùng, các bước thực hiện</span></div></li>
+        <li style="--c:var(--vang)"><div><b>Tài&nbsp;liệu tham chiếu</b><span>Văn&nbsp;bản, quy chuẩn, bảng số liệu cần dùng</span></div></li>
+        <li style="--c:var(--xanh)"><div><b>Mẫu</b><span>Mẫu đầu ra: file Word, Excel, mẫu trình bày</span></div></li>
+        <li style="--c:var(--la)"><div><b>Ví dụ</b><span>Bài mẫu tốt để AI làm theo</span></div></li>
+        <li style="--c:var(--cam)"><div><b>Script</b><span>Đoạn code AI chạy cho việc cần chính xác tuyệt đối: tính toán, xuất file đúng định dạng</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · BỐN THỨ DÙNG CÙNG NHAU -->
+<section id="bon-thu">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Bốn thứ dùng cùng&nbsp;nhau</h2>
+      <p class="dan">Mỗi thứ một phạm vi, một cách kích hoạt. Chúng dùng kết hợp với nhau.</p>
+    </div>
+    <div class="bon">
+      <div class="the vai" data-hien>
+        <div class="vai-dau"><div class="ms" data-ms="co" data-mau="cam"></div><h3>Prompt</h3></div>
+        <p>Lời giao&nbsp;việc.</p>
+        <dl><div><dt>Phạm vi</dt><dd>Một lần</dd></div><div><dt>Kích hoạt</dt><dd>Người gõ</dd></div></dl>
+      </div>
+      <div class="the vai" data-hien>
+        <div class="vai-dau"><div class="ms" data-ms="vuong" data-mau="vang"></div><h3>Project</h3></div>
+        <p>Không gian làm&nbsp;việc có tài&nbsp;liệu và hướng dẫn chung.</p>
+        <dl><div><dt>Phạm vi</dt><dd>Một mảng việc</dd></div><div><dt>Kích hoạt</dt><dd>Người mở Project</dd></div></dl>
+      </div>
+      <div class="the toi vai" data-hien>
+        <div class="vai-dau"><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div><h3>Skill</h3></div>
+        <p>Quy&nbsp;trình chuẩn đóng gói cho một loại việc.</p>
+        <dl><div><dt>Phạm vi</dt><dd>Một loại việc, dùng được ở mọi nơi</dd></div><div><dt>Kích hoạt</dt><dd>AI tự nạp khi phù hợp, hoặc người gọi tên</dd></div></dl>
+      </div>
+      <div class="the vai" data-hien>
+        <div class="vai-dau"><div class="ms" data-ms="hoa" data-mau="la"></div><h3>Plugin</h3></div>
+        <p>Gói lớn gồm nhiều skill, lệnh tắt và kết nối ứng&nbsp;dụng.</p>
+        <dl><div><dt>Phạm vi</dt><dd>Một lĩnh vực, một phòng ban</dd></div><div><dt>Kích hoạt</dt><dd>Cài một lần, dùng các skill và lệnh bên trong</dd></div></dl>
+      </div>
+    </div>
+    <div class="hai phai-rong ket-hop">
+      <div class="cot">
+        <h3 class="tieu-vua">Ví dụ dùng kết&nbsp;hợp</h3>
+        <p>Trong Project “Sự kiện nội&nbsp;bộ”, bạn gõ một prompt. Việc khớp mô tả của skill <span class="lien">canvas-design</span>, nên Líp tự nạp skill đó.</p>
+        <div class="dong-nhan"><span class="dan-nhan den">Plugin “Nhân sự”: phỏng vấn, onboarding, đánh giá hiệu&nbsp;suất</span></div>
+      </div>
+      <div class="long" data-hien>
+        <p class="long-ten"><span class="nhan-gan">Project</span> Sự kiện nội&nbsp;bộ</p>
+        <div class="dong-nhan" aria-label="Tài liệu trong Project"><span class="giay-to">Kế&nbsp;hoạch sự kiện</span><span class="giay-to">Logo LtL</span><span class="giay-to">Poster cũ</span></div>
+        <div class="khung-chat">
+          <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn · prompt</small>Thiết&nbsp;kế poster cho buổi chia sẻ “AI cho dân&nbsp;văn&nbsp;phòng”.</p></div>
+          <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp · skill</small>Việc này khớp mô tả của <span class="lien">canvas-design</span>. Mình mở sổ tay đó và làm theo.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · CHUẨN MỞ -->
+<section class="nen-toi" id="chuan-mo">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Skill là chuẩn&nbsp;mở</h2>
+      <p class="dan">Đầu tư một lần, dùng được nhiều nơi.</p>
+    </div>
+    <ol class="moc-tg">
+      <li data-hien><b>10/2025</b><span>Anthropic giới thiệu Agent Skills cho Claude.</span></li>
+      <li data-hien><b>18/12/2025</b><span>Anthropic công bố Agent Skills thành chuẩn mở, cho mọi nền tảng AI dùng.</span><span class="ma">Đặc tả: agentskills.io</span></li>
+      <li data-hien><b>22/10/2026</b><span>Anthropic chuyển giao chuẩn cho Agentic AI Foundation thuộc Linux Foundation, tổ chức cũng đang quản lý chuẩn MCP.</span></li>
+    </ol>
+    <div class="hai">
+      <div class="so-lon" data-hien>
+        <p><b>1 triệu</b>Khoảng 1 triệu skill đã được công bố, theo Anthropic.</p>
+        <p><b>70+</b>Hơn 70 nền tảng AI hỗ trợ chuẩn này.</p>
+      </div>
+      <div class="cot">
+        <h3 class="tieu-vua">Trong đó có</h3>
+        <div class="dong-nhan"><span class="dan-nhan">ChatGPT</span><span class="dan-nhan vang">Cursor</span><span class="dan-nhan tia">GitHub&nbsp;Copilot</span><span class="dan-nhan xanh">VS&nbsp;Code</span></div>
+        <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Skill LtL làm ra không bị khoá vào một công&nbsp;cụ. Đổi công&nbsp;cụ, thư viện skill vẫn&nbsp;dùng&nbsp;được.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · TÌM VÀ KIỂM -->
+<section id="tim">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 2</b> Tìm skill</p>
+      <h2 class="tieu-de">Tìm từ gần ra&nbsp;xa</h2>
+      <p class="dan">Bắt đầu từ việc cần làm, không phải từ danh sách skill. Càng xa càng phải kiểm kỹ.</p>
+    </div>
+    <div class="hai dau">
+      <div>
+        <ol class="duong-tim">
+          <li style="--c:var(--la)" data-hien><b>Thư viện skill nội&nbsp;bộ LtL</b><span>Skill do LtL tự làm cho nghiệp vụ của mình.</span><span class="tin-cay">Cao nhất: đúng quy&nbsp;trình công ty</span></li>
+          <li style="--c:var(--chanh);--x:14px" data-hien><b>Danh mục skill và plugin trong&nbsp;Claude</b><span>Skill của Anthropic và đối&nbsp;tác (Notion, Canva, Figma, Atlassian…); plugin theo mảng công việc.</span><span class="tin-cay">Cao: được Anthropic đưa vào danh mục</span></li>
+          <li style="--c:var(--chanh);--x:28px" data-hien><b>Kho chính thức của Anthropic trên&nbsp;GitHub</b><span>Skill mẫu, đặc tả chuẩn, mẫu skill trống để tự làm. <span class="ma">github.com/anthropics/skills</span></span><span class="tin-cay">Cao; chú ý giấy phép từng skill</span></li>
+          <li style="--c:var(--cam);--x:42px" data-hien><b>Kho cộng&nbsp;đồng trên GitHub</b><span>Bộ skill do cá nhân, công ty chia sẻ. Ví dụ: <span class="ma">obra/superpowers</span> (người làm phần mềm), <span class="ma">coreyhaines31/<wbr>marketingskills</span> (marketing).</span><span class="tin-cay">Trung bình: phải tự kiểm&nbsp;tra</span></li>
+          <li style="--c:var(--hong);--x:56px" data-hien><b>Trang tổng hợp không chính&nbsp;thức</b><span>Ví dụ claudemarketplaces.com, claudskills.com: tổng hợp, xếp hạng skill từ GitHub.</span><span class="tin-cay">Thấp – trung bình: chỉ dùng để tìm, không phải để tin</span></li>
+        </ol>
+      </div>
+      <div class="cot">
+        <div class="phieu" data-hien>
+          <h3>Phiếu kiểm skill bên&nbsp;ngoài</h3>
+          <p>Skill có thể chứa script chạy trên máy và đọc dữ&nbsp;liệu của mình.</p>
+          <ul>
+            <li><span><b>Nguồn gốc</b>Ai làm? Có uy tín không? Nhiều người dùng không?</span></li>
+            <li><span><b>Nội&nbsp;dung SKILL.md</b>Hướng dẫn AI làm những gì? Có bước nào lạ, không liên quan?</span></li>
+            <li><span><b>Script</b>Chạy gì? Có gửi dữ&nbsp;liệu ra ngoài, tải thêm gì từ internet không?</span></li>
+            <li><span><b>Giấy phép</b>Có được dùng cho mục đích thương mại, được sửa không?</span></li>
+            <li><span><b>Thử nghiệm</b>Chạy thử với dữ&nbsp;liệu mẫu, không phải dữ&nbsp;liệu thật của công ty.</span></li>
+          </ul>
+        </div>
+        <div class="cot cach-tim">
+          <h3 class="tieu-vua">Cách tìm</h3>
+          <div class="dong-nhan"><span class="dan-nhan vien">Bắt đầu từ việc cần&nbsp;làm</span><span class="dan-nhan chanh">Đọc mô tả: làm gì, khi nào dùng, đầu&nbsp;ra</span><span class="dan-nhan xanh">Nhiều người dùng, còn cập&nbsp;nhật</span><span class="dan-nhan tia">Nhờ Claude đọc SKILL.md, nói rủi&nbsp;ro</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · SKILL NỀN TẢNG -->
+<section class="nen-hong" id="nen-dung">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 3</b> Skill nên dùng</p>
+      <h2 class="tieu-de">Skill ai cũng nên&nbsp;dùng</h2>
+      <p class="dan">Bộ Word, Excel, PowerPoint, PDF có sẵn trong Claude. Sáu skill còn lại do Anthropic làm.</p>
+    </div>
+    <div class="ke-bia">
+      <div class="so-bia" style="--c:var(--xanh)" data-hien><h3>Word, Excel, PowerPoint,&nbsp;PDF</h3><span class="ma">Có sẵn trong Claude</span><p>Tạo, đọc, sửa file văn&nbsp;phòng đúng định dạng: báo&nbsp;cáo Word, bảng tính có công thức, slide, PDF.</p><p class="ai-dung">Ai dùng: tất cả</p></div>
+      <div class="so-bia" style="--c:var(--chanh)" data-hien><h3><span class="lien">skill-creator</span></h3><span class="ma">Anthropic</span><p>Tạo skill mới và sửa skill có sẵn bằng cách trò chuyện với Claude.</p><p class="ai-dung">Ai dùng: AI champion, trưởng phòng, người muốn tự làm skill</p></div>
+      <div class="so-bia" style="--c:var(--la)" data-hien><h3><span class="lien">internal-comms</span></h3><span class="ma">Anthropic</span><p>Viết truyền thông nội&nbsp;bộ: báo&nbsp;cáo tình hình, bản tin, câu hỏi thường gặp.</p><p class="ai-dung">Ai dùng: tất cả, nhất là trưởng phòng và HCNS</p></div>
+      <div class="so-bia" style="--c:var(--hong)" data-hien><h3><span class="lien">brand-guidelines</span></h3><span class="ma">Anthropic</span><p>Áp màu sắc, font chữ của thương&nbsp;hiệu vào sản phẩm.</p><p class="canh">Bản gốc dùng bộ nhận diện của Anthropic: cần tuỳ chỉnh thành bộ nhận diện LtL.</p><p class="ai-dung">Ai dùng: Marketing, tất cả</p></div>
+      <div class="so-bia" style="--c:var(--vang)" data-hien><h3><span class="lien">theme-factory</span></h3><span class="ma">Anthropic</span><p>Áp một chủ đề màu sắc, font thống nhất cho slide, tài&nbsp;liệu, trang web.</p><p class="ai-dung">Ai dùng: Marketing, Chuyên&nbsp;môn</p></div>
+      <div class="so-bia" style="--c:var(--cam)" data-hien><h3><span class="lien">canvas-design</span></h3><span class="ma">Anthropic</span><p>Thiết&nbsp;kế ấn phẩm tĩnh: poster, ảnh minh hoạ (PNG, PDF).</p><p class="ai-dung">Ai dùng: Marketing</p></div>
+      <div class="so-bia" style="--c:var(--tia)" data-hien><h3><span class="lien">frontend-design</span></h3><span class="ma">Anthropic</span><p>Giúp Claude làm giao diện web đẹp, có cá tính, không “trông như AI làm”.</p><p class="ai-dung">Ai dùng: người làm vibe&nbsp;coding</p></div>
+      <div class="o-lip"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Tối thiểu: Word, Excel, PowerPoint, PDF, <span class="lien">skill-creator</span>, <span class="lien">internal-comms</span> và bộ nhận diện&nbsp;LtL.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · THEO PHÒNG -->
+<section id="theo-phong">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Gợi ý theo&nbsp;phòng</h2>
+      <p class="dan">Bấm từng phòng. Thẻ có nhãn LtL là skill nội&nbsp;bộ.</p>
+      <p class="nho">Theo file SKILL.md của 9 skill nội&nbsp;bộ đang được cài, đối chiếu ngày 09/12/2026. Cần rà soát từng skill (còn chạy đúng không, tài&nbsp;liệu tham chiếu còn mới không) trước khi đưa vào thư viện chung cho toàn công ty.</p>
+    </div>
+    <div data-tab>
+      <div class="tab-nut" aria-label="Chọn phòng">
+        <button type="button" data-chon="du-an" aria-selected="true">Dự án</button>
+        <button type="button" data-chon="mkt">Marketing</button>
+        <button type="button" data-chon="cm">Chuyên&nbsp;môn</button>
+        <button type="button" data-chon="hcns">HCNS-KT</button>
+        <button type="button" data-chon="rd">R&amp;D</button>
+        <button type="button" data-chon="bgd">Ban Giám đốc</button>
+      </div>
+
+      <div class="phong" data-o="du-an">
+        <div class="dong-nhan"><span class="dan-nhan vien">Excel</span><span class="dan-nhan vien">Word</span><span class="dan-nhan vien">PDF</span></div>
+        <div class="ke-lt">
+          <article class="so-lt" style="--c:var(--xanh)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">du-toan-ltl</span></p>
+            <h3>Dự toán</h3>
+            <p>Lập dự toán, báo giá giải pháp Phòng STEM AI Robotics Lab, Lớp học thông minh, STEM KHCB (EBD/CMA), thiết bị UBTECH, Stick'Em; tính số lượng theo cách chia nhóm, gom cảm biến dùng chung; áp giá từ bảng giá đính kèm.</p>
+            <p class="ghi-lt"><b>Hiện trạng:</b> đầu ra là file trung gian (JSON) cho một nền tảng tạo báo giá (“Platform Gen”) chưa có, nên chưa ra file báo giá cuối; skill đang được rà soát.</p>
+          </article>
+          <article class="so-lt" style="--c:var(--cam)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">tham-dinh-danh-muc-ltl</span></p>
+            <h3>Thẩm định danh mục</h3>
+            <p>Soi từng hạng mục thiết bị với TT 86/2026 (danh mục khung thiết bị giáo dục STEM), danh mục thiết bị dạy học tối thiểu TT 37/38/39-2021 (chống trùng lặp), TTLT 26/2011 (bàn ghế học sinh), TT 36/2021, NQ 57-NQ/TW và 71-NQ/TW; chấm mức phù hợp pháp lý, phù hợp chương trình, khả thi vận hành; xuất Phiếu thẩm định Excel.</p>
+          </article>
+          <article class="so-lt" style="--c:var(--la)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">de-an-cdsgd-stem</span></p>
+            <h3>Đề án CĐS – STEM</h3>
+            <p>Soạn đề án, kế&nbsp;hoạch, tờ trình, báo&nbsp;cáo tiền khả thi về chuyển đổi số giáo dục, STEM, Robotics, AI, trường học, lớp học và thư viện số thông minh cho trường, Phòng/Sở GD&amp;ĐT; bám Nghị quyết 57-NQ/TW và 71-NQ/TW.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="phong" data-o="mkt" hidden>
+        <div class="dong-nhan"><span class="dan-nhan vien">Bộ nhận diện LtL (tuỳ chỉnh từ <span class="lien">brand-guidelines</span>)</span><span class="dan-nhan vien"><span class="lien">canvas-design</span></span><span class="dan-nhan vien"><span class="lien">theme-factory</span></span><span class="dan-nhan vien">Bộ skill marketing cộng&nbsp;đồng, sau khi kiểm&nbsp;tra</span></div>
+        <div class="ke-lt">
+          <article class="so-lt" style="--c:var(--chanh)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">mkt-ltl</span></p>
+            <h3>Marketing LtL</h3>
+            <p>Viết nội&nbsp;dung Facebook, TikTok, Zalo OA; thông điệp thương&nbsp;hiệu; lập chiến dịch, KPI marketing; pitch trường, Phòng/Sở GD&amp;ĐT, lãnh đạo tỉnh; tổ chức STEM Day, Robotics Day; Brand Key, phân khúc, định vị.</p>
+          </article>
+          <article class="so-lt" style="--c:var(--vang)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">tcbc-ltl</span></p>
+            <h3>Thông cáo báo chí</h3>
+            <p>Viết thông cáo báo chí chuẩn báo chí về sự kiện, ra mắt sản phẩm, ký kết hợp tác, thành tích học sinh, cột mốc công ty. Không dùng cho bài đăng mạng xã hội (dùng Marketing LtL).</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="phong" data-o="cm" hidden>
+        <div class="dong-nhan"><span class="dan-nhan vien">Word</span><span class="dan-nhan vien">PowerPoint</span></div>
+        <div class="ke-lt">
+          <article class="so-lt" style="--c:var(--chanh)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">giaoan-stickem-stem-ltl</span></p>
+            <h3>Giáo án STEM Stick'Em</h3>
+            <p>Soạn giáo án (kế&nbsp;hoạch bài dạy theo Công văn 5512) và khung chương trình STEM tích&nbsp;hợp bộ Stick'Em; bám CT GDPT 2018 và chuẩn quốc tế (UNESCO, ISTE, AI4K12, CSTA); lập rubric đánh giá học sinh.</p>
+          </article>
+          <article class="so-lt" style="--c:var(--xanh)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">education-ltl</span></p>
+            <h3>Kho tri thức giáo dục</h3>
+            <p>Tra cứu, giải thích các chuẩn giáo dục: CT GDPT 2018, chuẩn giáo viên, chuẩn hiệu trưởng, Khung AI cho học sinh phổ thông (QĐ 3439), khung năng lực số, phòng học bộ môn; chuẩn quốc tế UNESCO, AI4K12, ISTE, CSTA; đối chiếu chuẩn Việt Nam với chuẩn quốc tế.</p>
+          </article>
+          <article class="so-lt" style="--c:var(--tia)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">slide-from-content</span></p>
+            <h3>Tạo slide từ nội&nbsp;dung</h3>
+            <p>Tạo file PowerPoint 10–15 slide từ văn&nbsp;bản, outline, file Word, PDF.</p>
+            <p class="ghi-lt"><b>Lưu&nbsp;ý:</b> mặc định dùng bộ nhận diện 10xSystem; muốn đúng nhận diện LtL phải nói rõ “dùng bộ nhận diện LtL”.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="phong" data-o="hcns" hidden>
+        <div class="dong-nhan"><span class="dan-nhan vien">Excel</span><span class="dan-nhan vien">Word</span><span class="dan-nhan vien">PDF</span><span class="dan-nhan vien"><span class="lien">internal-comms</span></span></div>
+        <div class="ke-lt">
+          <article class="so-lt" style="--c:var(--la)">
+            <p class="dau-lt"><span class="nhan-lt">Plugin</span></p>
+            <h3>Plugin Nhân sự</h3>
+            <ul><li>Chuẩn bị phỏng vấn</li><li>Onboarding</li><li>Đánh giá hiệu suất</li><li>Tra cứu chính sách</li><li>Báo&nbsp;cáo nhân sự</li></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="phong" data-o="rd" hidden>
+        <div class="dong-nhan"><span class="dan-nhan vien"><span class="lien">skill-creator</span></span><span class="dan-nhan vien"><span class="lien">frontend-design</span></span><span class="dan-nhan vien">Skill làm ứng&nbsp;dụng web, kết nối MCP của&nbsp;Anthropic</span><span class="dan-nhan vien">Bộ skill cho người làm phần mềm, ví dụ obra/superpowers</span></div>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip"></div><p class="loi"><small>Líp</small>Bộ skill cộng&nbsp;đồng thì kiểm theo phiếu ở Chương 2 trước khi&nbsp;dùng.</p></div>
+      </div>
+
+      <div class="phong" data-o="bgd" hidden>
+        <div class="ke-lt">
+          <article class="so-lt" style="--c:var(--tia)">
+            <p class="dau-lt"><span class="nhan-lt">LtL</span><span class="ma">ceo-advisor-ltl</span></p>
+            <h3>Cố vấn CEO</h3>
+            <p>Dành cho Ban Giám đốc: tư duy chiến lược, OKR, văn hoá doanh&nbsp;nghiệp, hệ thống lương 3P và chính sách nhân sự, phân tích tài chính.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · LÍP CHỌN SKILL NÀO (thử) -->
+<section class="nen-vang" id="lip-chon">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Líp chọn skill&nbsp;nào?</h2>
+      <p class="dan">Chọn một việc. Xem Líp mở sổ tay nào, và vì sao.</p>
+    </div>
+    <div class="chon-skill">
+      <div class="chon-trai">
+        <div class="viec" role="group" aria-label="Việc giao cho Líp">
+          <button type="button" data-viec="poster" aria-pressed="true">Thiết&nbsp;kế poster cho buổi chia sẻ nội&nbsp;bộ</button>
+          <button type="button" data-viec="bang" aria-pressed="false">Tổng hợp số liệu quý vào bảng&nbsp;tính</button>
+          <button type="button" data-viec="bantin" aria-pressed="false">Viết bản tin nội&nbsp;bộ tháng&nbsp;này</button>
+          <button type="button" data-viec="slide" aria-pressed="false">Làm slide từ một báo&nbsp;cáo&nbsp;Word</button>
+          <button type="button" data-viec="facebook" aria-pressed="false">Viết bài đăng Facebook cho sự&nbsp;kiện</button>
+          <button type="button" data-viec="taoskill" aria-pressed="false">Biến quy&nbsp;trình của phòng thành&nbsp;skill</button>
+          <button type="button" data-viec="hoi" aria-pressed="false">Hỏi nhanh: token là&nbsp;gì?</button>
+        </div>
+        <div class="noi"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi loi-chon" aria-live="polite"><small>Líp</small><b>Mình mở <span class="lien">canvas-design</span>.</b><span>Mô tả của nó: “Thiết&nbsp;kế ấn phẩm tĩnh: poster, ảnh minh hoạ”.</span></p></div>
+      </div>
+      <ul class="chong-so" aria-label="Các skill đang bật">
+        <li class="cuon-so" data-so="vp" style="--x:6px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b>Word · Excel · PowerPoint · PDF</b><span class="ma">có sẵn</span></li>
+        <li class="cuon-so" data-so="creator" style="--c:var(--tia-nhat);--x:0px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b><span class="lien">skill-creator</span></b><span class="ma">Anthropic</span></li>
+        <li class="cuon-so" data-so="noibo" style="--c:#E3F7E8;--x:12px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b><span class="lien">internal-comms</span></b><span class="ma">Anthropic</span></li>
+        <li class="cuon-so" data-so="canvas" style="--c:#E4E9FD;--x:4px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b><span class="lien">canvas-design</span></b><span class="ma">Anthropic</span></li>
+        <li class="cuon-so" data-so="brand" style="--c:var(--hong-nhat);--x:10px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b><span class="lien">brand-guidelines</span></b><span class="ma">Anthropic</span></li>
+        <li class="cuon-so" data-so="slide" style="--x:2px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b>Tạo slide từ nội&nbsp;dung</b><span class="ma">LtL</span></li>
+        <li class="cuon-so" data-so="tcbc" style="--c:var(--tia-nhat);--x:14px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b>Thông cáo báo chí</b><span class="ma">LtL</span></li>
+        <li class="cuon-so" data-so="mkt" style="--c:#E3F7E8;--x:6px"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b>Marketing LtL</b><span class="ma">LtL</span></li>
+      </ul>
+    </div>
+    <p class="cau-chot">Líp chỉ đọc <mark>phần mô tả</mark> để quyết định mở skill nào. Hai mô tả trùng nhau thì gọi tên skill cho chắc.</p>
+  </div>
+</section>
+
+<!-- XEN · TỰ LÀM -->
+<section class="xen" id="tu-lam">
+  <div class="khung">
+    <p class="chuong"><b>Chương 4</b> Tự làm skill</p>
+    <h2 class="cau-xen" data-hien>Bạn hiểu việc.<br>Líp viết <span class="chu-sap" aria-hidden="true"><span>s</span><span>k</span><span>i</span><span>l</span><span>l</span></span><span class="an-di">skill</span>.</h2>
+    <p class="dan">Không cần lập trình. Phần quan trọng nhất là hiểu rõ quy&nbsp;trình và có bài mẫu tốt.</p>
+  </div>
+</section>
+
+<!-- 8 · BA CÁCH TẠO -->
+<section class="nen-tia" id="ba-cach">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Ba cách tạo skill</h2>
+      <p class="dan">Cách A hợp với người không chuyên kỹ thuật.</p>
+    </div>
+    <div data-tab>
+      <div class="tab-nut" aria-label="Cách tạo skill">
+        <button type="button" data-chon="a" aria-selected="true">A · Trò chuyện với&nbsp;Claude</button>
+        <button type="button" data-chon="b">B · Tự viết</button>
+        <button type="button" data-chon="c">C · Nâng cấp từ cái đã&nbsp;có</button>
+      </div>
+
+      <div class="o-cach" data-o="a">
+        <ol class="buoc">
+          <li><span>Bật tính năng <b>tạo và chỉnh sửa file</b> (<i>Code execution and file creation</i>): gói cá nhân bật ở <i>Settings → Capabilities</i>; gói Team, Enterprise do chủ tổ chức bật trong cài đặt tổ chức.</span></li>
+          <li><span>Nói với Claude: “Tôi muốn tạo một skill cho việc [mô tả việc].”</span></li>
+          <li><span>Claude (dùng <span class="lien">skill-creator</span>) <b>hỏi lại</b>: quy&nbsp;trình gồm những bước nào, đầu vào, đầu ra, tài&nbsp;liệu, bài mẫu, lỗi hay gặp.</span></li>
+          <li><span>Trả lời, đưa tài&nbsp;liệu và bài mẫu.</span></li>
+          <li><span>Claude tạo bộ skill hoàn chỉnh, đóng gói thành <b>file ZIP</b>.</span></li>
+          <li><span>Tải file ZIP về, rồi tải lên Claude và bật skill lên. Vị trí tuỳ giao diện: mục <b>Plugins</b> trên thanh bên trái (giao diện mới), hoặc <i>Customize → Skills</i> (giao diện cũ).</span></li>
+          <li><span>Mở hội thoại mới và <b>thử</b> trên việc thật.</span></li>
+        </ol>
+        <div class="cot">
+          <div class="khung-chat" data-hien>
+            <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Tôi muốn tạo một skill cho việc soạn báo&nbsp;cáo tuần.</p></div>
+            <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau"></span></span><p class="bong"><small>Líp · <span class="lien">skill-creator</span></small>Quy&nbsp;trình gồm những bước nào? Đầu vào là gì, đầu ra thế nào? Có tài&nbsp;liệu và bài mẫu không? Lỗi hay gặp là gì?</p></div>
+            <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Xong rồi, mình đóng gói thành file ZIP cho bạn.</p></div>
+          </div>
+          <div class="dong-nhan"><span class="giay-to" style="--r:-3deg">bao-cao-tuan-ltl.zip</span><span class="dan-nhan chanh">Tải về, tải lên, bật</span></div>
+        </div>
+      </div>
+
+      <div class="o-cach" data-o="b" hidden>
+        <ol class="buoc">
+          <li><span>Tạo một thư mục, đặt tên skill: chữ thường, nối bằng gạch ngang, ví dụ <i>bao-cao-tuan-ltl</i>.</span></li>
+          <li><span>Viết file <b>SKILL.md</b>. Phần đầu có <i>name</i> và <i>description</i>. Phần thân: mục tiêu, đầu vào cần có, các bước đánh số, quy tắc, định dạng đầu ra, checklist tự kiểm&nbsp;tra.</span></li>
+          <li><span>Thêm tài&nbsp;liệu tham chiếu, mẫu, ví dụ vào các thư mục con.</span></li>
+          <li><span>Nén <b>cả thư mục</b> thành file ZIP.</span></li>
+          <li><span>Tải lên và bật như cách A.</span></li>
+        </ol>
+        <div class="cot">
+          <div class="hai-zip" data-hien>
+            <div class="zip">
+              <p class="zip-ten">bao-cao-tuan-ltl.zip</p>
+              <ul><li>bao-cao-tuan-ltl/</li><li class="l1">SKILL.md</li><li class="l1">templates/</li><li class="l2">mau-bao-cao-tuan.md</li><li class="l1">examples/</li></ul>
+              <p class="zip-ket dung">Claude nhận ra</p>
+            </div>
+            <div class="zip">
+              <p class="zip-ten">bao-cao-tuan-ltl.zip</p>
+              <ul><li>SKILL.md</li><li>templates/</li><li class="l1">mau-bao-cao-tuan.md</li><li>examples/</li></ul>
+              <p class="zip-ket sai">Claude không nhận ra</p>
+            </div>
+          </div>
+          <p class="nho">Trong file ZIP, thư mục skill phải nằm ở cấp đầu tiên. Nén các file rời (để SKILL.md nằm ngay ở gốc file ZIP) thì Claude sẽ không nhận ra.</p>
+        </div>
+      </div>
+
+      <div class="o-cach" data-o="c" hidden>
+        <div class="cot">
+          <p class="dan">Prompt dùng thường xuyên, hướng dẫn của một Project, hay tài&nbsp;liệu quy&nbsp;trình (SOP) của phòng đều có thể chuyển thành skill.</p>
+          <div class="khung-chat">
+            <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Đây là quy&nbsp;trình làm báo giá của phòng tôi. Hãy chuyển thành một skill.</p></div>
+          </div>
+        </div>
+        <div class="nang-cap" aria-hidden="true" data-hien>
+          <div class="cot"><span class="giay-to" style="--r:-3deg">Prompt hay dùng</span><span class="giay-to" style="--r:2deg">Hướng dẫn Project</span><span class="giay-to" style="--r:-1deg">SOP của phòng</span></div>
+          <span class="mui">→</span>
+          <span class="so-nho" style="--c:var(--vang);--r:3deg">Skill</span>
+        </div>
+      </div>
+    </div>
+    <p class="nho nho-m4">Sáu bước từ ý tưởng đến skill dùng chung (chọn việc, thu thập, tạo, thử, sửa, chia sẻ): xem lại <a href="m4-dung-ai-hieu-qua.html#lam-skill">M4 · Tự làm một skill</a>.</p>
+  </div>
+</section>
+
+<!-- 9 · VIẾT MÔ TẢ -->
+<section id="mo-ta">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Viết mô&nbsp;tả cho&nbsp;trúng</h2>
+      <p class="dan">Mô tả là phần quan trọng nhất. Mô tả mơ hồ thì Líp không biết lúc nào dùng skill.</p>
+    </div>
+    <div class="truoc-sau">
+      <div data-hien>
+        <h3>Mơ hồ</h3>
+        <p class="ma-md"><i>name:</i> bao-cao<br><i>description:</i> Hỗ trợ viết báo&nbsp;cáo.</p>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Báo&nbsp;cáo nào? Khi nào thì mình&nbsp;mở?</p></div>
+      </div>
+      <div class="sau" data-hien>
+        <h3>Rõ ràng</h3>
+        <p class="ma-md"><i>name:</i> bao-cao-tuan-ltl<br><i>description:</i> <mark>Soạn báo&nbsp;cáo công việc tuần</mark> theo mẫu của Learn to Leap. <mark>Dùng khi</mark> người dùng nói <mark>“viết báo&nbsp;cáo tuần”, “tổng hợp công việc tuần”</mark>, “báo&nbsp;cáo tiến độ tuần”…</p>
+        <div class="dong-nhan"><span class="nhan-gan">làm gì</span><span class="nhan-gan">khi nào dùng</span><span class="nhan-gan">câu người dùng hay nói</span></div>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi">Nghe “viết báo&nbsp;cáo tuần” là mình mở&nbsp;ngay.</p></div>
+      </div>
+    </div>
+    <div class="cot nguyen-tac">
+      <h3 class="tieu-vua">Thêm bảy nguyên&nbsp;tắc</h3>
+      <div class="dong-nhan">
+        <span class="dan-nhan">Một skill, một&nbsp;việc</span><span class="dan-nhan chanh">SKILL.md ngắn, chi tiết để file&nbsp;riêng</span><span class="dan-nhan xanh">Viết như hướng dẫn người&nbsp;mới</span><span class="dan-nhan vang">Có bài mẫu tốt, mẫu đầu&nbsp;ra</span>
+        <span class="dan-nhan tia">Có checklist tự&nbsp;kiểm</span><span class="dan-nhan cam">Cần chính xác tuyệt đối: dùng&nbsp;script</span><span class="dan-nhan vien">Ghi phiên bản, ngày cập&nbsp;nhật, người phụ&nbsp;trách</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · KHÔNG ĐỂ BÍ MẬT -->
+<section class="nen-toi" id="bi-mat">
+  <div class="khung">
+    <div class="hai">
+      <div class="cot">
+        <h2 class="tieu-de">Skill không chứa bí&nbsp;mật</h2>
+        <p class="dan">Skill được chia sẻ cho nhóm, có khi cho cả công ty. Không để thông&nbsp;tin bí mật trong skill:</p>
+        <div class="dong-nhan bi-mat-ba"><span class="dan-nhan hong">Mật khẩu</span><span class="dan-nhan vang">Khoá truy cập</span><span class="dan-nhan tia">Dữ&nbsp;liệu cá nhân</span></div>
+      </div>
+      <div class="tep-mat" role="img" aria-label="Minh hoạ: file SKILL.md có dòng mật khẩu, khoá truy cập và dữ liệu cá nhân bị gạch bỏ" data-hien>
+        <p class="tep-mat-ten">bao-cao-tuan-ltl / SKILL.md</p>
+        <p class="dong-mat"><s>mật khẩu hệ thống: ••••••••</s><em>bỏ ra</em></p>
+        <p class="dong-mat"><s>khoá truy cập: sk-••••••••••</s><em>bỏ ra</em></p>
+        <p class="dong-mat"><s>Nguyễn Văn A · 09•• ••• ••• · CCCD ••••</s><em>bỏ ra</em></p>
+        <span class="dau-cam">Không đưa vào skill</span>
+      </div>
+    </div>
+    <div class="cot ngoai-vao">
+      <h3 class="tieu-vua">Với skill lấy từ bên&nbsp;ngoài</h3>
+      <div class="dong-nhan"><span class="dan-nhan">Kiểm script: có gửi dữ&nbsp;liệu ra ngoài&nbsp;không?</span><span class="dan-nhan chanh">Chạy thử với dữ&nbsp;liệu mẫu, không phải dữ&nbsp;liệu thật của công&nbsp;ty</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · TUỲ CHỈNH -->
+<section class="nen-tia" id="tuy-chinh">
+  <div class="khung">
+    <div class="hai dau">
+      <div class="cot">
+        <p class="chuong"><b>Chương 5</b> Tuỳ chỉnh</p>
+        <h2 class="tieu-de">Tuỳ chỉnh cho đúng&nbsp;LtL</h2>
+        <p class="ke-chuyen" data-chu>Đã có skill tốt nhưng chưa đúng với LtL? Tuỳ&nbsp;chỉnh nhanh hơn và chắc hơn làm mới từ&nbsp;đầu.</p>
+        <h3 class="tieu-vua">Thường chưa đúng ở</h3>
+        <div class="dong-nhan"><span class="dan-nhan">Quy&nbsp;trình khác cách LtL&nbsp;làm</span><span class="dan-nhan vang">Mẫu biểu khác mẫu&nbsp;LtL</span><span class="dan-nhan hong">Thương&nbsp;hiệu: màu, font, logo, giọng&nbsp;văn</span><span class="dan-nhan xanh">Mô tả tiếng Anh, người dùng gọi bằng tiếng&nbsp;Việt</span></div>
+        <div class="khung-chat" data-hien>
+          <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn · kèm skill gốc và bộ nhận diện</small>Đây là skill <span class="lien">brand-guidelines</span>. Hãy tuỳ chỉnh thành skill bộ nhận diện của Learn to Leap: thay màu sắc, font, logo bằng bộ nhận diện đính kèm; thêm quy tắc giọng văn khi viết cho trường học; mô tả bằng tiếng Việt; đổi tên thành&nbsp;<span class="lien">ltl-brand</span>.</p></div>
+          <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp · <span class="lien">skill-creator</span></small>Mình sửa skill rồi đóng gói lại thành ZIP. Tên mới không trùng skill gốc.</p></div>
+        </div>
+      </div>
+      <div class="doi">
+        <div class="ban-skill" data-hien>
+          <span class="nhan-ban">Bản gốc</span>
+          <h3><span class="lien">brand-guidelines</span></h3>
+          <div class="o-mau" aria-hidden="true"><i style="--m:#141413"></i><i style="--m:#d97757"></i><i style="--m:#6a9bcc"></i><i style="--m:#788c5d"></i></div>
+          <p>Màu sắc, font của Anthropic. Mô tả bằng tiếng Anh:</p>
+          <p class="ma-md">Applies Anthropic's official brand colors and typography…</p>
+        </div>
+        <span class="mui-xuong" aria-hidden="true">↓</span>
+        <div class="ban-skill ltl" data-hien>
+          <span class="nhan-ban">Bản LtL</span>
+          <h3><span class="lien">ltl-brand</span></h3>
+          <div class="o-mau" aria-hidden="true"><i style="--m:#6C43B1"></i><i style="--m:#F07A95"></i><i style="--m:#FFE94D"></i><i style="--m:#F7F6F2"></i></div>
+          <ul><li>Màu, font, logo, quy tắc dùng logo của LtL, lấy từ thư mục Bộ nhận diện</li><li>Giọng văn khi viết cho trường học và Phòng/Sở GD&amp;ĐT</li><li>Mô tả bằng tiếng Việt</li></ul>
+          <p>Mọi slide, tài&nbsp;liệu, ấn phẩm Claude làm ra đều đúng nhận diện LtL.</p>
+        </div>
+        <p class="nho">Tương tự: <span class="lien">internal-comms</span> thành báo&nbsp;cáo nội&nbsp;bộ LtL, với mẫu báo&nbsp;cáo tuần, tháng, cách gọi tên các phòng, quy định độ dài.</p>
+      </div>
+    </div>
+    <div class="ba ba-luu">
+      <div class="the" data-hien>
+        <h3>Các bước</h3>
+        <ol class="ds-gon">
+          <li>Lấy skill gốc: tải thư mục skill (file ZIP) từ GitHub hoặc từ danh sách skill trong Claude.</li>
+          <li>Đưa cho Claude, kèm yêu cầu và tài&nbsp;liệu của LtL.</li>
+          <li>Claude sửa skill (dùng <span class="lien">skill-creator</span>) và đóng gói lại thành ZIP.</li>
+          <li>Đổi tên để không trùng với skill gốc.</li>
+          <li>Thử trên vài việc thật, sửa tiếp nếu cần.</li>
+          <li>Tải lên và chia sẻ.</li>
+        </ol>
+      </div>
+      <div class="the" data-hien>
+        <h3>Thường sửa sáu phần</h3>
+        <ul class="ds-gon">
+          <li><b>Tên, mô tả:</b> tên riêng cho LtL, thêm câu kích hoạt tiếng Việt.</li>
+          <li><b>Các bước:</b> theo quy&nbsp;trình LtL, thêm bước kiểm&nbsp;tra riêng.</li>
+          <li><b>Tài&nbsp;liệu tham chiếu:</b> bộ nhận diện, bảng giá, quy định của LtL.</li>
+          <li><b>Mẫu, ví dụ:</b> mẫu biểu và bài mẫu tốt của LtL.</li>
+          <li><b>Quy tắc:</b> văn phong, cách xưng hô, những điều không được làm.</li>
+          <li><b>Phần thừa:</b> bỏ phần LtL không dùng để skill gọn hơn.</li>
+        </ul>
+      </div>
+      <div class="the vang dac" data-hien>
+        <h3>Lưu&nbsp;ý khi tuỳ chỉnh</h3>
+        <ul class="ds-gon">
+          <li><b>Giấy phép:</b> skill trong kho của Anthropic, kể cả bộ Word, Excel, PowerPoint, PDF, hiện dùng giấy phép mở Apache 2.0: được sửa, được dùng, cần giữ thông báo bản&nbsp;quyền gốc. Skill cộng&nbsp;đồng: đọc giấy phép đi kèm.</li>
+          <li><b>Bản tuỳ chỉnh không tự cập&nbsp;nhật</b> khi skill gốc có phiên bản mới. Định kỳ xem skill gốc có cải tiến gì đáng đưa vào không.</li>
+          <li><b>Kiểm&nbsp;tra script</b> trong skill gốc trước khi dùng.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · CHIA SẺ VÀ QUẢN LÝ -->
+<section id="quan-ly">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Chia sẻ và quản&nbsp;lý</h2>
+      <p class="dan">Skill tải lên mặc định chỉ mình thấy. Chia sẻ rộng tới đâu tuỳ gói và quyền được cấp.</p>
+    </div>
+    <div class="hai dau">
+      <ol class="tang" aria-label="Ai thấy skill">
+        <li data-hien><div><b>Skill cá nhân</b><span class="ai-thay">Chỉ người tải lên</span></div><span class="vach-tang" style="--w:16%;--c:var(--tia)" aria-hidden="true"></span><span class="ghi-tang">Không ai khác thấy cho đến khi được chia sẻ.</span></li>
+        <li data-hien><div><b>Chia sẻ cho người, nhóm cụ thể</b><span class="ai-thay">Những người được chia sẻ</span></div><span class="vach-tang" style="--w:40%;--c:var(--xanh)" aria-hidden="true"></span><span class="ghi-tang">Gói Team, Enterprise; tuỳ quyền được cấp trong tổ chức.</span></li>
+        <li data-hien><div><b>Skill trong plugin</b><span class="ai-thay">Người cài plugin</span></div><span class="vach-tang" style="--w:55%;--c:var(--la)" aria-hidden="true"></span><span class="ghi-tang">Cài cả gói một lần.</span></li>
+        <li data-hien><div><b>Skill cấp toàn tổ chức</b><span class="ai-thay">Mọi người trong công ty</span></div><span class="vach-tang" style="--w:80%;--c:var(--chanh)" aria-hidden="true"></span><span class="ghi-tang">Gói Team, Enterprise; chủ tổ chức (Owner) tải lên; tự bật cho tất cả thành viên, ai không cần có thể tắt.</span></li>
+        <li data-hien><div><b>Skill có sẵn của Anthropic</b><span class="ai-thay">Mọi người</span></div><span class="vach-tang" style="--w:100%;--c:var(--vang)" aria-hidden="true"></span><span class="ghi-tang">Word, Excel, PowerPoint, PDF; tự hoạt động khi bật tính năng tạo và chỉnh sửa file.</span></li>
+      </ol>
+      <div class="cot">
+        <div class="the-muc" data-hien>
+          <p class="the-muc-ten">Thẻ skill trong danh mục của công ty</p>
+          <dl>
+            <dt>Tên</dt><dd>Báo&nbsp;cáo tuần · bao-cao-tuan-ltl</dd>
+            <dt>Mô tả</dt><dd>Soạn báo&nbsp;cáo công việc tuần theo mẫu</dd>
+            <dt>Phòng dùng</dt><dd>Tất cả các phòng</dd>
+            <dt>Phụ trách</dt><dd>[tên người phụ trách]</dd>
+            <dt>Phiên bản</dt><dd>1.0</dd>
+            <dt>Cập&nbsp;nhật</dt><dd>09/12/2026</dd>
+          </dl>
+        </div>
+        <p class="cau-chot">Rà soát định kỳ. Skill dùng tài&nbsp;liệu cũ sẽ cho kết&nbsp;quả <mark>sai một cách rất thuyết phục</mark>.</p>
+        <div class="dong-nhan"><span class="dan-nhan vien">Bảng giá, thông tư, mẫu biểu còn đúng&nbsp;không?</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh nen-hong" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>M4-2</b> Mang về</p>
+    <h2 class="tieu-de">Bảy ý mang về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Skill là sổ tay quy&nbsp;trình chuẩn cho AI: một thư mục có SKILL.md, tài&nbsp;liệu, mẫu, ví dụ, script. AI chỉ nạp khi việc khớp với phần mô tả.</li>
+      <li data-hien><div class="ms" data-ms="tron" data-mau="la"></div>Tìm skill theo thứ tự: nội&nbsp;bộ LtL, danh mục trong Claude, kho chính thức Anthropic, rồi cộng&nbsp;đồng. Skill bên ngoài phải kiểm&nbsp;tra trước khi dùng.</li>
+      <li data-hien><div class="ms" data-ms="vuong" data-mau="xanh"></div><span>Skill nền tảng ai cũng nên dùng: Word, Excel, PowerPoint, PDF, <span class="lien">skill-creator</span>, <span class="lien">internal-comms</span>, và bộ nhận diện LtL.</span></li>
+      <li data-hien><div class="ms" data-ms="co" data-mau="cam"></div>Tạo skill không cần lập trình: mô tả quy&nbsp;trình, đưa tài&nbsp;liệu và bài mẫu, để Claude tạo, rồi thử trên việc thật và sửa.</li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="hong" data-mood="lo"></div>Không để mật khẩu, khoá truy cập, dữ&nbsp;liệu cá nhân trong skill.</li>
+      <li data-hien><div class="ms" data-ms="banh" data-mau="tia"></div>Tuỳ chỉnh skill có sẵn thường nhanh và chắc hơn làm mới: thay quy&nbsp;trình, mẫu, thương&nbsp;hiệu, ngôn ngữ cho đúng LtL.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau"></div>Skill là chuẩn mở: thư viện skill của LtL là tài sản dùng lâu dài, không bị khoá vào một công&nbsp;cụ.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết M4-2 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M5 · Vibe&nbsp;coding</span><span class="dan-nhan vien">Gặp đúng việc, mở đúng sổ&nbsp;tay</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="hoa" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="vuong" data-mau="vang" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="tron" data-mau="la" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="banh" data-mau="hong" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="co" data-mau="cam" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Tiếp theo, M5: mô tả bằng lời điều bạn muốn, để AI viết code.</p>
+        <a class="nut" href="m5-vibe-coding.html">Sang M5 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
+          <li><a href="m4-2-skill.html" aria-current="page">M4-2 · Skill</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul>
+          <li><a href="e2-tu-dong-hoa.html">E2 · Tự&nbsp;động&nbsp;hoá</a></li>
+          <li><a href="e3-noi-dung-da-phuong-tien.html">E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</a></li>
+          <li><a href="e5-do-hieu-qua.html">E5 · Đo hiệu&nbsp;quả</a></li>
+          <li><a href="e7-tu-cap-nhat-ai.html">E7 · Tự cập&nbsp;nhật AI</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M4-2 · Skill</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+<script>
+/* M4-2: Líp chọn skill nào – việc nào khớp mô tả skill nào */
+(() => {
+  const ch = document.querySelector('.chon-skill');
+  if (!ch) return;
+  const VIEC = {
+    poster:   { k: ['canvas'], loi: 'Mình mở canvas-design.', vi: 'Mô tả của nó: “Thiết kế ấn phẩm tĩnh: poster, ảnh minh hoạ”.' },
+    bang:     { k: ['vp'], loi: 'Mình mở skill Excel có sẵn.', vi: 'Mô tả có “bảng tính có công thức”.' },
+    bantin:   { k: ['noibo'], loi: 'Mình mở internal-comms.', vi: 'Mô tả có “truyền thông nội bộ: báo cáo tình hình, bản tin”.' },
+    slide:    { k: ['vp', 'slide'], loi: 'Hai sổ tay cùng khớp: PowerPoint và Tạo slide từ nội dung.', vi: 'Gọi tên skill bạn muốn. Chọn Tạo slide từ nội dung thì nói rõ “dùng bộ nhận diện LtL”, vì mặc định nó dùng bộ 10xSystem.' },
+    facebook: { k: ['mkt'], loai: ['tcbc'], loi: 'Mình mở Marketing LtL.', vi: 'Mô tả có “nội dung Facebook”. Thông cáo báo chí thì ghi rõ: không dùng cho bài đăng mạng xã hội.' },
+    taoskill: { k: ['creator'], loi: 'Mình mở skill-creator.', vi: 'Mô tả: tạo skill mới và sửa skill có sẵn bằng cách trò chuyện.' },
+    hoi:      { k: [], loi: 'Câu này mình trả lời luôn, không mở sổ tay nào.', vi: 'Không mô tả nào khớp, nên không skill nào được nạp.' },
+  };
+  const nut = [...ch.querySelectorAll('[data-viec]')], so = [...ch.querySelectorAll('[data-so]')];
+  const loi = ch.querySelector('.loi-chon > b'), vi = ch.querySelector('.loi-chon > span');
+  // chữ là hằng số của trang (không từ người dùng) nên ghép HTML được; tên skill có gạch nối không được tách dòng
+  const ghi = (el, t) => { el.innerHTML = nb(t).replace(/[a-z]+(?:-[a-z]+)+/g, '<span class="lien">$&</span>'); };
+  const nb = t => t.replace(/ (\S+)$/, '&nbsp;$1'); // không để một tiếng đứng trơ ở dòng cuối
+  const chon = key => {
+    const v = VIEC[key];
+    nut.forEach(b => b.setAttribute('aria-pressed', b.dataset.viec === key));
+    so.forEach(s => {
+      s.classList.toggle('khop', v.k.includes(s.dataset.so));
+      s.classList.toggle('loai', (v.loai || []).includes(s.dataset.so));
+    });
+    ghi(loi, v.loi); ghi(vi, v.vi);
+  };
+  ch.addEventListener('click', e => { const b = e.target.closest('[data-viec]'); if (b) chon(b.dataset.viec); });
+  chon('poster');
+})();
+</script>
+</body>
+</html>

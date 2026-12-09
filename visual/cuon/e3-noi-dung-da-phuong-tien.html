@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của E3 ===== */
+.net { fill: none; stroke: var(--muc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.giua-dong { justify-content: center; }
+
+/* mở đầu: bàn dựng, Líp đứng sau bàn (chỉ hình, không có chữ) */
+.ban-dung { position: relative; z-index: 1; width: min(100%, 460px); display: grid; justify-items: center; margin-top: calc(-1 * clamp(34px, 4.4vw, 64px)); }
+.tren-ban { display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 1.2vw, 14px); margin-bottom: -6px; }
+.tren-ban svg { width: clamp(44px, 4.6vw, 66px); height: auto; overflow: visible; }
+.tren-ban svg:nth-child(odd) { rotate: -6deg; } .tren-ban svg:nth-child(even) { rotate: 5deg; }
+.mieng-ban { width: 100%; height: 24px; background: var(--hong); border: 2.5px solid var(--muc); border-radius: 12px; }
+.chan-ban { width: 82%; height: 34px; border-inline: 10px solid var(--muc); }
+
+/* định nghĩa: đầu vào → Líp → đầu ra */
+.may { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: clamp(12px, 2vw, 28px); background: #fff; border: 2.5px solid var(--muc); border-radius: 34px; padding: clamp(20px, 3vw, 40px); }
+.may ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.may > ul:first-child { justify-self: end; } .may .ra { justify-self: start; }
+.may li { display: flex; align-items: center; gap: 12px; font: 700 clamp(16px, 1.4vw, 19px)/1.3 var(--font); padding: 8px 18px 8px 8px; border-radius: 18px; background: #FFF6B8; }
+.may li svg { width: 44px; height: 44px; flex: none; overflow: visible; }
+.may .ra li { background: var(--tia-nhat); }
+.mui-ten { width: 44px; height: auto; color: var(--hong-chu); flex: none; }
+.may .giua { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.may .giua .ms { --co: clamp(110px, 11vw, 160px); }
+.nhan-giua { margin: 0; font: 800 16px/1.3 var(--font); background: var(--muc); color: var(--giay); padding: 8px 16px; border-radius: 16px; }
+
+/* bảy phép với hình ảnh */
+.phep { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 14px 16px 18px; display: grid; gap: 8px; align-content: start; }
+.phep svg { width: 100%; height: auto; background: var(--c, var(--tia-nhat)); border-radius: 16px; overflow: visible; }
+.phep h3 { font: 800 19px/1.25 var(--font); margin: 4px 0 0; }
+.phep p { margin: 0; font-size: 16px; line-height: 1.45; }
+.phep-cuoi { display: grid; place-items: center; }
+.phep-cuoi .noi { flex-direction: column; text-align: center; }
+
+/* bàn dựng video */
+.trinh-dung { background: var(--muc); border-radius: 30px; padding: clamp(12px, 1.6vw, 20px); display: grid; gap: 12px; }
+.man { background: var(--tim-than); border-radius: 18px; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; padding: 12px; min-height: clamp(220px, 22vw, 300px); }
+.man .goc { justify-self: start; display: flex; gap: 6px; }
+.man .ms { --co: clamp(96px, 10vw, 140px); align-self: center; }
+.phu-de { margin: 0; display: flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, .5); color: #fff; font: 700 15px/1.35 var(--font); padding: 6px 12px 6px 6px; border-radius: 10px; max-width: 100%; }
+.so-tron { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c, #fff); color: var(--muc); font: 800 14px/1 var(--font); font-style: normal; box-shadow: 0 0 0 2px var(--muc); }
+.ray { display: grid; gap: 8px; }
+.ray > div { display: flex; gap: 6px; align-items: center; height: 42px; background: #2E2838; border-radius: 10px; padding: 5px; }
+.clip { flex: var(--w, 1) 1 0; align-self: stretch; display: flex; align-items: center; padding-left: 4px; background: var(--c); border-radius: 7px; }
+.clip.trong-ray { background: none; box-shadow: inset 0 0 0 2px #5A5266; }
+.vet-cat { flex: none; align-self: stretch; display: grid; place-items: center; width: 34px; border-inline: 2px dashed var(--hong); }
+.ray-tieng svg { flex: 1; width: 100%; height: 30px; }
+.ray-chu span { flex: var(--w, 1) 1 0; align-self: stretch; background: var(--vang); border-radius: 6px; opacity: .9; }
+.so-muc { list-style: none; margin: 0; padding: 0; counter-reset: sm; display: grid; gap: 14px; }
+.so-muc li { counter-increment: sm; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 17px; line-height: 1.45; }
+.so-muc li::before { content: counter(sm); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); font: 800 16px var(--font); box-shadow: inset 0 0 0 2px var(--muc); }
+.so-muc b { display: block; font-size: 18px; }
+
+/* âm thanh: từ dạng này sang dạng kia */
+.doi { list-style: none; margin: 0; padding: clamp(6px, 1vw, 12px) clamp(18px, 2.4vw, 30px); background: #fff; border: 2.5px solid var(--muc); border-radius: 30px; }
+.doi li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 16px 0; }
+.doi li + li { border-top: 2px solid var(--muc); }
+.cap { display: flex; align-items: center; gap: 4px; }
+.cap svg { width: 50px; height: 50px; overflow: visible; }
+.cap .mui-nho { width: 26px; height: 20px; color: var(--hong-chu); }
+.doi p { margin: 0; font-size: 17px; line-height: 1.45; }
+.doi p b { display: block; font-size: 18px; }
+.doi .dan-nhan { margin-top: 10px; font-size: 15px; padding: 7px 14px; }
+
+/* slide */
+.lam-slide svg { width: 100%; height: auto; overflow: visible; }
+
+/* tám phần của một mô tả */
+.mo-ta-mau { gap: 14px; }
+.mo-ta-mau .mono { color: var(--muc-2); margin: 0; }
+.cau-mo-ta { margin: 0; font: 600 clamp(18px, 1.5vw, 21px)/1.75 var(--font); }
+.phan { box-shadow: inset 0 -.5em var(--c); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.chu-giai { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+.chu-giai li { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; font-size: 15px; line-height: 1.35; }
+.chu-giai li::before { content: ""; grid-row: span 2; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 2px var(--muc); margin-top: 2px; }
+.chu-giai b { font-size: 16px; }
+.chu-giai span { color: var(--muc-2); }
+.anh-ra { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.anh-ra svg { width: min(100%, 330px); height: auto; }
+.anh-ra figcaption { font: 500 13px var(--mono); color: var(--muc-2); }
+.ti-le { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 18px; }
+.ti-le li { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 14px; line-height: 1.3; max-width: 120px; }
+.ti-le i { display: block; height: 60px; aspect-ratio: var(--r); background: #fff; border: 2.5px solid var(--muc); border-radius: 8px; }
+.ti-le li.dang-chon i { background: var(--tim); }
+.ti-le b { font: 800 16px var(--font); }
+.them-video { margin-top: clamp(36px, 4vw, 56px); }
+.them-video .bon > div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; background: #fff; border: 2.5px solid var(--muc); border-radius: 22px; padding: 14px 16px; }
+.them-video svg { width: 52px; height: 52px; overflow: visible; }
+.them-video p { margin: 0; font-size: 16px; line-height: 1.4; }
+.them-video p b { display: block; font-size: 17px; }
+
+/* ba mẹo */
+.phuong-an { display: flex; gap: 8px; align-items: center; }
+.phuong-an span { display: block; width: 46px; border-radius: 9px; }
+.phuong-an span:nth-child(1) svg { filter: hue-rotate(70deg); } .phuong-an span:nth-child(2) svg { filter: hue-rotate(160deg) saturate(.6); }
+.phuong-an span:nth-child(4) svg { filter: hue-rotate(250deg); }
+.phuong-an span.duoc { width: 58px; box-shadow: 0 0 0 4px var(--tim); }
+.phuong-an svg { width: 100%; height: auto; display: block; }
+.giay-to.co-hinh { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; }
+.giay-to.co-hinh svg { width: 40px; height: 40px; }
+
+/* nhận diện thương hiệu */
+.bo-nhan-dien { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+.ngan-kit { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 18px 20px 20px; display: grid; gap: 12px; align-content: start; }
+.ngan-kit.kit { grid-column: 1 / -1; background: var(--tia-nhat); }
+.hang-kit { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.ngan-kit h3 { font: 800 18px/1.25 var(--font); margin: 0; }
+.ngan-kit > p { margin: 0; font-size: 16px; line-height: 1.45; }
+.ngan-kit img { width: min(100%, 190px); height: auto; background: #fff; border-radius: 14px; padding: 10px 14px; }
+.o-mau { display: flex; flex-wrap: wrap; gap: 10px; }
+.o-mau span { display: grid; justify-items: center; gap: 4px; font: 500 13px var(--mono); }
+.o-mau i { width: 56px; height: 56px; border-radius: 16px; background: var(--c); box-shadow: inset 0 0 0 2px var(--muc); }
+.mau-chu { margin: 0; display: flex; align-items: baseline; gap: 10px; font: 600 16px var(--font); }
+.mau-chu b { font: 900 44px/1.2 var(--font); letter-spacing: -.03em; }
+.mau-bo-cuc { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.mau-bo-cuc span { display: grid; gap: 4px; justify-items: center; font-size: 13px; font-weight: 600; }
+.mau-bo-cuc i { display: block; height: 52px; aspect-ratio: var(--r); border: 2px solid var(--muc); border-radius: 6px; background: linear-gradient(var(--tim) 0 30%, #fff 30%); }
+.ghi-chu { margin: 0; background: #FFF6B8; border-radius: 14px; padding: 10px 12px; font: 500 13px/1.5 var(--mono); rotate: -1.5deg; }
+
+/* làm thử: chọn loại nội dung, xem quy trình */
+.chon-viec .tab-nut button { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 8px; }
+.chon-viec .tab-nut svg { width: 34px; height: 34px; flex: none; overflow: visible; }
+.o-viec { background: #fff; border: 2.5px solid var(--muc); border-radius: 32px; padding: clamp(16px, 2.4vw, 28px); display: grid; gap: clamp(18px, 2vw, 26px); }
+.o-viec[hidden] { display: none; }
+.buoc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; counter-reset: b; }
+.buoc li { counter-increment: b; position: relative; background: var(--giay); border: 2.5px solid var(--muc); border-radius: 22px; padding: 14px 14px 16px; display: grid; gap: 8px; align-content: start; }
+.buoc li.cua-lip { background: var(--tia); }
+.buoc li:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 24px; width: 11px; height: 16px; background: var(--hong-chu); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.vai { display: flex; align-items: center; gap: 8px; font: 500 13px var(--mono); }
+.vai .ms { --co: 34px; }
+.vai .ban { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 800 14px var(--font); }
+.vai .ban.duyet { background: var(--hong-chu); }
+.buoc h3 { font: 800 17px/1.25 var(--font); margin: 0; }
+.buoc h3::before { content: counter(b) ". "; color: var(--hong-chu); }
+.buoc p { margin: 0; font-size: 15px; line-height: 1.45; }
+.dau-kiem { justify-self: start; margin-top: 2px; font: 800 13px/1.2 var(--font); text-transform: uppercase; letter-spacing: .02em; color: var(--hong-chu); border: 2.5px solid var(--hong-chu); border-radius: 8px; padding: 4px 8px; rotate: -3deg; }
+.duoi-viec { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+.duoi-viec h3 { font: 800 17px/1.25 var(--font); margin: 0 0 10px; }
+.duoi-viec .dan-nhan { font-size: 15px; padding: 8px 15px; }
+a.dan-nhan { text-decoration: none; }
+a.dan-nhan:hover { background: var(--vang); }
+@media (prefers-reduced-motion: no-preference) {
+  .o-viec:not([hidden]) .buoc li { animation: len-buoc .45s var(--ease) both; animation-delay: calc(var(--n, 0) * 60ms); }
+}
+@keyframes len-buoc { from { opacity: 0; translate: 0 14px; } }
+
+/* hai chỗ AI hay vẽ sai */
+.sai-hinh { gap: 14px; }
+.sai-hinh svg { width: 100%; max-width: 440px; height: auto; background: var(--giay); border-radius: 20px; border: 2px solid var(--muc); }
+.sai-hinh .dan-nhan { justify-self: start; }
+
+/* tôn trọng người thật */
+.luat { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.luat li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+.o-bieu { width: 64px; height: 64px; border-radius: 18px; background: var(--giay); padding: 8px; }
+.o-bieu svg { width: 100%; height: 100%; overflow: visible; }
+.luat p { margin: 0; font-size: 17px; line-height: 1.45; }
+.luat p b { display: block; font-size: 19px; }
+.minh-bach { margin: 0; display: grid; gap: 14px; justify-items: start; }
+.minh-bach svg { width: 100%; max-width: 340px; height: auto; border-radius: 22px; }
+
+.y-chinh li { text-wrap: pretty; }
+
+@media (max-width: 1199px) {
+  .buoc { grid-template-columns: repeat(3, 1fr); }
+  .buoc li:nth-child(3)::after { display: none; }
+}
+@media (max-width: 1000px) {
+  .may { grid-template-columns: 1fr; justify-items: center; }
+  .may > ul:first-child, .may .ra { justify-self: center; }
+  .may ul { display: flex; flex-wrap: wrap; justify-content: center; }
+  .mui-ten { rotate: 90deg; width: 34px; }
+  .bo-nhan-dien { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .duoi-viec { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .buoc { grid-template-columns: 1fr; gap: 20px; }
+  .buoc li:nth-child(3)::after { display: block; }
+  .buoc li:not(:last-child)::after { right: auto; left: 26px; top: auto; bottom: -18px; width: 16px; height: 11px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .chu-giai { grid-template-columns: 1fr; }
+  .chon-viec .tab-nut { display: grid; grid-template-columns: 1fr 1fr; }
+  .chon-viec .tab-nut button { font-size: 15px; padding: 6px 12px 6px 6px; gap: 8px; text-align: left; }
+  .chon-viec .tab-nut svg { width: 28px; height: 28px; }
+}
+@media (max-width: 480px) {
+  .doi li { grid-template-columns: 1fr; gap: 10px; }
+  .may li { font-size: 15px; padding: 6px 14px 6px 6px; gap: 8px; }
+  .may li svg { width: 34px; height: 34px; }
+}
+</style>
+</head>
+<body>
+
+<!-- hình vẽ sẵn, dùng lại bằng <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="caro" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="5" height="5" fill="#E2DDEA"/><rect x="5" y="5" width="5" height="5" fill="#E2DDEA"/></pattern>
+  <symbol id="anh-nho" viewBox="-2 -2 64 64"><rect width="60" height="60" rx="8" fill="#B7C4FA"/><path d="M0 46l16-16 12 12 9-8 23 18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#86E39A"/><circle cx="44" cy="18" r="7" fill="#FFE94D" stroke="#121016" stroke-width="2.5"/><path d="M0 46l16-16 12 12 9-8 23 18" fill="none" stroke="#121016" stroke-width="2.5" stroke-linejoin="round"/><rect width="60" height="60" rx="8" fill="none" stroke="#121016" stroke-width="2.5"/></symbol>
+  <symbol id="phong" viewBox="-2 -2 64 64"><rect width="60" height="60" rx="8" fill="currentColor"/><path d="M0 40h60v12a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#F2935C"/><rect x="22" y="10" width="16" height="14" rx="2" fill="#fff" stroke="#121016" stroke-width="2.5"/><path d="M0 40h60" stroke="#121016" stroke-width="2.5"/><rect width="60" height="60" rx="8" fill="none" stroke="#121016" stroke-width="2.5"/></symbol>
+  <symbol id="phong-xong" viewBox="-2 -2 64 64"><use href="#phong" x="-2" y="-2" width="64" height="64"/><g stroke="#121016" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 43v8M23 43v8M35 43v8M49 43v8" fill="none"/><rect x="6" y="38" width="20" height="5" rx="1.5" fill="#FFE94D"/><rect x="32" y="38" width="20" height="5" rx="1.5" fill="#FFE94D"/><rect x="51" y="47" width="6" height="7" rx="1" fill="#F07A95"/><circle cx="54" cy="43" r="4.5" fill="#86E39A"/></g></symbol>
+  <symbol id="coc" viewBox="-2 -2 36 32"><path d="M0 0h24v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#F07A95" stroke="#121016" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 5h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#121016" stroke-width="2.5"/></symbol>
+  <symbol id="do-anh" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="46" rx="6" fill="#B7C4FA"/><path d="M5 47l18-17 12 12 9-8 15 14v1a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#86E39A"/><path d="M5 47l18-17 12 12 9-8 15 14" fill="none" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><circle cx="44" cy="22" r="6" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="5" y="9" width="54" height="46" rx="6" fill="none" stroke="#121016" stroke-width="3"/></symbol>
+  <symbol id="do-slide" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 42v9M21 59l11-8 11 8" fill="none"/><rect x="5" y="6" width="54" height="36" rx="5" fill="#fff"/><rect x="14" y="24" width="8" height="11" fill="#7B93F5"/><rect x="28" y="15" width="8" height="20" fill="#F07A95"/><rect x="42" y="20" width="8" height="15" fill="#FFE94D"/></g></symbol>
+  <symbol id="do-phim" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><rect x="5" y="25" width="54" height="34" rx="5" fill="#F2935C"/><g transform="rotate(-14 7 25)"><rect x="5" y="13" width="54" height="11" rx="3" fill="#fff"/><path d="M17 13l-6 11M29 13l-6 11M41 13l-6 11M53 13l-6 11" fill="none"/></g><path d="M26 34v16l13-8z" fill="#fff"/></g></symbol>
+  <symbol id="do-mic" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 30a18 18 0 0 0 36 0M32 48v8M21 58h22" fill="none"/><rect x="22" y="4" width="20" height="35" rx="10" fill="#F07A95"/><path d="M27 15h10M27 22h10" stroke="#fff"/></g></symbol>
+  <symbol id="do-tep" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="4" width="34" height="44" rx="5" fill="#F5BDF2" transform="rotate(9 37 26)"/><rect x="10" y="12" width="34" height="46" rx="5" fill="#fff"/><path d="M17 42h16" stroke="#FFE94D" stroke-width="8"/><path d="M18 24h18M18 32h18M18 42h12" fill="none"/></g></symbol>
+  <symbol id="do-loi" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H28l-12 11V46h-6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff"/><path d="M14 20h36M14 29h26" fill="none"/></g></symbol>
+  <symbol id="do-song" viewBox="0 0 64 64"><rect x="3" y="8" width="58" height="48" rx="12" fill="#7B93F5" stroke="#121016" stroke-width="3"/><path d="M14 32v0M22 24v16M30 16v32M38 22v20M46 27v10M52 31v2" stroke="#121016" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="do-nhac" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><path d="M24 46V12l30-6v34" fill="none" stroke-linecap="round"/><path d="M24 12l30-6v9l-30 6z" fill="#121016"/><ellipse cx="16" cy="47" rx="9" ry="7" fill="#DCEB6E"/><ellipse cx="46" cy="41" rx="9" ry="7" fill="#DCEB6E"/></g></symbol>
+  <symbol id="do-may-anh" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><path d="M8 20h12l5-8h14l5 8h12a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#DCEB6E"/><circle cx="32" cy="36" r="11" fill="#fff"/><circle cx="32" cy="36" r="4" fill="#121016"/></g></symbol>
+  <symbol id="do-may-quay" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="22" width="36" height="26" rx="6" fill="#7B93F5"/><path d="M42 30l14-8v26l-14-8z" fill="#F5BDF2"/><circle cx="16" cy="14" r="7" fill="#fff"/><circle cx="32" cy="14" r="7" fill="#fff"/><path d="M8 57h40M40 52l8 5-8 5" fill="none"/></g></symbol>
+  <symbol id="do-chay" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 20h12M3 30h15M8 40h10" fill="none"/><rect x="24" y="8" width="32" height="34" rx="14" fill="#86E39A"/><path d="M32 42l-4 14M48 42l6 12" fill="none"/></g><rect x="33" y="19" width="5" height="10" rx="2.5" fill="#121016"/><rect x="43" y="19" width="5" height="10" rx="2.5" fill="#121016"/></symbol>
+  <symbol id="do-dong-ho" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="36" r="22" fill="#FFE94D"/><path d="M26 6h12M32 6v8M32 36V22M32 36l9 6" fill="none"/></g></symbol>
+  <symbol id="do-loa" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24h10l14-12v40L18 40H8z" fill="#F2935C"/><path d="M42 24a12 12 0 0 1 0 16M48 16a22 22 0 0 1 0 32" fill="none"/></g></symbol>
+  <symbol id="do-bq" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#FFE94D" stroke="#121016" stroke-width="3"/><path d="M41 24a12 12 0 1 0 0 16" fill="none" stroke="#121016" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="do-nguoi" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><circle cx="26" cy="20" r="11" fill="#F5BDF2"/><path d="M6 56c0-12 9-20 20-20s20 8 20 20z" fill="#F5BDF2"/><circle cx="48" cy="44" r="12" fill="#86E39A"/><path d="M42 44l4 4 8-8" fill="none" stroke-linecap="round"/></g></symbol>
+  <symbol id="do-mat-na" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 12c14 6 30 6 44 0v20c0 14-10 24-22 24S10 46 10 32z" fill="#fff"/><path d="M20 28q5-5 10 0M34 28q5-5 10 0M24 42q8 5 16 0" fill="none"/></g><path d="M7 57L57 7" stroke="#B83A63" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#hinh-anh">Bốn loại đầu ra</a>
+      <a href="#mo-ta">Cách mô tả</a>
+      <a href="#quy-trinh">Làm thử</a>
+      <a href="#gioi-han">Lưu&nbsp;ý</a>
+    </nav>
+    <span class="phai">E3 · Đa&nbsp;phương&nbsp;tiện</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>E3</b> Phần mở rộng</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Ảnh<br>và&nbsp;vide<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span></span><span class="an-di">Ảnh và video</span></h1>
+      <p class="tom">AI tạo bản&nbsp;nháp hình&nbsp;ảnh, video, giọng&nbsp;đọc, slide trong vài&nbsp;phút. Bạn lên ý&nbsp;tưởng, chọn&nbsp;lọc, chỉnh&nbsp;sửa và duyệt.</p>
+      <a class="nut" href="#la-gi">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Mình làm nháp rất nhanh. Chọn bản nào, sửa gì, đăng hay không là việc của bạn.</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="ban-dung" aria-hidden="true">
+        <div class="tren-ban">
+          <svg viewBox="0 0 64 64"><use href="#do-anh"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#do-slide"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#do-phim"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#do-mic"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#do-nhac"/></svg>
+        </div>
+        <div class="mieng-ban"></div>
+        <div class="chan-ban"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỊNH NGHĨA -->
+<section class="nen-tia" id="la-gi">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 1</b> Định nghĩa</p>
+      <h2 class="tieu-de">Từ lời ra&nbsp;hình, ra&nbsp;tiếng</h2>
+      <p class="ke-chuyen" data-chu>Dùng AI tạo&nbsp;sinh để tạo&nbsp;mới hoặc chỉnh&nbsp;sửa hình&nbsp;ảnh, video, âm&nbsp;thanh, slide: từ mô&nbsp;tả bằng&nbsp;lời, từ ảnh có&nbsp;sẵn, hoặc từ văn&nbsp;bản.</p>
+    </div>
+    <div class="may" data-hien>
+      <ul aria-label="Bạn đưa vào">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-loi"/></svg>Mô tả bằng lời</li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-anh"/></svg>Ảnh có sẵn</li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-tep"/></svg>Văn&nbsp;bản</li>
+      </ul>
+      <svg class="mui-ten" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="giua"><div class="ms" data-ms="lip" data-mood="vui" aria-hidden="true"></div><p class="nhan-giua">Tạo mới<br>hoặc chỉnh sửa</p></div>
+      <svg class="mui-ten" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <ul class="ra" aria-label="AI làm ra">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-anh"/></svg>Hình&nbsp;ảnh</li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-phim"/></svg>Video</li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-song"/></svg>Âm&nbsp;thanh</li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-slide"/></svg>Slide</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- XEN -->
+<section class="xen">
+  <div class="khung">
+    <p class="cau-xen" data-hien>Líp làm <span class="chu-sap" aria-hidden="true"><span>b</span><span>ả</span><span>n</span> <span>n</span><span>h</span><span>á</span><span>p</span></span><span class="an-di">bản nháp</span>.<br>Bạn quyết bản&nbsp;cuối.</p>
+    <p class="dan">Việc trước đây cần nhiếp&nbsp;ảnh&nbsp;gia, người&nbsp;dựng&nbsp;phim, người&nbsp;lồng&nbsp;tiếng, nhà&nbsp;thiết&nbsp;kế, giờ có bản&nbsp;nháp sau vài&nbsp;phút.</p>
+    <div class="dong-nhan giua-dong"><span class="dan-nhan vien">Bạn vẫn giữ</span><span class="dan-nhan">Lên ý tưởng</span><span class="dan-nhan chanh">Chọn lọc</span><span class="dan-nhan vang">Chỉnh sửa</span><span class="dan-nhan hong">Duyệt</span></div>
+  </div>
+</section>
+
+<!-- HÌNH ẢNH -->
+<section class="nen-vang" id="hinh-anh">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 2</b> Bốn loại đầu ra</p>
+      <h2 class="tieu-de">Bảy phép với hình&nbsp;ảnh</h2>
+      <p class="dan">Tạo mới từ chữ, hoặc sửa từ một ảnh có&nbsp;sẵn.</p>
+    </div>
+    <div class="bon">
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><use href="#do-loi" x="4" y="16" width="64" height="64"/><path class="net" d="M72 48h16M82 42l6 6-6 6"/><use href="#anh-nho" x="94" y="18" width="60" height="60"/></svg>
+        <h3 lang="en">Text-to-image</h3><p>Tạo ảnh từ mô tả bằng chữ, như ảnh minh hoạ cho bài viết.</p>
+      </div>
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><use href="#phong" x="6" y="18" width="60" height="60" style="color:#F5BDF2"/><path class="net" d="M72 48h16M82 42l6 6-6 6"/><use href="#phong-xong" x="94" y="18" width="60" height="60" style="color:#F5BDF2"/></svg>
+        <h3 lang="en">Image-to-image</h3><p>Tạo ảnh mới từ ảnh có sẵn: phòng trống thành ảnh phối cảnh sau khi bố trí.</p>
+      </div>
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><use href="#phong" x="6" y="18" width="60" height="60" style="color:#F5BDF2"/><use href="#do-loi" x="68" y="10" width="24" height="24"/><path class="net" d="M72 58h16M82 52l6 6-6 6"/><use href="#phong" x="94" y="18" width="60" height="60" style="color:#BFE3F7"/><rect x="120" y="32" width="8" height="7.5" rx="2" fill="#6C43B1"/></svg>
+        <h3>Chỉnh sửa bằng&nbsp;lời</h3><p>Nói thay đổi, AI sửa: “đổi tường sang xanh nhạt, thêm logo lên bảng”.</p>
+      </div>
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><use href="#anh-nho" x="6" y="18" width="60" height="60"/><rect x="41" y="51" width="11" height="15" rx="2" fill="#8A8496" stroke="#121016" stroke-width="2"/><circle cx="46.5" cy="58.5" r="13" fill="none" stroke="#B83A63" stroke-width="2.5" stroke-dasharray="4 3"/><path class="net" d="M72 48h16M82 42l6 6-6 6"/><use href="#anh-nho" x="94" y="18" width="60" height="60"/></svg>
+        <h3 lang="en">Inpainting</h3><p>Sửa hoặc thay một vùng trong ảnh, như xoá vật thừa trong ảnh chụp sự kiện.</p>
+      </div>
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="10" y="14" width="140" height="68" rx="10" fill="#B7C4FA" stroke="#121016" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M10 66L32 48l16 12 18-16 20 14 16-12 22 16 26-8v18a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#86E39A"/><path class="net" style="stroke-width:2.5" d="M10 66L32 48l16 12 18-16 20 14 16-12 22 16 26-8"/><circle cx="88" cy="28" r="6" fill="#FFE94D" stroke="#121016" stroke-width="2.5"/><rect x="62" y="14" width="36" height="68" rx="6" fill="none" stroke="#121016" stroke-width="3.5"/></svg>
+        <h3 lang="en">Outpainting</h3><p>Mở rộng ảnh ra ngoài khung gốc: ảnh dọc thành ảnh ngang làm ảnh bìa.</p>
+      </div>
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><use href="#anh-nho" x="6" y="18" width="60" height="60"/><use href="#coc" x="22" y="40" width="30" height="27"/><path class="net" d="M72 48h16M82 42l6 6-6 6"/><rect x="95" y="19" width="58" height="58" rx="8" fill="url(#caro)" stroke="#121016" stroke-width="2.5"/><use href="#coc" x="110" y="40" width="30" height="27"/></svg>
+        <h3>Xoá nền</h3><p>Tách chủ thể khỏi nền, như ảnh sản phẩm trên nền trắng.</p>
+      </div>
+      <div class="phep" style="--c:#fff" data-hien>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><g stroke="#121016" stroke-width="1"><rect x="6" y="18" width="20" height="20" fill="#B7C4FA"/><rect x="26" y="18" width="20" height="20" fill="#B7C4FA"/><rect x="46" y="18" width="20" height="20" fill="#FFE94D"/><rect x="6" y="38" width="20" height="20" fill="#86E39A"/><rect x="26" y="38" width="20" height="20" fill="#B7C4FA"/><rect x="46" y="38" width="20" height="20" fill="#86E39A"/><rect x="6" y="58" width="20" height="20" fill="#86E39A"/><rect x="26" y="58" width="20" height="20" fill="#86E39A"/><rect x="46" y="58" width="20" height="20" fill="#86E39A"/></g><rect x="6" y="18" width="60" height="60" rx="3" fill="none" stroke="#121016" stroke-width="2.5"/><path class="net" d="M72 48h16M82 42l6 6-6 6"/><use href="#anh-nho" x="94" y="18" width="60" height="60"/></svg>
+        <h3 lang="en">Upscale</h3><p>Tăng độ phân giải: ảnh cũ mờ, nhỏ đủ nét để đem in.</p>
+      </div>
+      <div class="phep-cuoi" data-hien>
+        <div class="noi"><div class="ms" data-ms="lip" data-mood="vui" aria-hidden="true"></div><p class="loi"><small>Líp</small>Phép nào cũng chỉ ra bản nháp. Bạn soát kỹ rồi mới dùng.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Video từ chữ, từ&nbsp;ảnh</h2>
+      <p class="dan">Từ một câu mô tả hay một ảnh tĩnh, đến người&nbsp;dẫn&nbsp;ảo và phụ&nbsp;đề.</p>
+    </div>
+    <div class="hai">
+      <div class="trinh-dung" role="img" aria-label="Bàn dựng video: màn hình có người dẫn ảo đang nói kèm phụ đề; bên dưới là dòng thời gian gồm các đoạn hình, vết cắt, giọng đọc và phụ đề, đánh số theo sáu khái niệm bên cạnh." data-hien>
+        <div class="man">
+          <div class="goc"><i class="so-tron" style="--c:var(--tia)">3</i><i class="so-tron" style="--c:var(--tia)">4</i></div>
+          <div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>
+          <p class="phu-de"><i class="so-tron" style="--c:var(--vang)">5</i><span>Bấm nút xanh để bật máy nhé.</span></p>
+        </div>
+        <div class="ray">
+          <div><span class="clip" style="--c:var(--xanh);--w:3"><i class="so-tron">1</i></span><span class="clip" style="--c:var(--cam);--w:2"><i class="so-tron">2</i></span><span class="vet-cat"><i class="so-tron" style="--c:var(--hong)">6</i></span><span class="clip" style="--c:var(--la);--w:2"></span><span class="clip trong-ray" style="--w:1"></span></div>
+          <div class="ray-tieng"><svg viewBox="0 0 146 30" preserveAspectRatio="none"><path d="M5 12v6M13 8v14M21 4v22M29 9v12M37 2v26M45 6v18M53 11v8M61 7v16M69 3v24M77 10v10M85 5v20M93 8v14M101 12v6M109 6v18M117 2v26M125 9v12M133 11v8M141 13v4" stroke="#7B93F5" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="ray-chu"><span style="--w:2"></span><span style="--w:3"></span><span style="--w:2"></span><span style="--w:1;opacity:0"></span></div>
+        </div>
+      </div>
+      <ol class="so-muc">
+        <li style="--c:var(--xanh)" data-hien><span><b lang="en">Text-to-video</b>Tạo đoạn video từ mô tả bằng chữ, như cảnh mở đầu video giới thiệu.</span></li>
+        <li style="--c:var(--cam)" data-hien><span><b lang="en">Image-to-video</b>Làm ảnh tĩnh chuyển động: ảnh căn phòng thành cảnh máy quay lướt qua.</span></li>
+        <li style="--c:var(--tia)" data-hien><span><b>Avatar AI</b>Người dẫn ảo nói theo kịch bản, như video hướng dẫn dùng thiết bị.</span></li>
+        <li style="--c:var(--tia)" data-hien><span><b lang="en">Lip-sync</b>Khớp khẩu hình với lời thoại: lồng tiếng sang ngôn ngữ khác mà miệng vẫn khớp.</span></li>
+        <li style="--c:var(--vang)" data-hien><span><b>Phụ đề tự động</b>Nhận giọng&nbsp;nói và tạo phụ đề, như phụ đề cho video tập huấn.</span></li>
+        <li style="--c:var(--hong)" data-hien><span><b>Dựng video có AI hỗ trợ</b>Tự cắt đoạn thừa, chọn cảnh hay: video sự kiện dài thành các clip ngắn.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ÂM THANH -->
+<section class="nen-hong" id="am-thanh">
+  <div class="khung hai">
+    <div class="cot">
+      <h2 class="tieu-de">Giọng&nbsp;nói và nhạc&nbsp;nền</h2>
+      <p class="dan">Chữ thành tiếng, tiếng thành chữ, mô&nbsp;tả thành&nbsp;nhạc.</p>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="lo" aria-hidden="true"></div><p class="loi"><small>Líp</small>Nhân bản giọng của ai thì phải được chính người đó đồng ý.</p></div>
+    </div>
+    <ul class="doi" data-hien>
+      <li><span class="cap" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-tep"/></svg><svg class="mui-nho" viewBox="0 0 26 20"><path d="M2 10h18M14 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 64 64"><use href="#do-song"/></svg></span><p><b lang="en">Text-to-speech (TTS)</b>Văn&nbsp;bản thành giọng đọc, để lồng tiếng video giới thiệu sản phẩm.</p></li>
+      <li><span class="cap" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-song"/></svg><svg class="mui-nho" viewBox="0 0 26 20"><path d="M2 10h18M14 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 64 64"><use href="#do-tep"/></svg></span><p><b lang="en">Speech-to-text</b>Giọng&nbsp;nói thành văn&nbsp;bản: biên bản họp, phỏng&nbsp;vấn khách&nbsp;hàng.</p></li>
+      <li><span class="cap" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-loi"/></svg><svg class="mui-nho" viewBox="0 0 26 20"><path d="M2 10h18M14 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 64 64"><use href="#do-nhac"/></svg></span><p><b>Tạo nhạc</b>Nhạc nền tạo từ mô tả, cho video ngắn.</p></li>
+      <li><span class="cap" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-mic"/></svg><svg class="mui-nho" viewBox="0 0 26 20"><path d="M2 10h18M14 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 64 64" style="filter:hue-rotate(200deg)"><use href="#do-mic"/></svg></span><p><b lang="en">Voice cloning</b>Tạo giọng giống một người thật từ mẫu giọng.<br><span class="dan-nhan hong">Chỉ giọng của mình, hoặc khi có sự đồng&nbsp;ý</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SLIDE -->
+<section id="slide">
+  <div class="khung hai">
+    <div class="cot">
+      <h2 class="tieu-de">Văn&nbsp;bản thành&nbsp;slide</h2>
+      <p class="dan"><span lang="en">Text-to-slide</span>: từ mô tả hay văn&nbsp;bản có sẵn, AI tự chia ý, dàn trang, chọn hình minh&nbsp;hoạ.</p>
+      <div class="dong-nhan"><span class="dan-nhan chanh">Gamma</span><span class="dan-nhan tia">Canva</span><span class="dan-nhan xanh">Claude tạo file&nbsp;PowerPoint</span></div>
+      <p>Hợp để làm bản nháp: bài trình bày, tài&nbsp;liệu giới thiệu, đề xuất cho khách&nbsp;hàng.</p>
+    </div>
+    <div class="cot">
+      <div class="minh-hoa lam-slide" data-hien>
+        <svg viewBox="0 0 420 232" role="img" aria-label="Một trang văn bản dài biến thành ba slide có tiêu đề, gạch đầu dòng, biểu đồ và hình minh hoạ">
+          <rect x="12" y="24" width="118" height="170" rx="10" fill="#fff" stroke="#121016" stroke-width="2.5"/>
+          <path d="M28 48h70" stroke="#121016" stroke-width="7" stroke-linecap="round"/>
+          <path d="M28 70h86M28 82h80M28 94h86M28 106h60M28 128h86M28 140h74M28 152h86M28 164h50" stroke="#A39DB0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M162 74l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFE94D" stroke="#121016" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M144 112h34M170 104l8 8-8 8" fill="none" stroke="#B83A63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="rotate(5 310 60)"><rect x="214" y="6" width="196" height="110" rx="8" fill="#F5BDF2" stroke="#121016" stroke-width="2.5"/><path d="M232 24h96" stroke="#121016" stroke-width="7" stroke-linecap="round"/></g>
+          <g transform="rotate(-3 300 90)"><rect x="204" y="40" width="196" height="110" rx="8" fill="#fff" stroke="#121016" stroke-width="2.5"/><path d="M220 58h70" stroke="#121016" stroke-width="6" stroke-linecap="round"/><path d="M220 76h50M220 88h40" stroke="#A39DB0" stroke-width="4" stroke-linecap="round"/><g stroke="#121016" stroke-width="2"><rect x="318" y="76" width="14" height="22" fill="#7B93F5"/><rect x="338" y="62" width="14" height="36" fill="#F07A95"/><rect x="358" y="70" width="14" height="28" fill="#FFE94D"/></g></g>
+          <rect x="192" y="106" width="214" height="120" rx="8" fill="#fff"/>
+          <path d="M200 106h198a8 8 0 0 1 8 8v18H192v-18a8 8 0 0 1 8-8z" fill="#6C43B1"/>
+          <path d="M206 119h80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#F07A95"><circle cx="210" cy="152" r="4"/><circle cx="210" cy="172" r="4"/><circle cx="210" cy="192" r="4"/></g>
+          <path d="M222 152h66M222 172h56M222 192h62" stroke="#A39DB0" stroke-width="4" stroke-linecap="round"/>
+          <use href="#anh-nho" x="310" y="144" width="78" height="72"/>
+          <rect x="192" y="106" width="214" height="120" rx="8" fill="none" stroke="#121016" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo" aria-hidden="true"></div><p class="loi">Luôn chỉnh lại theo bộ&nbsp;nhận&nbsp;diện và kiểm&nbsp;tra nội&nbsp;dung.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CÁCH MÔ TẢ -->
+<section class="nen-tia" id="mo-ta">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 3</b> Cách mô tả</p>
+      <h2 class="tieu-de">Tám phần của một mô&nbsp;tả</h2>
+      <p class="ke-chuyen" data-chu>Mô&nbsp;tả cho công&nbsp;cụ tạo&nbsp;ảnh cũng là giao&nbsp;việc. Ví&nbsp;dụ: ảnh&nbsp;nền cho poster buổi chia&nbsp;sẻ nội&nbsp;bộ.</p>
+    </div>
+    <div class="hai dau">
+      <div class="cot">
+        <div class="the mo-ta-mau" data-hien>
+          <p class="mono">Mô tả gửi công&nbsp;cụ tạo ảnh</p>
+          <p class="cau-mo-ta"><span class="phan" style="--c:var(--tia)">Ảnh chụp chân thực, kiểu ảnh báo chí:</span> <span class="phan" style="--c:var(--vang)">một nhóm 4 đồng nghiệp</span> <span class="phan" style="--c:#FFC9A6">đang cùng xem bản kế&nbsp;hoạch trên laptop,</span> <span class="phan" style="--c:var(--la)">trong phòng họp hiện đại, nhiều ánh sáng tự nhiên.</span> <span class="phan" style="--c:#B7C4FA">Góc ngang tầm mắt, hơi chếch.</span> <span class="phan" style="--c:var(--chanh)">Ánh sáng ấm, tông tím và trắng.</span> <span class="phan" style="--c:#F7B5C6">Chừa khoảng trống phía trên để đặt tiêu đề.</span> <span class="phan" style="--c:#D9CBF5">Tỉ lệ 4:5.</span></p>
+        </div>
+        <ul class="chu-giai">
+          <li style="--c:var(--vang)"><b>Chủ thể</b><span>Ai, cái gì?</span></li>
+          <li style="--c:#FFC9A6"><b>Hành động</b><span>Đang làm gì?</span></li>
+          <li style="--c:var(--la)"><b>Bối cảnh</b><span>Ở đâu, khi nào?</span></li>
+          <li style="--c:var(--tia)"><b>Phong cách</b><span>Ảnh chụp, minh hoạ, 3D, phẳng?</span></li>
+          <li style="--c:#B7C4FA"><b>Góc máy</b><span>Nhìn từ đâu?</span></li>
+          <li style="--c:var(--chanh)"><b>Ánh sáng, màu sắc</b><span>Tông màu thế nào?</span></li>
+          <li style="--c:#F7B5C6"><b>Bố cục</b><span>Sắp xếp ra sao, chừa trống không?</span></li>
+          <li style="--c:#D9CBF5"><b>Tỉ lệ khung hình</b><span>Dùng ở đâu?</span></li>
+        </ul>
+      </div>
+      <div class="cot">
+        <figure class="anh-ra" data-hien>
+          <svg viewBox="0 0 200 250" role="img" aria-label="Ảnh minh hoạ kết quả: bốn đồng nghiệp quanh một laptop trong phòng họp sáng, phía trên chừa trống để đặt tiêu đề">
+            <defs><clipPath id="khung-45"><rect width="200" height="250" rx="14"/></clipPath></defs>
+            <g clip-path="url(#khung-45)">
+              <rect width="200" height="250" fill="#EDE6FA"/>
+              <path d="M0 0h80L200 150v100L0 64z" fill="#fff" opacity=".6"/>
+              <rect x="16" y="16" width="168" height="70" rx="10" fill="none" stroke="#6C43B1" stroke-width="2" stroke-dasharray="6 5"/>
+              <text x="100" y="55" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="11" fill="#6C43B1">Chỗ đặt tiêu đề</text>
+              <g stroke="#121016" stroke-width="2.5" stroke-linejoin="round">
+                <rect x="14" y="152" width="44" height="80" rx="18" fill="#7B93F5"/><circle cx="36" cy="138" r="18" fill="#7B93F5"/>
+                <rect x="56" y="142" width="44" height="80" rx="18" fill="#FFE03D"/><circle cx="78" cy="128" r="18" fill="#FFE03D"/>
+                <rect x="100" y="144" width="44" height="80" rx="18" fill="#F2935C"/><circle cx="122" cy="130" r="18" fill="#F2935C"/>
+                <rect x="142" y="154" width="44" height="80" rx="18" fill="#6FD98A"/><circle cx="164" cy="140" r="18" fill="#6FD98A"/>
+              </g>
+              <g fill="#121016"><rect x="29" y="132" width="4" height="9" rx="2"/><rect x="39" y="132" width="4" height="9" rx="2"/><rect x="73" y="122" width="4" height="9" rx="2"/><rect x="83" y="122" width="4" height="9" rx="2"/><rect x="113" y="125" width="4" height="9" rx="2"/><rect x="123" y="125" width="4" height="9" rx="2"/><rect x="157" y="134" width="4" height="9" rx="2"/><rect x="167" y="134" width="4" height="9" rx="2"/></g>
+              <rect x="78" y="164" width="44" height="30" rx="4" fill="#fff" stroke="#121016" stroke-width="2.5"/>
+              <path d="M86 174h22M86 182h14" stroke="#6C43B1" stroke-width="3" stroke-linecap="round"/>
+              <rect x="-4" y="196" width="208" height="60" fill="#6C43B1" stroke="#121016" stroke-width="2.5"/>
+              <rect x="70" y="190" width="60" height="7" rx="3" fill="#DCEB6E" stroke="#121016" stroke-width="2"/>
+            </g>
+            <rect x="1.25" y="1.25" width="197.5" height="247.5" rx="14" fill="none" stroke="#121016" stroke-width="2.5"/>
+          </svg>
+          <figcaption>Kết&nbsp;quả minh hoạ · tỉ lệ 4:5</figcaption>
+        </figure>
+        <ul class="ti-le" aria-label="Tỉ lệ khung hình theo nơi dùng">
+          <li><i style="--r:1"></i><b>1:1</b>Bài đăng</li>
+          <li class="dang-chon"><i style="--r:4/5"></i><b>4:5</b>Facebook, Instagram</li>
+          <li><i style="--r:16/9"></i><b>16:9</b>Slide, YouTube</li>
+          <li><i style="--r:9/16"></i><b>9:16</b>Video dọc</li>
+        </ul>
+      </div>
+    </div>
+    <div class="them-video">
+      <h3 class="tieu-vua">Làm video: thêm vào mô tả</h3>
+      <div class="bon">
+        <div data-hien><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-may-quay"/></svg><p><b>Chuyển động camera</b>Đứng yên, lướt ngang, tiến lại gần, quay quanh chủ thể.</p></div>
+        <div data-hien><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-chay"/></svg><p><b>Chuyển động chủ thể</b>Ai, vật gì chuyển động, chuyển động ra sao.</p></div>
+        <div data-hien><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-dong-ho"/></svg><p><b>Thời lượng</b>Thường mỗi đoạn vài giây; video dài ghép từ nhiều đoạn.</p></div>
+        <div data-hien><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-loa"/></svg><p><b>Âm&nbsp;thanh</b>Tiếng nói, tiếng động, nhạc nền, với công&nbsp;cụ có hỗ trợ.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BA MẸO -->
+<section id="meo">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Ba mẹo khi tạo&nbsp;ảnh</h2>
+    </div>
+    <div class="truyen">
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:#FFF6B8" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="vui" style="--co:110px"></div>
+          <div class="phuong-an"><span><svg viewBox="-2 -2 64 64"><use href="#anh-nho" x="-2" y="-2" width="64" height="64"/></svg></span><span><svg viewBox="-2 -2 64 64"><use href="#anh-nho" x="-2" y="-2" width="64" height="64"/></svg></span><span class="duoc"><svg viewBox="-2 -2 64 64"><use href="#anh-nho" x="-2" y="-2" width="64" height="64"/></svg></span><span><svg viewBox="-2 -2 64 64"><use href="#anh-nho" x="-2" y="-2" width="64" height="64"/></svg></span></div>
+        </div>
+        <p><b>Lặp và chọn lọc</b>Tạo nhiều phương án, chọn cái tốt nhất, rồi chỉnh tiếp.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--hong-nhat)" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="vui" style="--co:110px"></div>
+          <div class="ban-nho"><span class="giay-to co-hinh" style="--r:-3deg"><svg viewBox="-2 -2 64 64"><use href="#anh-nho" x="-2" y="-2" width="64" height="64"/></svg>Ảnh mẫu</span><span class="giay-to" style="--r:3deg">Phong cách</span><span class="giay-to" style="--r:-2deg">Màu sắc</span><span class="giay-to" style="--r:2deg">Bố cục</span></div>
+        </div>
+        <p><b>Dùng ảnh tham chiếu</b>Đưa ảnh mẫu về phong cách, màu sắc, bố cục để AI làm theo.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:#DDE4FC" aria-hidden="true">
+          <span class="giay-to" style="--r:-2deg">“Ảnh nhóm đồng nghiệp đang họp”</span>
+          <div class="ms" data-ms="lip" data-mood="vui" style="--co:96px"></div>
+          <span class="giay-to" style="--r:2deg">Chủ&nbsp;thể · bối&nbsp;cảnh · góc&nbsp;máy · ánh&nbsp;sáng · tỉ&nbsp;lệ…</span>
+        </div>
+        <p><b>Nhờ AI viết mô tả</b>Kể ý tưởng bằng lời thường, nhờ Claude hoặc ChatGPT viết lại thành mô tả chi tiết.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NHẤT QUÁN THƯƠNG HIỆU -->
+<section class="nen-vang" id="thuong-hieu">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 4</b> Thương&nbsp;hiệu</p>
+      <h2 class="tieu-de">Giữ đúng nhận&nbsp;diện</h2>
+      <p class="ke-chuyen" data-chu>Nội&nbsp;dung AI tạo rất dễ “trông&nbsp;giống&nbsp;AI” và lệch khỏi nhận&nbsp;diện của công&nbsp;ty.</p>
+      <p class="dan"><mark>Luôn chỉnh lại theo bộ&nbsp;nhận&nbsp;diện</mark> trước khi đăng: logo, màu, font, giọng&nbsp;văn.</p>
+    </div>
+    <div class="bo-nhan-dien" data-hien>
+      <div class="ngan-kit kit">
+        <h3 lang="en">Brand kit</h3>
+        <div class="hang-kit">
+          <img src="../assets/logo-ltl.png" alt="Logo Learn to Leap">
+          <div class="o-mau"><span style="--c:#6C43B1"><i></i>#6C43B1</span><span style="--c:#F07A95"><i></i>#F07A95</span></div>
+          <p class="mau-chu"><b>Aa</b>Montserrat</p>
+        </div>
+        <p>Lưu logo, màu, font trong công&nbsp;cụ thiết&nbsp;kế, ví dụ Canva, để mọi thiết&nbsp;kế dùng chung.</p>
+      </div>
+      <div class="ngan-kit">
+        <h3>Ảnh tham chiếu, mẫu cố&nbsp;định</h3>
+        <div class="mau-bo-cuc" aria-hidden="true"><span><i style="--r:1"></i>Bài đăng</span><span><i style="--r:16/9"></i>Slide</span><span><i style="--r:3/1"></i>Banner</span></div>
+        <p>Một bộ ảnh mẫu, mẫu bố cục cho từng loại nội&nbsp;dung.</p>
+      </div>
+      <div class="ngan-kit">
+        <h3>Mô tả phong&nbsp;cách cố&nbsp;định</h3>
+        <p class="ghi-chu">Ví dụ: “Minh hoạ phẳng, tím và hồng, nền sáng, nhiều khoảng trống.”</p>
+        <p>Lưu một đoạn mô tả chuẩn, dùng lại mỗi lần tạo ảnh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LÀM THỬ: QUY TRÌNH -->
+<section id="quy-trinh">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 5</b> Làm thử</p>
+      <h2 class="tieu-de">Chọn việc, xem quy&nbsp;trình</h2>
+      <p class="dan">Bấm loại nội&nbsp;dung bạn cần làm. Xem ai làm bước nào, dùng gì, chỗ&nbsp;nào người phải kiểm&nbsp;tra.</p>
+    </div>
+    <div class="chon-viec" data-tab>
+      <div class="tab-nut" aria-label="Chọn loại nội dung">
+        <button data-chon="poster" aria-selected="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-anh"/></svg>Poster sự&nbsp;kiện</button>
+        <button data-chon="video"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-phim"/></svg>Video ngắn giới&nbsp;thiệu</button>
+        <button data-chon="slide"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-slide"/></svg>Bộ slide trình&nbsp;bày</button>
+        <button data-chon="san-pham"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-may-anh"/></svg>Ảnh sản&nbsp;phẩm</button>
+      </div>
+
+      <div class="o-viec" data-o="poster">
+        <ol class="buoc">
+          <li style="--n:0"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Ý&nbsp;tưởng, kịch&nbsp;bản</h3><p>Nói gì, cho ai, để làm gì. AI có thể gợi ý thêm ý tưởng.</p></li>
+          <li class="cua-lip" style="--n:1"><span class="vai"><span class="ms" data-ms="lip" data-dang="dau" aria-hidden="true"></span>Líp làm</span><h3>AI&nbsp;tạo bản&nbsp;nháp</h3><p>Nhờ Claude hoặc ChatGPT viết mô tả ảnh, rồi tạo nhiều phương án, chừa chỗ cho chữ.</p></li>
+          <li style="--n:2"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chọn&nbsp;lọc</h3><p>Chọn phương án hợp thông điệp nhất.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:3"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chỉnh&nbsp;sửa</h3><p>Thêm chữ bằng công&nbsp;cụ thiết&nbsp;kế như Canva; đưa về logo, màu, font.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:4"><span class="vai"><span class="ban duyet" aria-hidden="true">✓</span>Người có thẩm quyền</span><h3>Duyệt</h3><p>Kiểm&nbsp;tra lần cuối trước khi đăng.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:5"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Đăng&nbsp;tải</h3><p>Đăng, in hoặc gửi poster đã duyệt.</p></li>
+        </ol>
+        <div class="duoi-viec">
+          <div><h3>Dùng gì, theo bài học</h3><div class="dong-nhan"><span class="dan-nhan">Claude, ChatGPT: viết mô tả ảnh</span><span class="dan-nhan chanh">Canva: brand kit, thêm chữ</span><a class="dan-nhan vien" href="m3-cong-cu-ai.html#ban-do">Công&nbsp;cụ tạo ảnh: xem bản đồ M3</a></div></div>
+          <div><h3>Nhớ</h3><div class="dong-nhan"><span class="dan-nhan hong">Người thật trong ảnh: cần đồng ý</span><span class="dan-nhan vang">Không bắt chước tác&nbsp;phẩm, thương&nbsp;hiệu khác</span></div></div>
+        </div>
+      </div>
+
+      <div class="o-viec" data-o="video" hidden>
+        <ol class="buoc">
+          <li style="--n:0"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Ý&nbsp;tưởng, kịch&nbsp;bản</h3><p>Viết kịch bản: nói gì, cho ai, chia thành từng cảnh.</p></li>
+          <li class="cua-lip" style="--n:1"><span class="vai"><span class="ms" data-ms="lip" data-dang="dau" aria-hidden="true"></span>Líp làm</span><h3>AI&nbsp;tạo bản&nbsp;nháp</h3><p>Cảnh mở đầu từ mô tả, ảnh tĩnh thành chuyển động, giọng đọc, nhạc nền. Mỗi đoạn vài giây.</p></li>
+          <li style="--n:2"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chọn&nbsp;lọc</h3><p>Chọn đoạn tốt nhất cho từng cảnh.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:3"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chỉnh&nbsp;sửa</h3><p>Ghép đoạn, cắt thừa, thêm phụ đề tự động rồi soát lại từng câu.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:4"><span class="vai"><span class="ban duyet" aria-hidden="true">✓</span>Người có thẩm quyền</span><h3>Duyệt</h3><p>Kiểm&nbsp;tra lần cuối trước khi đăng.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:5"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Đăng&nbsp;tải</h3><p>Đăng video đã duyệt lên kênh đã chọn.</p></li>
+        </ol>
+        <div class="duoi-viec">
+          <div><h3>Dùng gì, theo bài học</h3><div class="dong-nhan"><span class="dan-nhan">Claude, ChatGPT: lên ý tưởng, viết mô tả cảnh</span><a class="dan-nhan vien" href="m3-cong-cu-ai.html#ban-do">Công&nbsp;cụ video, giọng&nbsp;nói: xem bản đồ M3</a></div></div>
+          <div><h3>Nhớ</h3><div class="dong-nhan"><span class="dan-nhan hong">Hình, giọng người thật: cần đồng ý</span><span class="dan-nhan vang">Không giả lời nói, hành động người thật</span><span class="dan-nhan tia">Làm quảng cáo: kiểm&nbsp;tra quy định của công&nbsp;cụ</span></div></div>
+        </div>
+      </div>
+
+      <div class="o-viec" data-o="slide" hidden>
+        <ol class="buoc">
+          <li style="--n:0"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Ý&nbsp;tưởng, kịch&nbsp;bản</h3><p>Chuẩn bị văn&nbsp;bản có sẵn: thông điệp, dàn ý, người xem.</p></li>
+          <li class="cua-lip" style="--n:1"><span class="vai"><span class="ms" data-ms="lip" data-dang="dau" aria-hidden="true"></span>Líp làm</span><h3>AI&nbsp;tạo bản&nbsp;nháp</h3><p>Từ văn&nbsp;bản, AI chia ý, dàn trang, chọn hình minh hoạ.</p></li>
+          <li style="--n:2"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chọn&nbsp;lọc</h3><p>Chọn bản nháp hợp nhất, bỏ ý thừa.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:3"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chỉnh&nbsp;sửa</h3><p>Chỉnh theo bộ nhận diện, kiểm&nbsp;tra lại từng ý.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:4"><span class="vai"><span class="ban duyet" aria-hidden="true">✓</span>Người có thẩm quyền</span><h3>Duyệt</h3><p>Kiểm&nbsp;tra lần cuối trước khi gửi.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:5"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Đăng&nbsp;tải</h3><p>Trình bày, hoặc gửi đề xuất cho khách&nbsp;hàng.</p></li>
+        </ol>
+        <div class="duoi-viec">
+          <div><h3>Dùng gì, theo bài học</h3><div class="dong-nhan"><span class="dan-nhan chanh">Gamma</span><span class="dan-nhan tia">Canva</span><span class="dan-nhan xanh">Claude tạo file&nbsp;PowerPoint</span></div></div>
+          <div><h3>Nhớ</h3><div class="dong-nhan"><span class="dan-nhan hong">Luôn chỉnh theo bộ nhận diện</span><span class="dan-nhan vang">Kiểm&nbsp;tra nội&nbsp;dung trước khi gửi</span></div></div>
+        </div>
+      </div>
+
+      <div class="o-viec" data-o="san-pham" hidden>
+        <ol class="buoc">
+          <li style="--n:0"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Ý&nbsp;tưởng, kịch&nbsp;bản</h3><p>Chụp ảnh thật của sản phẩm. Không dùng ảnh AI tạo để mô tả sản phẩm.</p></li>
+          <li class="cua-lip" style="--n:1"><span class="vai"><span class="ms" data-ms="lip" data-dang="dau" aria-hidden="true"></span>Líp làm</span><h3>AI&nbsp;tạo bản&nbsp;nháp</h3><p>Chỉ làm đẹp ảnh thật: xoá nền, upscale, mở rộng khung cho vừa ảnh bìa.</p></li>
+          <li style="--n:2"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chọn&nbsp;lọc</h3><p>Chọn bản giữ đúng sản phẩm nhất.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:3"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Chỉnh&nbsp;sửa</h3><p>So với sản phẩm thật: chi tiết, linh kiện có bị AI làm sai không.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:4"><span class="vai"><span class="ban duyet" aria-hidden="true">✓</span>Người có thẩm quyền</span><h3>Duyệt</h3><p>Kiểm&nbsp;tra lần cuối trước khi đăng.</p><span class="dau-kiem">Người kiểm&nbsp;tra</span></li>
+          <li style="--n:5"><span class="vai"><span class="ban" aria-hidden="true">B</span>Bạn làm</span><h3>Đăng&nbsp;tải</h3><p>Dùng cho tài&nbsp;liệu giới thiệu, bài đăng.</p></li>
+        </ol>
+        <div class="duoi-viec">
+          <div><h3>Dùng gì, theo bài học</h3><div class="dong-nhan"><span class="dan-nhan">Ảnh chụp thật của bạn</span><a class="dan-nhan vien" href="m3-cong-cu-ai.html#ban-do">Công&nbsp;cụ hình&nbsp;ảnh: xem bản đồ M3</a></div></div>
+          <div><h3>Nhớ</h3><div class="dong-nhan"><span class="dan-nhan hong">Sản phẩm thật dùng ảnh thật</span><span class="dan-nhan vang">Ảnh phối cảnh: ghi rõ là minh hoạ</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIỚI HẠN -->
+<section class="nen-hong" id="gioi-han">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 6</b> Giới hạn</p>
+      <h2 class="tieu-de">Hai chỗ AI hay vẽ&nbsp;sai</h2>
+    </div>
+    <div class="hai dau">
+      <div class="the sai-hinh" data-hien>
+        <svg viewBox="0 0 220 150" role="img" aria-label="Hai poster: bản AI viết tiêu đề sai dấu thành HÔI THẢQ; bản bạn thêm chữ sau bằng công cụ thiết kế ghi đúng HỘI THẢO">
+          <rect x="16" y="12" width="88" height="112" rx="8" fill="#7B93F5" stroke="#121016" stroke-width="2.5"/>
+          <text x="60" y="40" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="17" fill="#121016">HÔI</text>
+          <text x="60" y="62" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="17" fill="#121016">THẢQ</text>
+          <path d="M32 70q4-5 8 0t8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#B83A63" stroke-width="2.5" stroke-linecap="round"/>
+          <use href="#anh-nho" x="36" y="80" width="48" height="38"/>
+          <text x="60" y="142" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="11" fill="#121016">AI tự viết chữ</text>
+          <path d="M108 68h10M114 62l6 6-6 6" fill="none" stroke="#121016" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="124" y="12" width="88" height="112" rx="8" fill="#6C43B1" stroke="#121016" stroke-width="2.5"/>
+          <text x="168" y="40" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="17" fill="#fff">HỘI</text>
+          <text x="168" y="62" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="17" fill="#fff">THẢO</text>
+          <use href="#anh-nho" x="144" y="80" width="48" height="38"/>
+          <text x="168" y="142" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="11" fill="#121016">Thêm chữ sau</text>
+        </svg>
+        <h3>Chữ trong ảnh</h3>
+        <p>AI tạo ảnh dễ viết sai chữ, nhất là tiếng Việt có dấu.</p>
+        <span class="dan-nhan">Để trống, thêm chữ bằng công&nbsp;cụ thiết&nbsp;kế</span>
+      </div>
+      <div class="the sai-hinh" data-hien>
+        <svg viewBox="0 0 220 150" role="img" aria-label="Bàn tay do AI vẽ có sáu ngón, ngón thừa được khoanh đỏ">
+          <g stroke="#121016" stroke-width="2.5" stroke-linejoin="round" fill="#F6C9A8">
+            <rect x="60" y="34" width="15" height="52" rx="7.5"/><rect x="77" y="24" width="15" height="62" rx="7.5"/><rect x="94" y="20" width="15" height="66" rx="7.5"/><rect x="111" y="24" width="15" height="62" rx="7.5"/><rect x="128" y="32" width="15" height="54" rx="7.5"/>
+            <rect x="34" y="82" width="46" height="17" rx="8.5" transform="rotate(-32 57 90)"/>
+            <rect x="58" y="70" width="86" height="66" rx="26"/>
+          </g>
+          <circle cx="135.5" cy="50" r="22" fill="none" stroke="#B83A63" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <text x="161" y="22" text-anchor="start" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="13" fill="#B83A63">6 ngón?</text>
+        </svg>
+        <h3>Chi tiết kỹ thuật</h3>
+        <p>Bàn tay, cấu tạo thiết bị, linh kiện dễ bị vẽ sai.</p>
+        <span class="dan-nhan">Thiết bị thật: dùng ảnh chụp thật</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NGƯỜI THẬT, QUYỀN -->
+<section class="nen-toi" id="nguoi-that">
+  <div class="khung hai dau">
+    <div class="cot">
+      <h2 class="tieu-de">Tôn trọng người&nbsp;thật</h2>
+      <ul class="luat">
+        <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-bq"/></svg></span><p><b>Bản&nbsp;quyền</b>Mỗi công&nbsp;cụ có quy định riêng về dùng ảnh, video AI tạo cho mục đích thương mại: kiểm&nbsp;tra trước khi làm quảng cáo. Không yêu cầu AI bắt chước tác phẩm, nhân vật, thương&nbsp;hiệu của người khác.</p></li>
+        <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-nguoi"/></svg></span><p><b>Hình&nbsp;ảnh người thật</b>Cần người trong ảnh đồng ý trước khi dùng hoặc chỉnh sửa bằng AI. Với học sinh: phụ huynh và nhà trường đồng ý.</p></li>
+        <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-mic"/></svg></span><p><b>Giọng&nbsp;nói người thật</b>Chỉ nhân bản giọng khi có sự đồng ý của chính người đó.</p></li>
+        <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-mat-na"/></svg></span><p><b><span lang="en">Deepfake</span></b>Không tạo nội&nbsp;dung giả mạo người thật: giả lời nói, giả hành động.</p></li>
+      </ul>
+    </div>
+    <div class="cot">
+      <h3 class="tieu-vua">Minh bạch</h3>
+      <figure class="minh-bach" data-hien>
+        <svg viewBox="-2 -2 64 64" role="img" aria-label="Ảnh phối cảnh một căn phòng đã bố trí bàn và cây xanh"><use href="#phong-xong" x="-2" y="-2" width="64" height="64" style="color:#F5BDF2"/></svg>
+        <figcaption class="dan-nhan vang">Ảnh phối cảnh minh&nbsp;hoạ</figcaption>
+      </figure>
+      <p>Ảnh dễ bị hiểu lầm là ảnh thật, như phối cảnh căn phòng “đã lắp đặt xong”: ghi rõ là ảnh minh hoạ hoặc phối cảnh.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>Chương 7</b> Mang về</p>
+    <h2 class="tieu-de">Năm ý mang&nbsp;về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div><span>AI tạo được <b>bản nháp</b> hình&nbsp;ảnh, video, âm&nbsp;thanh, slide trong vài phút; con người lên ý tưởng, chọn lọc, chỉnh sửa và duyệt.</span></li>
+      <li data-hien><div class="ms" data-ms="banh" data-mau="xanh"></div><span>Mô tả ảnh tốt gồm chủ thể, hành động, bối cảnh, phong cách, góc máy, ánh sáng, bố cục, tỉ lệ khung hình. Video thêm chuyển động và thời lượng.</span></li>
+      <li data-hien><div class="ms" data-ms="vuong" data-mau="vang"></div><span>Giữ <b>nhất quán thương&nbsp;hiệu</b> bằng brand kit, ảnh tham chiếu, mô tả phong cách cố định.</span></li>
+      <li data-hien><div class="ms" data-ms="co" data-mau="cam"></div><span><b>Sản phẩm thật dùng ảnh thật.</b> Ảnh AI chỉ để minh hoạ, và ghi rõ khi có thể gây hiểu lầm.</span></li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="la"></div><span>Tôn trọng <b>bản&nbsp;quyền</b> và <b>hình&nbsp;ảnh, giọng&nbsp;nói của người thật</b>, đặc biệt là học sinh.</span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết E3 rồi!</span><span class="dan-nhan chanh">Tiếp theo: E5 · Đo hiệu&nbsp;quả</span><span class="dan-nhan vien">Líp nháp, bạn duyệt</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="vuong" data-mau="vang" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="co" data-mau="hong" data-mood="vui" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Tiếp theo, E5: đo hiệu&nbsp;quả dùng AI bằng baseline, chỉ&nbsp;số và KPI.</p>
+        <a class="nut" href="e5-do-hieu-qua.html">Sang E5 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
+          <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul>
+          <li><a href="e2-tu-dong-hoa.html">E2 · Tự&nbsp;động&nbsp;hoá</a></li>
+          <li><a href="e3-noi-dung-da-phuong-tien.html" aria-current="page">E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</a></li>
+          <li><a href="e5-do-hieu-qua.html">E5 · Đo hiệu&nbsp;quả</a></li>
+          <li><a href="e7-tu-cap-nhat-ai.html">E7 · Tự cập&nbsp;nhật AI</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+</body>
+</html>

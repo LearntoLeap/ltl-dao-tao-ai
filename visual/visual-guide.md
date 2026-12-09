@@ -14,8 +14,10 @@ Màu và font vẫn lấy từ bộ nhận diện LtL: tím `#6C43B1`, hồng `#
 
 | File | Dùng để |
 |---|---|
-| `cuon/index.html` | Trang khoá học: dẫn tới M1–M5. |
-| `cuon/m1-ban-chat-ai.html`, `m2-cac-loai-ai.html`, `m3-cong-cu-ai.html`, `m4-dung-ai-hieu-qua.html` (gộp M4 và M4-2 skill), `m5-vibe-coding.html` | Mỗi module một trang. **M1 là trang mẫu**: copy cấu trúc của nó. |
+| `cuon/index.html` | Trang khoá học: dẫn tới M1–M5, M4-2 và bốn phần mở rộng. |
+| `cuon/m1-ban-chat-ai.html`, `m2-cac-loai-ai.html`, `m3-cong-cu-ai.html`, `m4-dung-ai-hieu-qua.html`, `m4-2-skill.html`, `m5-vibe-coding.html`, `e2-tu-dong-hoa.html`, `e3-noi-dung-da-phuong-tien.html`, `e5-do-hieu-qua.html`, `e7-tu-cap-nhat-ai.html` | Mỗi module một trang. **M1 là trang mẫu**: copy cấu trúc của nó. Thứ tự đọc: M1 → M5 (M4-2 sau M4), rồi E2 → E3 → E5 → E7 → trang khoá học. |
+| `kiem-tra/bo-cuc.mjs` | Công cụ đo bố cục (mục 8). |
+| `kiem-tra/noi-tu.py` | Nối bằng `&nbsp;` các từ ghép hay bị tách dòng (mục 8). |
 | `cuon/ltl-cuon.css` | Màu, chữ, lưới, mọi khối dùng chung. Mọi trang dùng chung, **không sửa riêng cho một trang**. |
 | `cuon/ltl-cuon.js` | Vẽ mascot, các bộ lọc SVG, hiện dần khi cuộn, chữ hiện theo cuộn, thẻ chọn, thẻ lật, thanh tiến trình. |
 | `assets/logo-ltl*.png` | Logo (màu, trắng, rút gọn). |
@@ -24,11 +26,12 @@ Phần riêng của một trang (một sơ đồ, một trò tương tác) viế
 
 ---
 
-## 1. Ba quy tắc bố cục (người dùng đã phàn nàn về đúng những lỗi này)
+## 1. Bốn quy tắc bố cục (người dùng đã phàn nàn về đúng những lỗi này)
 
 1. **Không chồng chữ.** Chữ không bao giờ nằm đè lên mascot, nhãn dán hay chữ khác. Nhãn dán, lời thoại, mascot đi trong dòng (flex/grid), không đặt `position:absolute` lên vùng có chữ. Chỉ khối trang trí không có chữ (cụm hình chân trang) mới được xếp chồng.
 2. **Không để trống.** Mỗi màn hình có một thứ chính và nội dung của nó. Khoảng cách giữa các phần là `--khoang` (56–104px), không dùng khoảng trống lớn hơn. Không có cảnh ghim (sticky) kéo dài nhiều màn hình.
 3. **Ngắn và có hình.** Mỗi phần một ý, tối đa 2–3 câu chữ thường. Ý nào minh hoạ được thì vẽ ra (mascot, truyện tranh nhiều khung, poster, khung chat, sơ đồ), đừng viết thành đoạn văn. Một trang module khoảng 10–14 phần.
+4. **Không ngắt dòng cắt nghĩa.** Tiếng Việt có từ nhiều tiếng, trình duyệt sẵn sàng tách “công / cụ” ra hai dòng. `ltl-cuon.css` đã cho tiêu đề, nhãn dán, lời thoại `text-wrap: balance` và đoạn văn `pretty`; còn lại tự nối: trong tiêu đề, nhãn dán, câu xen, nối các tiếng của một từ hoặc một cụm không được tách bằng `&nbsp;` (`TỰ&nbsp;ĐỘNG&nbsp;HOÁ`, `vibe&nbsp;coding`, `15:00&nbsp;Thứ&nbsp;Sáu`) hoặc bọc `<span class="lien">`. Không để một tiếng đứng trơ ở dòng cuối.
 
 ## 2. Màu
 
@@ -59,6 +62,8 @@ Một font Montserrat (500–900), một font phụ JetBrains Mono chỉ cho nh�
 | `.cau-xen` | Câu xen giữa hai chương, ≤ 2 dòng ngắn |
 | `.chuong` | Nhãn chương: `<p class="chuong"><b>Chương 2</b> Tên ngắn</p>` |
 | `mark` | Gạch vàng dưới cụm từ quan trọng |
+
+**Khoảng cách dòng:** dấu tiếng Việt chồng trên chữ hoa (Ấ, Ể, Ỗ) cao tới 1,08 lần cỡ chữ, dấu nặng (Ọ, Ệ) sâu 0,27 lần, nên chữ đậm nhiều dòng giữ `line-height` ≥ 1.25 nếu in hoa, ≥ 1.2 nếu chữ thường. Sát hơn là dấu chạm vào dòng trên.
 
 Chữ đọc được không nhỏ hơn 13px. Câu tiếng Việt viết hoa đầu câu (sentence case), trừ tiêu đề in hoa bằng CSS.
 
@@ -125,6 +130,18 @@ Lưu ý khi viết phần riêng của trang:
 7. Chân trang (`.chan`): nhãn dán, cụm hình, nút sang module sau, danh sách module (`aria-current="page"` ở trang hiện tại), chữ “Learn to Leap” khổng lồ.
 
 ## 8. Kiểm tra trước khi giao
+
+Đo bố cục (cần Playwright cài toàn cục, `npm i -g @playwright/cli`):
+
+```bash
+NP="$(npm root -g)/@playwright/cli/node_modules" node visual/kiem-tra/bo-cuc.mjs http://127.0.0.1:8765/cuon/<trang>.html
+```
+
+Công cụ đo 7 bề rộng (1440 đến 360px), mỗi bề rộng hai lượt (như mở ra, và mở hết tab ẩn), báo: nét chữ đè nét chữ (tính theo dấu tiếng Việt thật), mascot hoặc nhãn đè chữ, chữ tràn khung, một tiếng đứng một mình ở dòng cuối. Phải bằng 0 hết. Thêm `DONG=1` để in từng dòng của mọi tiêu đề nhiều dòng, rồi đọc và nối các từ bị tách.
+
+Nối từ ghép: `python visual/kiem-tra/noi-tu.py visual/cuon/<trang>.html`. Script giữ một danh sách từ ghép hay bị tách (công cụ, tự động hoá, báo cáo…), thay dấu cách giữa chúng bằng `&nbsp;`, bỏ qua thẻ, `<script>`, `<style>`, chạy lại nhiều lần vẫn an toàn. Gặp từ mới bị tách thì thêm vào danh sách `CUM`. Sau khi nối phải đo lại: chữ nối dài có thể tràn ô hẹp, khi đó cho xuống dòng có chủ ý (`<br>`) hoặc rút gọn chữ.
+
+Sau đó chạy công cụ soát thiết kế:
 
 ```bash
 node C:/Users/HP/.claude/skills/design-taste-frontend/scripts/inspect.mjs http://127.0.0.1:8765/cuon/<trang>.html --out <thư-mục-tạm> --allow eyebrow,mono,shadow,few-pictures,numbering,hairline,text-shadow
