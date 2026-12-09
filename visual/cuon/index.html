@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== trang khoá học ===== */
+.lo-trinh { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.lo-trinh a { display: grid; grid-template-columns: 1fr auto auto; gap: clamp(16px, 2.4vw, 32px); align-items: center; text-decoration: none; padding: clamp(16px, 2vw, 24px) clamp(18px, 2.6vw, 36px); border-radius: 34px; background: var(--c); transition: transform .2s var(--ease); }
+.lo-trinh a:hover { transform: translateX(8px); }
+.lo-trinh .ms { --co: clamp(72px, 8vw, 116px); }
+.lo-trinh .so { font: 900 clamp(40px, 5.4vw, 80px)/.9 var(--font); letter-spacing: -.04em; min-width: 2.2em; }
+.lo-trinh .nut-di { font: 900 clamp(28px, 3vw, 44px) var(--font); }
+.lo-trinh h3 { font: 900 clamp(24px, 2.8vw, 40px)/1 var(--font); letter-spacing: -.03em; text-transform: uppercase; margin: 0 0 8px; }
+.lo-trinh p { margin: 0; font-size: clamp(16px, 1.4vw, 19px); max-width: 52ch; }
+.lo-trinh .giua { display: grid; grid-template-columns: auto 1fr; gap: 0 clamp(14px, 2vw, 28px); align-items: center; }
+.lo-trinh .giua .so { grid-row: span 2; }
+@media (max-width: 820px) {
+  .lo-trinh a { grid-template-columns: 1fr auto; } .lo-trinh .ms { grid-row: 1; grid-column: 2; --co: 64px; }
+  .lo-trinh .giua { grid-template-columns: 1fr; } .lo-trinh .giua .so { grid-row: auto; min-width: 0; }
+  .lo-trinh .nut-di { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Trang"><a href="#lo-trinh">Lộ trình</a><a href="#cach-hoc">Cách học</a></nav>
+    <span class="phai">Đào tạo AI cơ bản</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>Nội bộ LtL</b> Khoá AI cơ bản · 5 module</p>
+      <h1 class="khong-lo">Học AI<br>cùng <span class="chen" role="img" aria-label="Líp"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span></h1>
+      <p class="tom">Năm bài đọc ngắn, cuộn từ trên xuống. Học xong, bạn biết AI làm việc thế nào, chọn công cụ nào và giao việc sao cho ra kết quả.</p>
+      <a class="nut" href="m1-ban-chat-ai.html">Bắt đầu từ M1 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Mình là Líp, trợ lý AI của bạn trong cả khoá học này.</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+    </div>
+  </div>
+</section>
+
+<section class="nen-tia" id="lo-trinh">
+  <div class="khung">
+    <h2 class="tieu-de">Lộ trình</h2>
+    <ol class="lo-trinh">
+      <li data-hien><a href="m1-ban-chat-ai.html" style="--c:var(--tia)">
+        <div class="giua"><span class="so">M1</span><h3>Bản chất AI</h3><p>AI làm việc thế nào, vì sao nó tự tin nói sai, và công thức cho kết quả tốt.</p></div>
+        <div class="ms" data-ms="lip" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="m2-cac-loai-ai.html" style="--c:var(--xanh)">
+        <div class="giua"><span class="so">M2</span><h3>Các loại AI</h3><p>Chatbot, trợ lý, workflow và agent khác nhau ở mức tự làm, và cần kiểm soát bao nhiêu.</p></div>
+        <div class="ms" data-ms="banh" data-mau="vang"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="m3-cong-cu-ai.html" style="--c:var(--chanh)">
+        <div class="giua"><span class="so">M3</span><h3>Công cụ AI</h3><p>Chọn công cụ theo việc cần làm, dùng an toàn với dữ liệu công ty.</p></div>
+        <div class="ms" data-ms="vuong" data-mau="cam"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="m4-dung-ai-hieu-qua.html" style="--c:var(--vang)">
+        <div class="giua"><span class="so">M4</span><h3>Dùng AI hiệu quả</h3><p>Quản trị source, dùng skill, viết prompt giao việc rõ ràng.</p></div>
+        <div class="ms" data-ms="co" data-mau="hong" data-mood="vui"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+      <li data-hien><a href="m5-vibe-coding.html" style="--c:var(--hong)">
+        <div class="giua"><span class="so">M5</span><h3>Vibe coding</h3><p>Mô tả bằng lời, AI viết công cụ nhỏ cho bạn; bạn thử và kiểm tra.</p></div>
+        <div class="ms" data-ms="hoa" data-mau="la"></div><span class="nut-di" aria-hidden="true">→</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cach-hoc">
+  <div class="khung hai dau">
+    <div class="cot">
+      <h2 class="tieu-de">Cách học</h2>
+      <div class="dong-nhan"><span class="dan-nhan">Cuộn từ trên xuống</span><span class="dan-nhan vang">Bấm thử phần tương tác</span><span class="dan-nhan tia">Lật thẻ hiểu lầm</span><span class="dan-nhan xanh">Đọc ý mang về cuối bài</span></div>
+    </div>
+    <div class="cot">
+      <h2 class="tieu-de">Mở rộng</h2>
+      <p class="dan">Sau khoá cơ bản, sẽ có thêm các module mở rộng.</p>
+      <div class="dong-nhan"><span class="dan-nhan vien">E2 · Tự động hoá</span><span class="dan-nhan vien">E3 · Nội dung đa phương tiện</span><span class="dan-nhan vien">E5 · Đo hiệu quả</span><span class="dan-nhan vien">E7 · Tự cập nhật AI</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="ngu-canh" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="giao-viec" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>Trang khoá học</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+</body>
+</html>

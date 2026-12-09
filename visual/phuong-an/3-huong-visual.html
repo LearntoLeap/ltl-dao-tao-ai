@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 hướng visual – Training AI cơ bản LtL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --grad: linear-gradient(135deg, #F07A95 0%, #A35A9B 50%, #5E3C9D 100%); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: #1E1633; background: #F4F1F8; line-height: 1.5; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+  .page > header h1 { font-family: Montserrat, sans-serif; font-weight: 800; font-size: 30px; margin: 8px 0 4px; color: #4B2C86; }
+  .page > header p { margin: 4px 0; color: #5A5470; max-width: 760px; }
+  nav.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; padding: 12px 0; background: #F4F1F8; }
+  nav.jump a { font: 600 14px Montserrat, sans-serif; text-decoration: none; color: #4B2C86; border: 1.5px solid #CDBEEB; border-radius: 999px; padding: 6px 14px; background: #fff; }
+  nav.jump a:hover { border-color: #6C43B1; }
+  section.dir { margin-top: 40px; padding-top: 8px; }
+  .dir-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .dir-head h2 { font: 800 24px Montserrat, sans-serif; margin: 0; color: #1E1633; }
+  .dir-head .idea { color: #5A5470; }
+  .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 18px; }
+  .spec { background: #fff; border: 1px solid #E4DAF4; border-radius: 12px; padding: 12px 14px; font-size: 13px; }
+  .spec h3 { margin: 0 0 8px; font: 700 12px Montserrat, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #6B6480; }
+  .sw { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+  .sw i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); flex: none; }
+  .sw span { font-family: "Be Vietnam Pro", sans-serif; color: #6B6480; }
+  .spec .note { margin: 6px 0 0; color: #5A5470; }
+  .slides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .caption { font-size: 13px; color: #6B6480; margin: 6px 2px 0; }
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; font-size: 14px; }
+  .verdict div { background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid #E4DAF4; }
+  .verdict b { font-family: Montserrat, sans-serif; }
+  @media (max-width: 900px) { .specs { grid-template-columns: 1fr 1fr; } .slides, .verdict { grid-template-columns: 1fr; } }
+
+  /* ============ SLIDE (shared structure) ============ */
+  .slide { container-type: inline-size; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 10px;
+           box-shadow: 0 1px 2px rgba(30,22,51,.08), 0 8px 24px rgba(30,22,51,.08); background: var(--bg); color: var(--ink); font-family: var(--body); }
+  .slide .in { position: absolute; inset: 0; padding: 4.6cqw 5.6cqw 4cqw; display: flex; flex-direction: column; }
+  .slide .tag { font: 600 1.35cqw var(--head); color: var(--tag); letter-spacing: .02em; }
+  .slide h4 { margin: .6cqw 0 0; font: 800 3.3cqw/1.15 var(--head); color: var(--title); }
+  .slide .sub { margin: .8cqw 0 0; font-size: 1.75cqw; color: var(--muted); }
+  .slide .logo { position: absolute; top: 3.6cqw; right: 4.6cqw; height: 3.4cqw; }
+  .slide .key { margin-top: auto; font-size: 1.7cqw; color: var(--ink); }
+  .slide .key b { color: var(--pri); }
+  .slide svg.ic { width: 3.2cqw; height: 3.2cqw; fill: none; stroke: var(--icon); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .slide svg.ic .duo { fill: none; stroke: none; }
+
+  /* --- Slide 1: công thức --- */
+  .formula { display: flex; align-items: stretch; gap: 1cqw; margin: auto 0; }
+  .op { align-self: center; font: 800 3cqw var(--head); color: var(--op); }
+  .fx { flex: 1; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 1.4cqw 1.3cqw 1.2cqw; display: flex; flex-direction: column; gap: .5cqw; transition: background .2s, border-color .2s, opacity .2s; }
+  .fx b { font: 700 1.6cqw/1.2 var(--head); color: var(--ink); }
+  .fx small { font-size: 1.2cqw; color: var(--muted); }
+  .fx .who { align-self: flex-start; font: 600 1.05cqw var(--head); padding: .25cqw .8cqw; border-radius: 99px; background: var(--chip); color: var(--chipInk); }
+  .fx .who.ai { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .lv { display: flex; gap: .4cqw; margin-top: auto; padding-top: .6cqw; }
+  .lv button { flex: 1; font: 600 1.1cqw var(--body); padding: .55cqw 0; border-radius: .7cqw; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .lv button.on { background: var(--pri); border-color: var(--pri); color: var(--onpri); }
+  .lv button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .fx.zero { border-color: var(--acc); }
+  .res { flex: 1.15; border-radius: var(--r); padding: 1.4cqw; background: var(--resBg); color: var(--resInk); display: flex; flex-direction: column; gap: .6cqw; }
+  .res .lbl { font: 600 1.3cqw var(--head); opacity: .85; }
+  .res .num { font: 800 5cqw/1 var(--head); }
+  .res .bar { height: .9cqw; border-radius: 99px; background: var(--barBg); overflow: hidden; }
+  .res .bar i { display: block; height: 100%; width: 0; background: var(--barFill); border-radius: 99px; transition: width .35s ease; }
+  .res .msg { font-size: 1.25cqw; line-height: 1.4; margin-top: auto; }
+
+  /* --- Slide 2: workflow vs agent --- */
+  .duo-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; margin: auto 0; }
+  .pn { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 1.3cqw 1.5cqw 1.2cqw; }
+  .pn .ph { display: flex; align-items: center; gap: .8cqw; font: 800 1.9cqw var(--head); color: var(--title); }
+  .pn .ph small { font: 500 1.3cqw var(--body); color: var(--muted); }
+  .pn svg.map { width: 100%; height: auto; display: block; margin: .6cqw 0 .4cqw; }
+  .pn ul { margin: 0; padding-left: 1.6cqw; font-size: 1.3cqw; line-height: 1.5; }
+  .pn li::marker { color: var(--pri); }
+  .map .street { stroke: var(--street); stroke-width: 3; fill: none; }
+  .map .rail { stroke: var(--rail); stroke-width: 5; fill: none; stroke-linecap: round; }
+  .map .stop { fill: var(--bg); stroke: var(--pri); stroke-width: 3; }
+  .map text { font: 600 12px var(--body); fill: var(--muted); }
+  .map .trail { fill: none; stroke: var(--pri); stroke-width: 2.5; stroke-dasharray: 6 6; opacity: .55; }
+  .map .veh rect.body { fill: var(--pri); }
+  .map .veh .win { fill: var(--bg); }
+  .map .veh .roof { fill: var(--acc); }
+  .map .flag { fill: var(--acc); }
+  .map .block { fill: var(--acc); opacity: 0; transition: opacity .2s; }
+  .map .warn { font: 700 11px var(--body); fill: var(--acc); opacity: 0; transition: opacity .2s; }
+  .slide.incident .map .block, .slide.incident .map .warn { opacity: 1; }
+  .toggle { flex: none; font: 600 1.3cqw var(--head); padding: .7cqw 1.6cqw; border-radius: 99px; border: 1.5px solid var(--pri); background: transparent; color: var(--pri); cursor: pointer; }
+  .slide.incident .toggle { background: var(--pri); color: var(--onpri); }
+  .row-end { display: flex; align-items: center; gap: 2cqw; }
+  .row-end .key { margin-top: 0; }
+
+  /* ============ HƯỚNG A: Sáng – gọn ============ */
+  .tA { --head: Montserrat, sans-serif; --body: "Be Vietnam Pro", sans-serif;
+        --bg: #FFFFFF; --card: #FFFFFF; --line: #E4DAF4; --ink: #1E1633; --muted: #6B6480; --title: #4B2C86; --tag: #6C43B1;
+        --pri: #6C43B1; --onpri: #fff; --acc: #E8668A; --icon: #6C43B1; --op: #B9A6E0; --r: 1.4cqw;
+        --chip: #F1EAFB; --chipInk: #4B2C86; --resBg: #F6F2FC; --resInk: #1E1633; --barBg: #E4DAF4; --barFill: #6C43B1;
+        --street: #EEE8F7; --rail: #CDBEEB; }
+  .tA h4::after { content: ""; display: block; width: 6cqw; height: .45cqw; margin-top: 1cqw; border-radius: 99px; background: #F07A95; }
+
+  /* ============ HƯỚNG B: Gradient LtL (năng lượng) ============ */
+  .tB { --head: Montserrat, sans-serif; --body: Montserrat, sans-serif;
+        --bg: #FFFFFF; --card: #FFFFFF; --line: #DDCFF0; --ink: #24183D; --muted: #6E6585; --title: #5B35A0; --tag: #fff;
+        --pri: #6C43B1; --onpri: #fff; --acc: #F07A95; --icon: #6C43B1; --op: #F07A95; --r: .8cqw;
+        --chip: #FDE6EC; --chipInk: #B23A5E; --resBg: var(--grad); --resInk: #fff; --barBg: rgba(255,255,255,.3); --barFill: #fff;
+        --street: #F1EAFB; --rail: #6C43B1; }
+  .tB .in { padding-top: 0; }
+  .tB .bar-top { margin: 0 0 0 -5.6cqw; padding: 1.6cqw 6cqw 1.6cqw 5.6cqw; width: max-content; max-width: 78cqw; background: #6C43B1;
+                 clip-path: polygon(0 0, 100% 0, calc(100% - 2.4cqw) 100%, 0 100%); }
+  .tB .bar-top .tag { display: inline-block; font-size: 1.2cqw; padding: .2cqw .9cqw; border-radius: 99px; background: #F07A95; color: #fff; }
+  .tB .bar-top h4 { color: #fff; text-transform: uppercase; font-size: 2.7cqw; letter-spacing: .01em; }
+  .tB .sub { color: #5B35A0; font-weight: 600; margin-top: 1.6cqw; }
+  .tB::after { content: ""; position: absolute; right: 0; bottom: 0; width: 34cqw; height: 2.2cqw; background: var(--grad);
+               clip-path: polygon(3cqw 0, 100% 0, 100% 100%, 0 100%); }
+  .tB .logo { top: 2.4cqw; }
+  .tB svg.ic .duo { fill: #F07A95; opacity: .35; }
+  .tB .fx { border-width: 2px; }
+  .tB .fx b { color: #5B35A0; }
+  .tB .res .lbl, .tB .res .msg { color: #fff; }
+  .tB .pn .ph { color: #5B35A0; }
+  .tB .key { font-weight: 600; }
+
+  /* ============ HƯỚNG C: Lab tối ============ */
+  .tC { --head: Montserrat, sans-serif; --body: "Be Vietnam Pro", sans-serif;
+        --bg: #140C26; --card: #1D1335; --line: #3A2A63; --ink: #F3EEFF; --muted: #A99BC9; --title: #FFFFFF; --tag: #FF8FAB;
+        --pri: #B49AF2; --onpri: #140C26; --acc: #FF8FAB; --icon: #B49AF2; --op: #FF8FAB; --r: 1cqw;
+        --chip: rgba(180,154,242,.16); --chipInk: #D8C9FF; --resBg: #241743; --resInk: #F3EEFF; --barBg: #3A2A63; --barFill: linear-gradient(90deg,#FF8FAB,#B49AF2);
+        --street: #261A45; --rail: #4E3B85; }
+  .tC { background-image: radial-gradient(rgba(180,154,242,.14) 1px, transparent 1px); background-size: 2.2cqw 2.2cqw; }
+  .tC .tag { font-family: "JetBrains Mono", monospace; font-weight: 500; }
+  .tC .tag::before { content: "// "; opacity: .7; }
+  .tC .res { border: 1.5px solid #B49AF2; box-shadow: 0 0 3cqw rgba(180,154,242,.18); }
+  .tC .res .num { background: linear-gradient(90deg,#FF8FAB,#B49AF2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tC .lv button, .tC .map text { font-family: "JetBrains Mono", monospace; }
+  .tC .map .stop { fill: #140C26; }
+
+  @media (prefers-reduced-motion: reduce) { .res .bar i, .fx, .map .block, .map .warn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p style="font:600 13px Montserrat,sans-serif;color:#6C43B1;letter-spacing:.04em">TRAINING AI CƠ BẢN · PHƯƠNG ÁN VISUAL</p>
+    <h1>3 hướng visual, cùng nội dung thật</h1>
+    <p>Cả 3 hướng đều dựa trên bộ nhận diện LtL: tím <code>#6C43B1</code>, hồng <code>#F07A95</code>, gradient hồng → tím và font Montserrat. Mỗi hướng có 2 slide 16:9 bấm thử được: chọn mức cho từng yếu tố ở slide công thức, bấm nút "Gặp sự cố" ở slide tàu hoả và taxi.</p>
+  </header>
+  <nav class="jump"><a href="#A">A · Sáng gọn</a><a href="#B">B · Gradient LtL</a><a href="#C">C · Lab tối</a><a href="#so-sanh">So sánh</a></nav>
+
+  <!-- ========== A ========== -->
+  <section class="dir" id="A">
+    <div class="dir-head"><h2>A · Sáng gọn</h2><span class="idea">Nền trắng, tím làm chữ chính, hồng chỉ để điểm nhấn. Giống phong cách Hồ sơ năng lực.</span></div>
+    <div class="specs">
+      <div class="spec"><h3>Màu</h3>
+        <div class="sw"><i style="background:#6C43B1"></i>#6C43B1 <span>chính</span></div>
+        <div class="sw"><i style="background:#4B2C86"></i>#4B2C86 <span>tiêu đề</span></div>
+        <div class="sw"><i style="background:#F07A95"></i>#F07A95 <span>điểm nhấn</span></div>
+        <div class="sw"><i style="background:#F6F2FC"></i>#F6F2FC <span>nền khối</span></div>
+        <div class="sw"><i style="background:#1E1633"></i>#1E1633 <span>chữ</span></div></div>
+      <div class="spec"><h3>Font</h3><div style="font:800 22px Montserrat">Aa Montserrat 800</div><div style="font:400 15px 'Be Vietnam Pro'">Aa Be Vietnam Pro 400–600 cho chữ thường</div><p class="note">Be Vietnam Pro dàn dấu tiếng Việt đẹp ở cỡ nhỏ.</p></div>
+      <div class="spec"><h3>Icon, minh hoạ</h3><p class="note" style="margin:0">Icon nét mảnh 2px, bo tròn, một màu tím. Minh hoạ là sơ đồ phẳng, không dùng ảnh 3D hay ảnh AI.</p></div>
+      <div class="spec"><h3>Sơ đồ, bảng</h3><p class="note" style="margin:0">Thẻ trắng viền tím nhạt, bo 14px. Bảng chỉ kẻ ngang, dòng tiêu đề nền tím nhạt. Mũi tên mảnh màu tím nhạt.</p></div>
+    </div>
+    <div class="slides" data-theme="tA"></div>
+    <div class="verdict"><div><b>Mạnh:</b> dễ đọc nhất trên máy chiếu, chịu được nhiều chữ, ít rủi ro.</div><div><b>Yếu:</b> trầm, ít "chất LtL", dễ giống slide của công ty khác.</div></div>
+  </section>
+
+  <!-- ========== B ========== -->
+  <section class="dir" id="B">
+    <div class="dir-head"><h2>B · Gradient LtL</h2><span class="idea">Thanh tiêu đề tím vát góc, vạch gradient hồng → tím, khối kết quả đổ gradient. Giống Sale Kit STEM AI 2026.</span></div>
+    <div class="specs">
+      <div class="spec"><h3>Màu</h3>
+        <div class="sw"><i style="background:#6C43B1"></i>#6C43B1 <span>thanh tiêu đề</span></div>
+        <div class="sw"><i style="background:#F07A95"></i>#F07A95 <span>nhấn, nhãn</span></div>
+        <div class="sw"><i style="background:linear-gradient(135deg,#F07A95,#A35A9B,#5E3C9D)"></i>#F07A95 → #5E3C9D <span>gradient</span></div>
+        <div class="sw"><i style="background:#5B35A0"></i>#5B35A0 <span>chữ tím</span></div>
+        <div class="sw"><i style="background:#24183D"></i>#24183D <span>chữ</span></div></div>
+      <div class="spec"><h3>Font</h3><div style="font:800 22px Montserrat;text-transform:uppercase">Aa Montserrat</div><div style="font:500 15px Montserrat">Montserrat 500–800 cho tất cả</div><p class="note">Đúng font của Sale Kit, Hồ sơ năng lực. Tiêu đề viết hoa.</p></div>
+      <div class="spec"><h3>Icon, minh hoạ</h3><p class="note" style="margin:0">Icon hai tông: nét tím, mảng hồng nhạt phía sau. Hình khối vát chéo lấy từ logo và dấu "^" trong chữ "To".</p></div>
+      <div class="spec"><h3>Sơ đồ, bảng</h3><p class="note" style="margin:0">Khối đặc màu, bo 8px. Kết luận đặt trong khối gradient. Dòng tiêu đề bảng nền tím đặc, chữ trắng (như bảng cấu trúc phòng Lab).</p></div>
+    </div>
+    <div class="slides" data-theme="tB"></div>
+    <div class="verdict"><div><b>Mạnh:</b> nhìn là biết LtL, có năng lượng, đồng bộ với tài liệu bán hàng.</div><div><b>Yếu:</b> nhiều chi tiết trang trí, phải giữ kỷ luật để slide nhiều chữ không bị rối.</div></div>
+  </section>
+
+  <!-- ========== C ========== -->
+  <section class="dir" id="C">
+    <div class="dir-head"><h2>C · Lab tối</h2><span class="idea">Nền tím than, lưới chấm, chữ mono cho nhãn và prompt. Hợp chủ đề AI, vibe coding.</span></div>
+    <div class="specs">
+      <div class="spec"><h3>Màu</h3>
+        <div class="sw"><i style="background:#140C26"></i>#140C26 <span>nền</span></div>
+        <div class="sw"><i style="background:#1D1335"></i>#1D1335 <span>nền khối</span></div>
+        <div class="sw"><i style="background:#B49AF2"></i>#B49AF2 <span>tím sáng</span></div>
+        <div class="sw"><i style="background:#FF8FAB"></i>#FF8FAB <span>hồng sáng</span></div>
+        <div class="sw"><i style="background:#F3EEFF"></i>#F3EEFF <span>chữ</span></div></div>
+      <div class="spec"><h3>Font</h3><div style="font:800 22px Montserrat">Aa Montserrat 800</div><div style="font:400 15px 'Be Vietnam Pro'">Be Vietnam Pro cho chữ thường</div><div style="font:500 13px 'JetBrains Mono'">JetBrains Mono cho nhãn, prompt</div></div>
+      <div class="spec"><h3>Icon, minh hoạ</h3><p class="note" style="margin:0">Icon nét mảnh màu tím sáng. Minh hoạ kiểu sơ đồ kỹ thuật, có phát sáng nhẹ ở khối kết luận.</p></div>
+      <div class="spec"><h3>Sơ đồ, bảng</h3><p class="note" style="margin:0">Khối viền sáng trên nền tối. Bảng kẻ mảnh, chữ số và mã dùng font mono. Prompt trình bày như cửa sổ chat hoặc terminal.</p></div>
+    </div>
+    <div class="slides" data-theme="tC"></div>
+    <div class="verdict"><div><b>Mạnh:</b> cảm giác công nghệ, nổi bật khi chiếu trên TV hoặc màn LED trong phòng tối.</div><div><b>Yếu:</b> máy chiếu trong phòng sáng làm nền tối bị bạc màu; xa phong cách sáng của bộ nhận diện.</div></div>
+  </section>
+
+  <section class="dir" id="so-sanh">
+    <div class="dir-head"><h2>Đề xuất</h2></div>
+    <p style="max-width:820px">Mình nghiêng về <b>B · Gradient LtL</b>: đúng chất thương hiệu, có năng lượng, mà vùng nội dung vẫn là nền trắng nên đọc tốt trên máy chiếu. Nếu thấy B nhiều chi tiết quá, <b>A</b> là bản yên tâm. Có thể ghép: dùng thanh tiêu đề và khối gradient của B, giữ mật độ chữ và Be Vietnam Pro của A.</p>
+  </section>
+</div>
+
+<!-- Một bộ slide dùng chung, nhân ra cho 3 hướng -->
+<template id="deck">
+  <div>
+    <div class="slide s-formula">
+      <div class="in">
+        <div class="bar-top"><span class="tag">M1 · Bản chất AI</span><h4>Công thức kết quả</h4></div>
+        <p class="sub">Phép nhân, không phải phép cộng. Chọn mức cho từng yếu tố để xem kết quả.</p>
+        <div class="formula">
+          <div class="fx" data-v="3">
+            <svg class="ic" viewBox="0 0 24 24"><rect class="duo" x="5" y="5" width="14" height="14" rx="3"/><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+            <b>Năng lực mô hình</b><small>Mình chỉ chọn công cụ</small><span class="who ai">Hãng AI</span>
+            <div class="lv"></div></div>
+          <span class="op">×</span>
+          <div class="fx" data-v="1">
+            <svg class="ic" viewBox="0 0 24 24"><path class="duo" d="M6 3h8l5 5v13H6z"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <b>Chất lượng ngữ cảnh</b><small>Tài liệu đưa cho AI đúng, đủ đến đâu</small><span class="who">Bạn</span>
+            <div class="lv"></div></div>
+          <span class="op">×</span>
+          <div class="fx" data-v="1">
+            <svg class="ic" viewBox="0 0 24 24"><path class="duo" d="M3 5h18v12H8l-5 4z"/><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            <b>Chất lượng giao việc</b><small>Yêu cầu rõ đến đâu</small><span class="who">Bạn</span>
+            <div class="lv"></div></div>
+          <span class="op">×</span>
+          <div class="fx" data-v="2">
+            <svg class="ic" viewBox="0 0 24 24"><circle class="duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg>
+            <b>Kiểm duyệt</b><small>Kiểm tra, sửa kỹ đến đâu</small><span class="who">Bạn</span>
+            <div class="lv"></div></div>
+          <span class="op">=</span>
+          <div class="res"><span class="lbl">Kết quả</span><span class="num">0%</span><span class="bar"><i></i></span><span class="msg"></span></div>
+        </div>
+        <p class="key"><b>Ba trên bốn yếu tố</b> nằm trong tay người dùng.</p>
+      </div>
+    </div>
+
+    <div class="slide s-route">
+      <div class="in">
+        <div class="bar-top"><span class="tag">M2 · Các loại AI</span><h4>Workflow như tàu hoả, Agent như taxi</h4></div>
+        <div class="duo-panels">
+          <div class="pn">
+            <div class="ph">Workflow <small>· tàu hoả</small></div>
+            <svg class="map" viewBox="0 0 400 130">
+              <path class="rail" d="M45 60H355"/>
+              <circle class="stop" cx="45" cy="60" r="8"/><circle class="stop" cx="148" cy="60" r="8"/><circle class="stop" cx="252" cy="60" r="8"/><circle class="stop" cx="355" cy="60" r="8"/>
+              <text x="45" y="92" text-anchor="middle">Nhận email</text><text x="148" y="92" text-anchor="middle">Phân loại</text><text x="252" y="92" text-anchor="middle">Ghi bảng</text><text x="355" y="92" text-anchor="middle">Báo phòng</text>
+              <rect class="block" x="194" y="42" width="12" height="36" rx="3"/>
+              <text class="warn" x="200" y="122" text-anchor="middle">Ngoài kịch bản → dừng, chờ người xử lý</text>
+              <g class="veh"><rect class="body" x="-16" y="-11" width="32" height="20" rx="5"/><rect class="win" x="-11" y="-6" width="7" height="6" rx="1"/><rect class="win" x="0" y="-6" width="7" height="6" rx="1"/>
+                <animateMotion begin="indefinite" dur="4.5s" repeatCount="indefinite" path="M45 60H355"/></g>
+            </svg>
+            <ul><li>Con người vẽ sẵn từng bước</li><li>Ổn định: lần nào cũng làm giống nhau</li><li>Hợp với việc lặp lại, quy tắc rõ</li></ul>
+          </div>
+          <div class="pn">
+            <div class="ph">Agent <small>· taxi</small></div>
+            <svg class="map" viewBox="0 0 400 130">
+              <path class="street" d="M20 20H380M20 65H380M20 110H380M20 20V110M120 20V110M220 20V110M300 20V110M380 20V110"/>
+              <path class="flag" d="M372 8v24M372 8h16l-5 5 5 5h-16"/>
+              <path class="trail" d="M20 110V65H220V20H380"/><text x="20" y="127">Bắt đầu</text><text x="380" y="127" text-anchor="end">Đích</text>
+              <rect class="block" x="212" y="52" width="16" height="26" rx="3"/>
+              <text class="warn" x="160" y="10" text-anchor="middle">Tắc đường → tự tìm đường khác</text>
+              <g class="veh"><rect class="body" x="-14" y="-9" width="28" height="18" rx="5"/><rect class="roof" x="-5" y="-13" width="10" height="5" rx="1.5"/><rect class="win" x="-9" y="-5" width="18" height="5" rx="1"/>
+                <animateMotion begin="indefinite" dur="4.5s" repeatCount="indefinite" path="M20 110V65H220V20H380"/></g>
+            </svg>
+            <ul><li>Bạn chỉ đặt đích, AI tự lập kế hoạch</li><li>Tự tránh chỗ tắc, nhưng mỗi lần một đường</li><li>Hợp với việc nhiều bước, mỗi lần một khác</li></ul>
+          </div>
+        </div>
+        <div class="row-end">
+          <button class="toggle" type="button">Gặp sự cố trên đường</button>
+          <p class="key">Con người vẽ đường → <b>workflow</b>. Con người chỉ đặt đích → <b>agent</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+const LV = ["0", "Thấp", "Vừa", "Cao"];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ROUTES = {
+  train: { ok: "M45 60H355", bad: "M45 60H180" },
+  taxi:  { ok: "M20 110V65H220V20H380", bad: "M20 110H300V20H380" },
+};
+const logoFor = t => t === "tC" ? "../assets/logo-ltl-trang.png" : "../assets/logo-ltl.png";
+
+function formula(slide) {
+  const cards = [...slide.querySelectorAll(".fx")];
+  const render = () => {
+    const vals = cards.map(c => +c.dataset.v);
+    const pct = Math.round(vals.reduce((p, v) => p * v / 3, 1) * 100);
+    cards.forEach(c => {
+      c.classList.toggle("zero", c.dataset.v === "0");
+      c.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("on", i === +c.dataset.v); b.setAttribute("aria-pressed", i === +c.dataset.v); });
+    });
+    slide.querySelector(".num").textContent = pct + "%";
+    slide.querySelector(".bar i").style.width = pct + "%";
+    slide.querySelector(".msg").textContent =
+      vals.includes(0) ? "Một yếu tố bằng 0 thì kết quả bằng 0." :
+      pct === 100 ? "Đủ cả bốn yếu tố: kết quả tốt nhất." :
+      vals[0] === 3 && pct < 25 ? "Mô hình giỏi nhất mà giao việc mơ hồ, thiếu tài liệu thì kết quả vẫn kém." :
+      "Yếu khâu nào, kết quả bị kéo xuống theo khâu đó.";
+  };
+  cards.forEach(c => {
+    const name = c.querySelector("b").textContent;
+    c.querySelector(".lv").innerHTML = LV.map((l, i) => `<button type="button" aria-label="${name}: ${l}">${l}</button>`).join("");
+    c.querySelectorAll("button").forEach((b, i) => b.onclick = () => { c.dataset.v = i; render(); });
+  });
+  render();
+}
+
+function route(slide) {
+  const [train, taxi] = slide.querySelectorAll("animateMotion");
+  const btn = slide.querySelector(".toggle");
+  const play = bad => {
+    slide.classList.toggle("incident", bad);
+    btn.textContent = bad ? "Đường thông trở lại" : "Gặp sự cố trên đường";
+    train.setAttribute("path", bad ? ROUTES.train.bad : ROUTES.train.ok);
+    taxi.setAttribute("path", bad ? ROUTES.taxi.bad : ROUTES.taxi.ok);
+    slide.querySelector(".trail").setAttribute("d", bad ? ROUTES.taxi.bad : ROUTES.taxi.ok);
+    // tàu dừng hẳn tại chỗ tắc; taxi vẫn chạy vòng
+    train.setAttribute("repeatCount", bad ? "1" : "indefinite");
+    train.setAttribute("fill", bad ? "freeze" : "remove");
+    [train, taxi].forEach(a => { if (reduced) { a.setAttribute("dur", "0.01s"); a.setAttribute("fill", "freeze"); a.setAttribute("repeatCount", "1"); } a.beginElement(); });
+  };
+  btn.onclick = () => play(!slide.classList.contains("incident"));
+  play(false);
+}
+
+document.querySelectorAll(".slides").forEach(box => {
+  const t = box.dataset.theme;
+  box.append(...document.getElementById("deck").content.firstElementChild.cloneNode(true).children);
+  box.querySelectorAll(".slide").forEach(s => {
+    s.classList.add(t);
+    s.insertAdjacentHTML("beforeend", `<img class="logo" src="${logoFor(t)}" alt="Learn to Leap">`);
+    s.classList.contains("s-formula") ? formula(s) : route(s);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+# Visual guide – Training AI cơ bản LtL
+
+_Chốt hướng: 09/12/2026 · **Trang cuộn kể chuyện có mascot** · mỗi module là một trang HTML cuộn dọc, tương tác, không có tài liệu phát tay_
+
+Hướng slide deck (B · Gradient LtL) đã bị loại; các file cũ để lưu trong `deck/` và `phuong-an/`.
+Hướng hiện tại lấy cảm hứng từ ba mẫu người dùng gửi:
+- Chân trang Google Labs: hình phẳng, nhãn dán viên thuốc xoay nghiêng, chữ thương hiệu đen khổng lồ.
+- Poster ID Studio: giấy kẻ ô, chữ in hoa đen có mascot chèn giữa chữ, chữ sáp màu.
+- Khối gradient sần có mắt viên thuốc phát sáng.
+
+Màu và font vẫn lấy từ bộ nhận diện LtL: tím `#6C43B1`, hồng `#F07A95`, font Montserrat.
+
+## Các file
+
+| File | Dùng để |
+|---|---|
+| `cuon/index.html` | Trang khoá học: dẫn tới M1–M5. |
+| `cuon/m1-ban-chat-ai.html`, `m2-cac-loai-ai.html`, `m3-cong-cu-ai.html`, `m4-dung-ai-hieu-qua.html` (gộp M4 và M4-2 skill), `m5-vibe-coding.html` | Mỗi module một trang. **M1 là trang mẫu**: copy cấu trúc của nó. |
+| `cuon/ltl-cuon.css` | Màu, chữ, lưới, mọi khối dùng chung. Mọi trang dùng chung, **không sửa riêng cho một trang**. |
+| `cuon/ltl-cuon.js` | Vẽ mascot, các bộ lọc SVG, hiện dần khi cuộn, chữ hiện theo cuộn, thẻ chọn, thẻ lật, thanh tiến trình. |
+| `assets/logo-ltl*.png` | Logo (màu, trắng, rút gọn). |
+
+Phần riêng của một trang (một sơ đồ, một trò tương tác) viết trong `<style>` và `<script>` ngay trong file trang đó.
+
+---
+
+## 1. Ba quy tắc bố cục (người dùng đã phàn nàn về đúng những lỗi này)
+
+1. **Không chồng chữ.** Chữ không bao giờ nằm đè lên mascot, nhãn dán hay chữ khác. Nhãn dán, lời thoại, mascot đi trong dòng (flex/grid), không đặt `position:absolute` lên vùng có chữ. Chỉ khối trang trí không có chữ (cụm hình chân trang) mới được xếp chồng.
+2. **Không để trống.** Mỗi màn hình có một thứ chính và nội dung của nó. Khoảng cách giữa các phần là `--khoang` (56–104px), không dùng khoảng trống lớn hơn. Không có cảnh ghim (sticky) kéo dài nhiều màn hình.
+3. **Ngắn và có hình.** Mỗi phần một ý, tối đa 2–3 câu chữ thường. Ý nào minh hoạ được thì vẽ ra (mascot, truyện tranh nhiều khung, poster, khung chat, sơ đồ), đừng viết thành đoạn văn. Một trang module khoảng 10–14 phần.
+
+## 2. Màu
+
+| Biến | Hex | Dùng cho |
+|---|---|---|
+| `--giay` | `#F7F6F2` | Nền giấy, có lưới ô 28px |
+| `--muc` | `#121016` | Chữ, viền 2.5px, nền dải tối |
+| `--muc-2` | `#4A4656` | Chữ phụ (chỉ chú thích) |
+| `--tim` | `#6C43B1` | Màu thương hiệu: thanh tiến trình, nhãn gắn, nút khi rê chuột |
+| `--hong` / `--hong-chu` | `#F07A95` / `#B83A63` | Nhấn; `--hong-chu` cho chữ hồng trên nền giấy |
+| `--vang` `--xanh` `--cam` `--tia` `--chanh` `--la` | `#FFE94D` `#7B93F5` `#F2935C` `#F5BDF2` `#DCEB6E` `#86E39A` | Màu nhãn dán, thẻ, hình khối |
+| Nền dải | `.nen-tia` `.nen-hong` `.nen-vang` `.nen-toi` | Xen kẽ nền giữa các phần để nhịp cuộn rõ |
+
+Chữ trên nền màu luôn là `--muc` (trừ `.nen-toi`, `.the.toi`, `.dan-nhan.den`). Chữ sáp màu (`.chu-sap`) chỉ dùng cho 1–2 từ trong một câu xen giữa.
+
+## 3. Chữ
+
+Một font Montserrat (500–900), một font phụ JetBrains Mono chỉ cho nhãn chương và ví dụ câu lệnh.
+
+| Lớp | Dùng cho |
+|---|---|
+| `.khong-lo` | Tiêu đề mở đầu trang (h1), in hoa, có thể chèn mascot giữa chữ bằng `.chen` |
+| `.tieu-de` | Tiêu đề phần (h2), in hoa, **tối đa 2 dòng** ở mọi khổ màn hình (~30 ký tự) |
+| `.tieu-vua` | Tiêu đề nhỏ (h3) |
+| `.dan` | Câu dẫn 19–23px, tối đa 36 ký tự/dòng |
+| `.ke-chuyen` + `data-chu` | Lời kể hiện dần từng chữ khi cuộn; dùng 1 lần mỗi chương |
+| `.phat-bieu` | Câu chốt lớn, ≤ 6 từ |
+| `.cau-xen` | Câu xen giữa hai chương, ≤ 2 dòng ngắn |
+| `.chuong` | Nhãn chương: `<p class="chuong"><b>Chương 2</b> Tên ngắn</p>` |
+| `mark` | Gạch vàng dưới cụm từ quan trọng |
+
+Chữ đọc được không nhỏ hơn 13px. Câu tiếng Việt viết hoa đầu câu (sentence case), trừ tiêu đề in hoa bằng CSS.
+
+## 4. Mascot
+
+Vẽ bằng `ltl-cuon.js`, chỉ cần một thẻ rỗng:
+
+```html
+<div class="ms" data-ms="lip"></div>                         <!-- robot Líp đầy đủ -->
+<div class="ms" data-ms="lip" data-dang="dau"></div>         <!-- chỉ đầu (ảnh đại diện, chèn giữa chữ) -->
+<div class="ms" data-ms="lip" data-mood="vui" data-vay></div><!-- vui, vẫy tay -->
+<div class="ms" data-ms="co" data-mau="cam" data-mood="vui"></div> <!-- bạn hình khối -->
+```
+
+- **Líp**: robot mềm, đầu bo tròn màu gradient hồng → tím có hạt nhiễu, màn hình mặt tím than, mắt viên thuốc trắng phát sáng, ăng-ten đèn hồng. Líp là AI trong mọi module: Líp làm việc, Líp nói, Líp lo lắng khi thiếu thông tin.
+- `data-mood`: (trống) bình thường · `vui` · `lo` · `ngu` (nhắm mắt) · `ngac` (ngạc nhiên).
+- `data-mau` đổi màu robot hoặc hình khối: `xanh vang cam la tia hong chanh tim` hoặc mã hex.
+- **Bạn hình khối** (`data-ms`): `banh` (bánh răng cưa), `vuong`, `co` (cỏ bốn lá), `hoa`, `tron`. Dùng làm nhân vật phụ, minh hoạ khái niệm (mỗi khái niệm một hình một màu), hoặc đánh dấu ý mang về. Trong M1, 4 tên `mo-hinh`, `ngu-canh`, `giao-viec`, `kiem-duyet` là 4 yếu tố của công thức.
+- Kích thước bằng `--co` (mặc định 180px). Thêm `.troi` để lơ lửng.
+- `data-hinh="banh|vuong|co|hoa|tron"` + `data-mau`: hình phẳng không mặt, làm nền cho chữ (`.khoi-chu`) hoặc trang trí chân trang.
+
+## 5. Khối dựng sẵn (trong `ltl-cuon.css`)
+
+| Khối | Dùng khi |
+|---|---|
+| `.hai` (`.trai-rong`, `.phai-rong`, `.dau`), `.ba`, `.bon`, `.cot` | Lưới 2/3/4 cột, tự về 1 cột trên điện thoại |
+| `.dan-nhan` (+ màu) trong `.dong-nhan` | Nhãn dán viên thuốc xoay nghiêng; liệt kê ý ngắn |
+| `.noi` + `.loi` | Mascot nói một câu (lời thoại đặt cạnh, không đè) |
+| `.khung-chat` + `.tin` (`.toi`) + `.bong` + `.nhan-gan` | Khung trò chuyện người – AI; `.nhan-gan` đánh dấu từng phần của câu lệnh |
+| `.truoc-sau` (`.sau`) | So sánh trước / sau |
+| `.truyen` + `.tranh` (`.ve`, `p > b`) + `.giay-to` (`.mo`) + `.ban-nho` | Truyện tranh 2–4 khung có mascot và giấy tờ |
+| `.bac` (`--so`, `--h`, `--c`) | Bậc thang tăng dần (cấp độ, mức tự chủ) |
+| `[data-tab]` + `.tab-nut button[data-chon]` + `[data-o]` | Thẻ chọn: bấm để xem từng loại |
+| `.luoi-lat` + `.lat` | Thẻ lật hiểu lầm → sự thật |
+| `.tach` | Hai phía Bạn / Líp |
+| `.the` (+ màu, `.dac` bỏ viền) | Thẻ nội dung |
+| `.khoi-chu` + `data-hinh` | Chữ nằm trong hình phẳng |
+| `.minh-hoa` | Khung trắng viền đen cho một hình vẽ tự làm |
+| `.xen` + `.cau-xen` | Câu xen giữa chương |
+| `.y-chinh` | Danh sách ý mang về, mỗi ý một mascot |
+| `.dau-trang`, `.chan` | Đầu trang, chân trang (copy nguyên từ M1, đổi tên module và liên kết) |
+
+Hiện dần khi cuộn: thêm `data-hien` vào khối (tối đa ~6 khối mỗi phần).
+
+Lưu ý khi viết phần riêng của trang:
+- **Tên lớp đã dùng chung, không đặt trùng:** `hong vang tia xanh chanh cam la den trang vien toi dac nho mono chot`. Ví dụ đặt `.cam` cho một sơ đồ sẽ làm hỏng mọi nhãn dán màu cam.
+- `[hidden]` luôn ẩn, kể cả khối có `display` riêng. Thẻ chọn tự gắn `role="tabpanel"`, `aria-controls` và hỗ trợ phím mũi tên.
+
+## 6. Ví dụ dùng trong bài
+
+- Ví dụ chung, ai cũng làm: **soạn văn bản** (thông báo, kế hoạch, báo cáo), **thiết kế** (poster, slide), tóm tắt tài liệu, phân tích bảng số.
+- Không dùng ví dụ gửi email cho hiệu trưởng hay tình huống quá riêng của một bộ phận.
+- Ví dụ xuyên suốt M1: làm poster cho buổi chia sẻ nội bộ “AI cho dân văn phòng”. Các module sau có thể nhắc lại.
+- Không bịa số liệu, khách hàng hay trích dẫn. Tên công cụ thật (Claude, ChatGPT, Gemini, Canva…) dùng đúng như nội dung đào tạo.
+
+## 7. Cấu trúc một trang module
+
+1. Đầu trang (`.dau-trang`): logo dẫn về `index.html`, 3–4 liên kết chương, nhãn “Mx · Tên”.
+2. Mở đầu (`.mo-dau`): h1 `.khong-lo` có mascot chèn giữa chữ, 1 câu tóm, nút “Bắt đầu”, Líp lớn + 1 lời thoại.
+3. 8–12 phần nội dung, xen nền giấy và nền dải màu, mỗi phần một hình minh hoạ chính.
+4. Ít nhất **một thứ để bấm** gắn với ý chính của module (M1: công thức kết quả).
+5. Hiểu lầm (thẻ lật) nếu nội dung có.
+6. Ý mang về (`.y-chinh`).
+7. Chân trang (`.chan`): nhãn dán, cụm hình, nút sang module sau, danh sách module (`aria-current="page"` ở trang hiện tại), chữ “Learn to Leap” khổng lồ.
+
+## 8. Kiểm tra trước khi giao
+
+```bash
+node C:/Users/HP/.claude/skills/design-taste-frontend/scripts/inspect.mjs http://127.0.0.1:8765/cuon/<trang>.html --out <thư-mục-tạm> --allow eyebrow,mono,shadow,few-pictures,numbering,hairline,text-shadow
+```
+
+Mở ảnh chụp ở 1440 / 768 / 390px, sửa đến khi không còn chồng chữ, tiêu đề quá 2 dòng, chữ dưới 13px.
+Các cảnh báo đã chấp nhận, kèm lý do:
+- `palette-cream`: nền giấy theo mẫu người dùng gửi.
+- `palette-purple`: tím `#6C43B1` là màu thương hiệu LtL.
+- `no-footage`: không có video thật phù hợp.
+- `dashed`: giấy tờ “chưa đặt lên bàn”.
+- `card-rows`: chấp nhận ở mức vừa phải.
+
+`impeccable detect <file>` báo `cramped-padding` cho các dải nền màu là báo nhầm: `.khung` đã có lề hai bên.
+Tôn trọng `prefers-reduced-motion`: mọi chuyển động trong `ltl-cuon.css` đã tắt sẵn, phần riêng của trang cũng phải tắt.

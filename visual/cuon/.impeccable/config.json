@@ -1,0 +1,176 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-09T08:21:14.660Z",
+        "reason": "Claude: Montserrat is the LtL brand typeface, extracted from the brand kit Sale Kit PDFs"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m1-ban-chat-ai.html"
+        ],
+        "createdAt": "2026-12-09T08:49:00.483Z",
+        "reason": "Claude verified in 1440/768/390 screenshots: flagged colour bands inset content via .khung margins and .the uses clamp() padding (20-32px); static check misreads both"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T08:49:01.029Z",
+        "reason": "Claude verified in 1440/768/390 screenshots: flagged colour bands inset content via .khung margins and .the uses clamp() padding (20-32px); static check misreads both"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T08:49:01.542Z",
+        "reason": "Claude: headings use clamp() sizes (h1 48-128px, h2 34-72px); static check reads them as 17px"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T08:49:02.006Z",
+        "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m1-ban-chat-ai.html"
+        ],
+        "createdAt": "2026-12-09T08:49:10.412Z",
+        "reason": "Claude: headings use clamp() sizes (h1 48-128px, h2 34-72px); static check reads them as 17px"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m1-ban-chat-ai.html"
+        ],
+        "createdAt": "2026-12-09T08:49:10.835Z",
+        "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m2-cac-loai-ai.html"
+        ],
+        "createdAt": "2026-12-09T09:22:05.467Z",
+        "reason": "Claude checked inspector screenshots at 1440/768/390: colour bands inset content via .khung margins; cards use clamp() padding 16-32px; static check misreads both"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m2-cac-loai-ai.html"
+        ],
+        "createdAt": "2026-12-09T09:22:07.032Z",
+        "reason": "Claude: headings use clamp() sizes (h1 48-128px, h2 34-72px); static check reads them as 17px"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m2-cac-loai-ai.html"
+        ],
+        "createdAt": "2026-12-09T09:22:08.274Z",
+        "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m3-cong-cu-ai.html"
+        ],
+        "createdAt": "2026-12-09T09:22:09.806Z",
+        "reason": "Claude checked inspector screenshots at 1440/768/390: colour bands inset content via .khung margins; cards use clamp() padding 16-32px; static check misreads both"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m3-cong-cu-ai.html"
+        ],
+        "createdAt": "2026-12-09T09:22:11.128Z",
+        "reason": "Claude: headings use clamp() sizes (h1 48-128px, h2 34-72px); static check reads them as 17px"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m3-cong-cu-ai.html"
+        ],
+        "createdAt": "2026-12-09T09:22:12.810Z",
+        "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m5-vibe-coding.html"
+        ],
+        "createdAt": "2026-12-09T09:22:15.633Z",
+        "reason": "Claude checked inspector screenshots at 1440/768/390: colour bands inset content via .khung margins; cards use clamp() padding 16-32px; static check misreads both"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m5-vibe-coding.html"
+        ],
+        "createdAt": "2026-12-09T09:22:16.211Z",
+        "reason": "Claude: headings use clamp() sizes (h1 48-128px, h2 34-72px); static check reads them as 17px"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m5-vibe-coding.html"
+        ],
+        "createdAt": "2026-12-09T09:22:16.719Z",
+        "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m4-dung-ai-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T09:23:05.774Z",
+        "reason": "Claude checked inspector screenshots at 1440/768/390: colour bands inset content via .khung margins; cards use clamp() padding 16-32px; static check misreads both"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m4-dung-ai-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T09:23:06.906Z",
+        "reason": "Claude: headings use clamp() sizes (h1 48-128px, h2 34-72px); static check reads them as 17px"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m4-dung-ai-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-09T09:23:07.916Z",
+        "reason": "Grid-paper background comes from the ID Studio poster inspiration the user supplied for this course"
+      }
+    ]
+  }
+}

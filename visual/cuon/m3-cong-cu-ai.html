@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3 · Công cụ AI · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của M3 ===== */
+.bieu { width: 76px; height: 76px; flex: none; overflow: visible; }
+
+/* Líp cầm đồ nghề: món đồ đặt lên bàn tay phải (chỉ trang trí, không có chữ) */
+.cam { position: relative; width: var(--co, 220px); flex: none; }
+.cam .ms { --co: 100%; }
+.cam .do { position: absolute; left: 59%; top: 59%; width: 43%; height: auto; rotate: -10deg; overflow: visible; }
+.do-nghe { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; }
+.do-nghe svg { width: clamp(46px, 4.4vw, 66px); height: auto; overflow: visible; }
+
+/* truyện: giỏi việc này chưa chắc giỏi việc kia */
+.tranh .cam { --co: 150px; }
+
+/* phiếu soi công cụ */
+.phieu { position: relative; background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 40px clamp(20px, 2.6vw, 34px) clamp(16px, 2vw, 24px); margin-top: 18px; }
+.phieu::before { content: ""; position: absolute; top: -18px; left: 50%; translate: -50% 0; width: 120px; height: 34px; border-radius: 12px; background: var(--muc); }
+.phieu .ten-phieu { font: 500 13px var(--mono); color: var(--muc-2); margin: 0 0 6px; }
+.tieu-chi { list-style: none; margin: 0; padding: 0; counter-reset: tc; }
+.tieu-chi li { counter-increment: tc; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 9px 0; }
+.tieu-chi li::before { content: counter(tc); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--c); display: grid; place-items: center; font: 900 18px var(--font); }
+.tieu-chi b { font: 800 18px/1.3 var(--font); }
+.tieu-chi span { font-size: 16px; line-height: 1.4; color: var(--muc-2); }
+
+/* bản đồ công cụ */
+.ban-do { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; grid-auto-flow: dense; }
+.nhom { background: var(--nen, #fff); border: 2.5px solid var(--muc); border-radius: 28px; padding: 20px 22px 22px; display: grid; gap: 12px; align-content: start; }
+.nhom.rong { grid-column: span 2; grid-template-columns: auto 1fr; align-items: center; column-gap: clamp(16px, 2.4vw, 32px); }
+.nhom.rong .ms { --co: clamp(110px, 10vw, 150px); }
+.nhom.doi { grid-column: span 2; }
+.dau-nhom { display: flex; align-items: center; gap: 14px; }
+.nhom h3 { font: 800 clamp(18px, 1.5vw, 21px)/1.25 var(--font); letter-spacing: -.01em; margin: 0; }
+.nhom.rong h3 { font: 900 clamp(26px, 2.6vw, 38px)/1 var(--font); text-transform: uppercase; letter-spacing: -.03em; }
+.nhom p { margin: 0; font-size: 16px; line-height: 1.4; }
+.nhom .nhan-dong { font: 500 13px var(--mono); margin-top: 2px; }
+.ten { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.ten li { font: 700 14px/1.2 var(--font); background: #fff; border-radius: 99px; padding: 6px 12px; box-shadow: inset 0 0 0 2px var(--muc); }
+
+/* bốn trợ lý */
+/* đứng thành hàng trên nền dải, không đóng khung */
+.tro-ly .the { padding: 0; }
+.tro-ly .ms { --co: 110px; }
+.tro-ly .mono { margin-top: -8px; color: var(--muc-2); }
+.tro-ly .dan-nhan { justify-self: start; font-size: 15px; padding: 8px 16px; }
+
+/* thử chọn đồ nghề */
+.chon-do { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: clamp(16px, 2vw, 28px); }
+.chon-do .tab-nut { grid-area: 1 / 1; flex-direction: column; align-items: stretch; margin: 0; }
+.chon-do .tab-nut button { text-align: left; }
+.chon-do .o-do { grid-area: 1 / 2; }
+.o-do { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; background: #fff; border: 2.5px solid var(--muc); border-radius: 34px; padding: clamp(20px, 3vw, 40px); }
+.o-do[hidden] { display: none; }
+.o-do .cam { --co: clamp(170px, 21vw, 300px); margin-right: 4%; }
+.ket { display: grid; gap: 14px; align-content: start; }
+.ket .nhom-la { font: 500 13px var(--mono); color: var(--muc-2); margin: 0; }
+.ket h3 { font: 900 clamp(26px, 2.8vw, 40px)/1.02 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+.ket p { margin: 0; max-width: 48ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .o-do:not([hidden]) .do { animation: dua-do .55s var(--ease) both; }
+  .o-do:not([hidden]) .ket { animation: hien-ket .45s var(--ease) both; }
+}
+@keyframes dua-do { from { opacity: 0; translate: 0 -34px; rotate: 24deg; } }
+@keyframes hien-ket { from { opacity: 0; translate: 0 12px; } }
+
+/* tài khoản công ty */
+.tk-nhan { justify-self: start; font: 500 13px var(--mono); background: var(--muc); color: var(--giay); border-radius: 99px; padding: 4px 12px; margin: 0; }
+.tep { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--muc); border-radius: 12px; padding: 5px 12px 5px 6px; font: 700 15px var(--font); }
+.tep svg { width: 26px; height: 26px; overflow: visible; }
+.truoc-sau ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; }
+.truoc-sau .mono { margin: 0; }
+
+/* hộp đồ nghề Claude */
+.hop { position: relative; background: var(--muc); border-radius: 34px; padding: clamp(14px, 1.6vw, 20px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
+.hop::before { content: ""; position: absolute; left: 50%; top: -32px; translate: -50% 0; width: 150px; height: 46px; border: 10px solid var(--muc); border-bottom: 0; border-radius: 26px 26px 0 0; }
+.ngan { background: var(--c); border-radius: 22px; padding: 16px 18px 18px; display: grid; gap: 10px; align-content: start; }
+.ngan h3 { font: 900 16px/1.2 var(--font); text-transform: uppercase; letter-spacing: -.005em; margin: 0; }
+.ngan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ngan li { background: #fff; border-radius: 14px; padding: 8px 12px; font-size: 15px; line-height: 1.35; }
+.ngan li b { display: block; font-size: 16px; font-weight: 800; }
+
+/* khi nào dùng công cụ khác */
+.re { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(22px, 2.6vw, 34px); }
+.re li { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 14px; align-items: center; }
+.re .dan-nhan { white-space: nowrap; }
+.re .can { font: 700 clamp(18px, 1.6vw, 21px)/1.35 var(--font); }
+.re .mui { width: 44px; height: auto; color: var(--hong); }
+.re .dung { display: grid; gap: 8px; justify-items: start; }
+
+/* ô thứ sáu của lưới thẻ lật */
+.luoi-lat > .noi { justify-content: center; }
+.y-chinh li { text-wrap: pretty; }
+
+@media (max-width: 1000px) {
+  .chon-do { grid-template-columns: 1fr; }
+  .chon-do .tab-nut { grid-area: auto; flex-direction: row; }
+  .chon-do .tab-nut button { text-align: center; }
+  .chon-do .o-do { grid-area: auto; }
+  .ban-do { grid-template-columns: 1fr 1fr; }
+  .nhom.rong, .nhom.doi { grid-column: span 2; }
+}
+@media (max-width: 820px) {
+  .phieu { margin-top: 26px; }
+}
+@media (max-width: 620px) {
+  .ban-do { grid-template-columns: 1fr; }
+  .nhom.rong, .nhom.doi { grid-column: auto; }
+  .nhom.rong { grid-template-columns: 1fr; }
+  .o-do { grid-template-columns: 1fr; justify-items: center; }
+  .o-do .cam { margin-right: 10%; }
+  .ket { justify-self: stretch; }
+  .hop { grid-template-columns: 1fr; }
+  .re li { grid-template-columns: 1fr; gap: 10px; }
+  .re .mui { rotate: 90deg; width: 30px; }
+  .chon-do .tab-nut button { font-size: 15px; padding: 6px 14px; }
+}
+@media (max-width: 480px) {
+  /* trên điện thoại: đầu robot nằm cạnh tên để cột ngắn lại */
+  .tro-ly .the { grid-template-columns: 76px 1fr; column-gap: 14px; row-gap: 8px; }
+  .tro-ly .ms { --co: 76px; grid-row: span 2; align-self: center; }
+  .tro-ly h3 { align-self: end; }
+  .tro-ly .mono { margin: 0; align-self: start; }
+  .tro-ly .the > p:not(.mono), .tro-ly .dan-nhan { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<!-- đồ nghề vẽ sẵn, dùng lại bằng <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="do-but" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="6" width="36" height="48" rx="5" fill="#fff"/><path d="M16 18h20M16 26h20M16 34h12" fill="none"/><g transform="rotate(35 46 38)"><rect x="41" y="12" width="11" height="34" rx="3" fill="#FFE94D"/><path d="M41 46l5.5 10 5.5-10z" fill="#F07A95"/></g></g></symbol>
+  <symbol id="do-kinh" viewBox="0 0 64 64"><path d="M40 40l16 16" stroke="#121016" stroke-width="10" stroke-linecap="round"/><circle cx="27" cy="27" r="19" fill="#B7C4FA" stroke="#121016" stroke-width="3"/><path d="M17 24a11 11 0 0 1 8-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="do-so" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="5" width="40" height="54" rx="6" fill="#86E39A"/><rect x="24" y="15" width="22" height="11" rx="3" fill="#fff"/><path d="M8 15h11M8 26h11M8 37h11M8 48h11" fill="none" stroke-width="4"/></g></symbol>
+  <symbol id="do-co" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><path d="M32 6C17 6 5 17 5 31s11 26 26 26c5 0 7-4 5-7s0-8 5-8h8c9 0 15-5 15-13C64 16 49 6 32 6z" fill="#F5BDF2"/><circle cx="19" cy="28" r="5" fill="#F07A95" stroke-width="2.5"/><circle cx="30" cy="17" r="5" fill="#FFE94D" stroke-width="2.5"/><circle cx="44" cy="19" r="5" fill="#7B93F5" stroke-width="2.5"/><circle cx="18" cy="42" r="5" fill="#86E39A" stroke-width="2.5"/></g></symbol>
+  <symbol id="do-slide" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 42v9M21 59l11-8 11 8" fill="none"/><rect x="5" y="6" width="54" height="36" rx="5" fill="#fff"/><rect x="14" y="24" width="8" height="11" fill="#7B93F5"/><rect x="28" y="15" width="8" height="20" fill="#F07A95"/><rect x="42" y="20" width="8" height="15" fill="#FFE94D"/></g></symbol>
+  <symbol id="do-anh" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="46" rx="6" fill="#B7C4FA"/><path d="M5 47l18-17 12 12 9-8 15 14v1a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#86E39A"/><path d="M5 47l18-17 12 12 9-8 15 14" fill="none" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><circle cx="44" cy="22" r="6" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="5" y="9" width="54" height="46" rx="6" fill="none" stroke="#121016" stroke-width="3"/></symbol>
+  <symbol id="do-phim" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><rect x="5" y="25" width="54" height="34" rx="5" fill="#F2935C"/><g transform="rotate(-14 7 25)"><rect x="5" y="13" width="54" height="11" rx="3" fill="#fff"/><path d="M17 13l-6 11M29 13l-6 11M41 13l-6 11M53 13l-6 11" fill="none"/></g><path d="M26 34v16l13-8z" fill="#fff"/></g></symbol>
+  <symbol id="do-mic" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 30a18 18 0 0 0 36 0M32 48v8M21 58h22" fill="none"/><rect x="22" y="4" width="20" height="35" rx="10" fill="#F07A95"/><path d="M27 15h10M27 22h10" stroke="#fff"/></g></symbol>
+  <symbol id="do-ma" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="7" fill="#24183D" stroke="#121016" stroke-width="3"/><circle cx="13" cy="17" r="3" fill="#F07A95"/><circle cx="22" cy="17" r="3" fill="#FFE94D"/><circle cx="31" cy="17" r="3" fill="#86E39A"/><path d="M22 30l-8 8 8 8M42 30l8 8-8 8M35 27l-6 22" fill="none" stroke="#DCEB6E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="do-banh-rang" viewBox="0 0 64 64"><g fill="#DCEB6E" stroke="#121016" stroke-width="3" stroke-linejoin="round"><rect x="27" y="3" width="10" height="14" rx="2"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(45 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(90 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(135 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(180 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(225 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(270 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(315 32 32)"/><circle cx="32" cy="32" r="19"/></g><circle cx="32" cy="32" r="7" fill="#fff" stroke="#121016" stroke-width="3"/></symbol>
+  <symbol id="do-bang" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><rect x="5" y="8" width="54" height="48" rx="6" fill="#fff"/><path d="M5 14a6 6 0 0 1 6-6h42a6 6 0 0 1 6 6v7H5z" fill="#7B93F5"/><path d="M5 33h54M5 45h54M23 21v35M41 21v35" fill="none"/></g></symbol>
+  <symbol id="do-tep" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="4" width="34" height="44" rx="5" fill="#F5BDF2" transform="rotate(9 37 26)"/><rect x="10" y="12" width="34" height="46" rx="5" fill="#fff"/><path d="M17 42h16" stroke="#FFE94D" stroke-width="8"/><path d="M18 24h18M18 32h18M18 42h12" fill="none"/></g></symbol>
+</defs></svg>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#tieu-chi">Bảy tiêu chí</a>
+      <a href="#ban-do">Bản đồ</a>
+      <a href="#chon">Thử chọn</a>
+      <a href="#claude">Claude</a>
+    </nav>
+    <span class="phai">M3 · Công cụ AI</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>M3</b> Đào tạo AI cơ bản</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Việc nà<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span><br>dùng gì?</span><span class="an-di">Việc nào dùng gì?</span></h1>
+      <p class="tom">Không có công cụ AI tốt nhất, chỉ có công cụ hợp nhất với việc. Học cách soi một công cụ, xem bản đồ, rồi tự thử chọn.</p>
+      <a class="nut" href="#tot-nhat">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Mỗi việc một món đồ nghề. Cùng xem nên cầm món nào nhé!</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="do-nghe" aria-hidden="true">
+        <svg class="troi" viewBox="0 0 64 64" style="--tre:-1s"><use href="#do-but"/></svg>
+        <svg class="troi" viewBox="0 0 64 64" style="--tre:-2.4s"><use href="#do-co"/></svg>
+        <svg class="troi" viewBox="0 0 64 64" style="--tre:-3.1s"><use href="#do-anh"/></svg>
+        <svg class="troi" viewBox="0 0 64 64" style="--tre:-.5s"><use href="#do-phim"/></svg>
+        <svg class="troi" viewBox="0 0 64 64" style="--tre:-4.2s"><use href="#do-mic"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KHÔNG CÓ CÔNG CỤ TỐT NHẤT -->
+<section class="nen-tia" id="tot-nhat">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Không có công cụ tốt nhất</h2>
+      <p class="dan">Chỉ có công cụ phù hợp nhất với việc cần làm.</p>
+    </div>
+    <div class="truyen">
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:#FFF6B8" aria-hidden="true">
+          <div class="cam"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-but"/></svg></div>
+          <div class="dong-nhan"><span class="giay-to" style="--r:-3deg">Kế hoạch</span><span class="giay-to mo" style="--r:2deg">Ảnh minh hoạ</span></div>
+        </div>
+        <p><b>Giỏi viết</b>…chưa chắc giỏi tạo ảnh.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--hong-nhat)" aria-hidden="true">
+          <div class="cam"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-phim"/></svg></div>
+          <div class="dong-nhan"><span class="giay-to" style="--r:-2deg">Video</span><span class="giay-to mo" style="--r:3deg">Tài liệu dài</span></div>
+        </div>
+        <p><b>Giỏi tạo video</b>…chưa chắc giỏi phân tích tài liệu.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:#DDE4FC" aria-hidden="true">
+          <div class="cam"><div class="ms" data-ms="lip"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-kinh"/></svg></div>
+          <div class="dong-nhan"><span class="giay-to" style="--r:-2deg">Việc này cần gì?</span></div>
+        </div>
+        <p><b>Chọn theo việc</b>Hỏi việc cần gì trước, rồi mới chọn công cụ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XEN -->
+<section class="xen">
+  <div class="khung">
+    <p class="cau-xen" data-hien>Ít mà <span class="chu-sap" aria-hidden="true"><span>t</span><span>i</span><span>n</span><span>h</span></span><span class="an-di">tinh</span>.</p>
+    <p class="dan">Dùng thành thạo một công cụ chính hiệu quả hơn nhiều so với dùng sơ sơ mười công cụ.</p>
+  </div>
+</section>
+
+<!-- BẢY TIÊU CHÍ -->
+<section class="nen-vang" id="tieu-chi">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 1</b> Cách đánh giá</p>
+      <h2 class="tieu-de">Bảy tiêu chí</h2>
+      <p class="ke-chuyen" data-chu>Tên và tính năng công cụ đổi liên tục. Cách đánh giá thì dùng được lâu dài.</p>
+      <div class="noi">
+        <div class="cam" style="--co:150px" aria-hidden="true"><div class="ms" data-ms="lip"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-kinh"/></svg></div>
+        <p class="loi"><small>Líp</small>Gặp công cụ nào, cũng soi bằng bảy câu này.</p>
+      </div>
+    </div>
+    <div class="phieu" data-hien>
+      <p class="ten-phieu">Phiếu soi công cụ</p>
+      <ol class="tieu-chi">
+        <li style="--c:var(--xanh)"><b>Năng lực chính</b><span>Mạnh nhất ở việc gì: viết, phân tích, ảnh, video, lập trình, tìm kiếm?</span></li>
+        <li style="--c:var(--tia)"><b>Tiếng Việt</b><span>Viết tiếng Việt tốt đến đâu? Có sai dấu, văn dịch không?</span></li>
+        <li style="--c:var(--la)"><b>Làm việc với tài liệu</b><span>Đọc được file gì, dài bao nhiêu? Có Project, bộ nhớ không?</span></li>
+        <li style="--c:var(--cam)"><b>Kết nối</b><span>Nối được với Google Drive, email, lịch không?</span></li>
+        <li style="--c:var(--chanh)"><b>Mức tự chủ</b><span>Chỉ trò chuyện, hay làm được việc nhiều bước như một agent?</span></li>
+        <li style="--c:var(--hong)"><b>Dữ liệu và quyền riêng tư</b><span>Có bị dùng để huấn luyện mô hình không? Lưu ở đâu, bao lâu?</span></li>
+        <li style="--c:var(--vang)"><b>Chi phí và giới hạn</b><span>Miễn phí, trả theo người hay theo lượng dùng? Giới hạn lượt thế nào?</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- BẢN ĐỒ CÔNG CỤ -->
+<section id="ban-do">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 2</b> Bản đồ công cụ</p>
+      <h2 class="tieu-de">Bản đồ công cụ AI</h2>
+      <p class="dan">Chín nhóm, mỗi nhóm giỏi một kiểu việc.</p>
+    </div>
+    <div class="ban-do">
+      <div class="nhom rong" style="--nen:var(--tia)" data-hien>
+        <div class="ms" data-ms="lip" data-mood="vui" aria-hidden="true"></div>
+        <div class="cot" style="gap:12px">
+          <h3>Trợ lý đa năng</h3>
+          <p>Nhóm dùng nhiều nhất, làm được phần lớn công việc văn phòng.</p>
+          <ul class="ten"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Microsoft Copilot</li></ul>
+        </div>
+      </div>
+      <div class="nhom" style="--nen:var(--vang)" data-hien>
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-kinh"/></svg><h3>Tìm kiếm và nghiên cứu</h3></div>
+        <p>Trả lời kèm nguồn trích dẫn.</p>
+        <ul class="ten"><li>Perplexity</li><li>Deep Research / Research</li></ul>
+      </div>
+      <div class="nhom" style="--nen:var(--xanh)" data-hien>
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-so"/></svg><h3>Hỏi đáp trên tài liệu của mình</h3></div>
+        <p>Trả lời dựa trên tài liệu bạn nạp.</p>
+        <ul class="ten"><li>Gemini Notebook</li><li>Projects</li></ul>
+      </div>
+      <div class="nhom" style="--nen:var(--chanh)" data-hien>
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-co"/></svg><h3>Thiết kế và trình bày</h3></div>
+        <p>Ấn phẩm, slide, ảnh mạng xã hội.</p>
+        <ul class="ten"><li>Canva</li><li>Gamma</li></ul>
+      </div>
+      <div class="nhom doi" style="--nen:var(--hong)" data-hien>
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-anh"/></svg><h3>Hình ảnh</h3></div>
+        <p>Ảnh nghệ thuật, chỉnh ảnh bằng lời.</p>
+        <ul class="ten"><li>Midjourney</li><li>Tạo ảnh trong ChatGPT</li><li>Tạo ảnh trong Gemini</li><li>Adobe Firefly</li></ul>
+      </div>
+      <div class="nhom" style="--nen:var(--la)">
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-phim"/></svg><h3>Video</h3></div>
+        <p>Tạo video từ mô tả, dựng, phụ đề.</p>
+        <ul class="ten"><li>Veo</li><li>Kling</li><li>Runway</li><li>CapCut</li><li>HeyGen</li></ul>
+      </div>
+      <div class="nhom" style="--nen:var(--cam)">
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-mic"/></svg><h3>Giọng nói</h3></div>
+        <p>Giọng đọc, lồng tiếng, chép lời.</p>
+        <ul class="ten"><li>ElevenLabs</li><li>Vbee</li><li>FPT.AI</li><li>Ghi âm, chép lời</li></ul>
+      </div>
+      <div class="nhom doi" style="--nen:#B7C4FA">
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-ma"/></svg><h3>Lập trình và vibe coding</h3></div>
+        <p class="nhan-dong">Người không chuyên lập trình</p>
+        <ul class="ten"><li>Claude Artifacts</li><li>Lovable</li><li>Bolt</li><li>v0</li><li>Replit</li><li>Google AI Studio</li></ul>
+        <p class="nhan-dong">Có chút kỹ thuật trở lên · xem M5</p>
+        <ul class="ten"><li>Claude Code</li><li>Cursor</li><li>OpenAI Codex</li><li>GitHub Copilot</li></ul>
+      </div>
+      <div class="nhom" style="--nen:var(--tia)">
+        <div class="dau-nhom"><svg class="bieu" viewBox="0 0 64 64" aria-hidden="true"><use href="#do-banh-rang"/></svg><h3>Tự động hoá</h3></div>
+        <p>Tự động hoá quy trình. Xem E2.</p>
+        <ul class="ten"><li>Google Apps Script</li><li>Zapier</li><li>Make</li><li>n8n</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BỐN TRỢ LÝ ĐA NĂNG -->
+<section class="nen-hong" id="tro-ly">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Bốn trợ lý đa năng</h2>
+      <p class="dan">Cùng làm được phần lớn việc văn phòng. Khác nhau ở thế mạnh và hệ sinh thái đi kèm.</p>
+    </div>
+    <div class="bon tro-ly">
+      <div class="the dac" style="--nen:transparent" data-hien>
+        <div class="ms" data-ms="lip" data-dang="dau" data-mau="cam" data-mood="vui"></div>
+        <h3>Claude</h3><p class="mono">Anthropic</p>
+        <p>Viết tự nhiên, mạch lạc. Đọc tài liệu dài, làm việc với file Word, Excel, PowerPoint, PDF.</p>
+        <span class="dan-nhan den">Công cụ chính của LtL</span>
+      </div>
+      <div class="the dac" style="--nen:transparent" data-hien>
+        <div class="ms" data-ms="lip" data-dang="dau" data-mau="la"></div>
+        <h3>ChatGPT</h3><p class="mono">OpenAI</p>
+        <p>Đa năng, hệ sinh thái lớn. Tạo ảnh ngay trong khung chat, trò chuyện bằng giọng nói.</p>
+        <span class="dan-nhan vang">Nhiều người dùng nhất</span>
+      </div>
+      <div class="the dac" style="--nen:transparent" data-hien>
+        <div class="ms" data-ms="lip" data-dang="dau" data-mau="xanh"></div>
+        <h3>Gemini</h3><p class="mono">Google</p>
+        <p>Gắn sâu với Gmail, Drive, Docs, Sheets, Meet. Tạo ảnh, tạo video bằng Veo.</p>
+        <span class="dan-nhan tia">Hợp khi làm trên Google Drive</span>
+      </div>
+      <div class="the dac" style="--nen:transparent" data-hien>
+        <div class="ms" data-ms="lip" data-dang="dau" data-mau="vang"></div>
+        <h3>Microsoft Copilot</h3><p class="mono">Microsoft</p>
+        <p>Gắn với Word, Excel, PowerPoint, Outlook, Teams.</p>
+        <span class="dan-nhan chanh">Hợp tổ chức dùng Microsoft 365</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THỬ CHỌN ĐỒ NGHỀ -->
+<section class="nen-vang" id="chon">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 3</b> Thử chọn</p>
+      <h2 class="tieu-de">Thử chọn đồ nghề</h2>
+      <p class="dan">Bấm một việc quen thuộc. Líp cầm lên món đồ hợp nhất.</p>
+    </div>
+    <div class="chon-do" data-tab>
+      <div class="tab-nut" aria-label="Chọn một việc">
+        <button id="t-van-ban" data-chon="van-ban" aria-controls="o-van-ban" aria-selected="true">Soạn thông báo, kế hoạch</button>
+        <button id="t-tom-tat" data-chon="tom-tat" aria-controls="o-tom-tat">Tóm tắt file dài</button>
+        <button id="t-bang-so" data-chon="bang-so" aria-controls="o-bang-so">Phân tích bảng số</button>
+        <button id="t-poster" data-chon="poster" aria-controls="o-poster">Thiết kế poster</button>
+        <button id="t-slide" data-chon="slide" aria-controls="o-slide">Làm slide</button>
+        <button id="t-video" data-chon="video" aria-controls="o-video">Làm video ngắn</button>
+        <button id="t-anh" data-chon="anh" aria-controls="o-anh">Tạo ảnh minh hoạ</button>
+        <button id="t-tra-cuu" data-chon="tra-cuu" aria-controls="o-tra-cuu">Tra cứu thông tin mới</button>
+        <button id="t-bo-tai-lieu" data-chon="bo-tai-lieu" aria-controls="o-bo-tai-lieu">Học nhanh một bộ tài liệu</button>
+        <button id="t-lap-lai" data-chon="lap-lai" aria-controls="o-lap-lai">Việc lặp lại hằng tuần</button>
+      </div>
+
+      <div class="o-do" id="o-van-ban" data-o="van-ban" role="tabpanel" aria-labelledby="t-van-ban">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-but"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Trợ lý đa năng</h3>
+          <div class="dong-nhan"><span class="dan-nhan">Claude</span></div>
+          <p><b>Vì sao:</b> Claude viết tự nhiên, mạch lạc và làm việc được với file Word, PDF. Đây là công cụ chính của LtL.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-tom-tat" data-o="tom-tat" role="tabpanel" aria-labelledby="t-tom-tat">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-tep"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Trợ lý đa năng</h3>
+          <div class="dong-nhan"><span class="dan-nhan">Claude</span></div>
+          <p><b>Vì sao:</b> Claude đọc và phân tích được tài liệu dài. Đính kèm file ngay trong khung chat rồi giao việc.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-bang-so" data-o="bang-so" role="tabpanel" aria-labelledby="t-bang-so">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-bang"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Trợ lý đa năng</h3>
+          <div class="dong-nhan"><span class="dan-nhan">Claude</span><span class="dan-nhan xanh">Microsoft Copilot</span><span class="dan-nhan tia">Gemini</span></div>
+          <p><b>Vì sao:</b> Claude làm việc được với file Excel. Chỉ cần hỗ trợ nhanh ngay trong Excel hay Google Sheets thì dùng Copilot hoặc Gemini tại chỗ.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-poster" data-o="poster" role="tabpanel" aria-labelledby="t-poster">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-co"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Thiết kế và trình bày</h3>
+          <div class="dong-nhan"><span class="dan-nhan chanh">Canva</span></div>
+          <p><b>Vì sao:</b> Brand kit của Canva lưu logo, màu, font công ty, nên ấn phẩm đúng nhận diện. AI hỗ trợ tạo ảnh, viết nội dung, đổi kích thước.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-slide" data-o="slide" role="tabpanel" aria-labelledby="t-slide">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-slide"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Thiết kế và trình bày</h3>
+          <div class="dong-nhan"><span class="dan-nhan cam">Gamma</span><span class="dan-nhan chanh">Canva</span></div>
+          <p><b>Vì sao:</b> Gamma tạo slide từ một đoạn mô tả hoặc văn bản có sẵn và tự dàn trang, hợp để làm nhanh bản nháp. Canva cũng làm slide, có Brand kit giữ đúng nhận diện.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-video" data-o="video" role="tabpanel" aria-labelledby="t-video">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-phim"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Video</h3>
+          <div class="dong-nhan"><span class="dan-nhan">CapCut</span><span class="dan-nhan xanh">Veo</span><span class="dan-nhan vang">Kling</span><span class="dan-nhan tia">Runway</span><span class="dan-nhan cam">HeyGen</span></div>
+          <p><b>Vì sao:</b> CapCut dựng video, có phụ đề tự động. Veo, Kling, Runway tạo video từ mô tả; HeyGen có người dẫn ảo nói theo kịch bản.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-anh" data-o="anh" role="tabpanel" aria-labelledby="t-anh">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-anh"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Hình ảnh</h3>
+          <div class="dong-nhan"><span class="dan-nhan tia">Midjourney</span><span class="dan-nhan">Tạo ảnh trong ChatGPT</span><span class="dan-nhan xanh">Tạo ảnh trong Gemini</span><span class="dan-nhan vang">Adobe Firefly</span></div>
+          <p><b>Vì sao:</b> Claude không tạo ảnh chụp, tranh minh hoạ như công cụ chuyên dụng. Ảnh dùng thương mại: Adobe Firefly chú trọng an toàn bản quyền.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-tra-cuu" data-o="tra-cuu" role="tabpanel" aria-labelledby="t-tra-cuu">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-kinh"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Tìm kiếm và nghiên cứu</h3>
+          <div class="dong-nhan"><span class="dan-nhan xanh">Perplexity</span><span class="dan-nhan">Deep Research / Research</span></div>
+          <p><b>Vì sao:</b> Perplexity đọc các trang rồi viết câu trả lời, luôn kèm nguồn để kiểm tra. Cần báo cáo dài từ nhiều nguồn: dùng Research trong Claude, ChatGPT, Gemini.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-bo-tai-lieu" data-o="bo-tai-lieu" role="tabpanel" aria-labelledby="t-bo-tai-lieu">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-so"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Hỏi đáp trên tài liệu của mình</h3>
+          <div class="dong-nhan"><span class="dan-nhan">Gemini Notebook</span><span class="dan-nhan tia">Projects</span></div>
+          <p><b>Vì sao:</b> Gemini Notebook chỉ trả lời dựa trên tài liệu bạn nạp, có trích dẫn tới đoạn gốc, nên ít bịa hơn; còn tóm tắt được dạng audio. Projects giữ sẵn bộ tài liệu cho mọi cuộc trò chuyện.</p>
+        </div>
+      </div>
+      <div class="o-do" id="o-lap-lai" data-o="lap-lai" role="tabpanel" aria-labelledby="t-lap-lai">
+        <div class="cam" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-banh-rang"/></svg></div>
+        <div class="ket">
+          <p class="nhom-la">Nhóm công cụ</p>
+          <h3>Tự động hoá</h3>
+          <div class="dong-nhan"><span class="dan-nhan">Claude Cowork</span><span class="dan-nhan xanh">Google Apps Script</span><span class="dan-nhan vang">Zapier</span><span class="dan-nhan tia">Make</span><span class="dan-nhan cam">n8n</span></div>
+          <p><b>Vì sao:</b> Claude Cowork tự làm việc nhiều bước và đặt được việc chạy định kỳ theo lịch. Google Apps Script, Zapier, Make, n8n học kỹ ở E2.</p>
+        </div>
+      </div>
+    </div>
+    <p class="dan" style="margin-top:28px;max-width:none">Trước khi dán tài liệu vào bất kỳ công cụ nào: <mark>dữ liệu công ty đi đâu?</mark></p>
+  </div>
+</section>
+
+<!-- BA LOẠI GÓI -->
+<section id="goi">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 4</b> Gói và dữ liệu</p>
+      <h2 class="tieu-de">Ba loại gói</h2>
+      <p class="dan">Khác nhau ở lượt dùng, mô hình, và cách dữ liệu được dùng.</p>
+    </div>
+    <div class="bac">
+      <div style="--c:var(--chanh);--h:0" data-hien><h3>Miễn phí</h3><p>Giới hạn lượt dùng, thường thiếu mô hình mạnh nhất.</p><p><b>Dữ liệu:</b> có thể được dùng để cải thiện mô hình.</p><p class="mono">Tuỳ chính sách và cài đặt</p></div>
+      <div style="--c:var(--xanh);--h:1" data-hien><h3>Cá nhân trả phí</h3><p>Dùng nhiều hơn, có mô hình mạnh và tính năng mới.</p><p><b>Dữ liệu:</b> vẫn theo chính sách cá nhân.</p><p class="mono">Claude Pro, Max, Ultra · ChatGPT Plus, Pro…</p></div>
+      <div style="--c:var(--hong);--h:2" data-hien><div class="ms troi" data-ms="lip" data-mood="vui"></div><h3>Nhóm, doanh nghiệp</h3><p>Quản trị tập trung, chia sẻ Project, skill trong tổ chức.</p><p><b>Dữ liệu:</b> thường không được dùng để huấn luyện mô hình.</p><p class="mono">Team, Business, Enterprise</p></div>
+    </div>
+    <p class="dan" style="margin-top:28px;max-width:52ch">Chính sách khác nhau giữa các hãng và đổi theo thời gian: đọc kỹ điều khoản của gói đang dùng.</p>
+  </div>
+</section>
+
+<!-- TÀI KHOẢN CÔNG TY -->
+<section class="nen-hong" id="tai-khoan">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Dùng tài khoản công ty</h2>
+      <p class="dan">Dữ liệu công ty đi đâu là câu hỏi bắt buộc, trước khi dùng bất kỳ công cụ nào cho công việc.</p>
+    </div>
+    <div class="hai dau">
+      <div class="cot">
+        <div class="khung-chat" data-hien>
+          <p class="tk-nhan">Tài khoản cá nhân · gói miễn phí</p>
+          <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
+            <div class="bong"><small>Bạn</small>
+              <p><span class="tep"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-tep"/></svg>Hồ sơ thầu.pdf</span></p>
+              <p>Tóm tắt giúp mình hồ sơ này.</p>
+            </div>
+          </div>
+          <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="lo"></span></span><p class="bong"><small>Líp</small>Khoan đã! Ở gói miễn phí, tuỳ chính sách và cài đặt, dữ liệu này có thể được dùng để cải thiện mô hình.</p></div>
+        </div>
+        <h3 class="tieu-vua" style="margin:8px 0 0">Chỉ đưa vào tài khoản công ty</h3>
+        <div class="dong-nhan"><span class="dan-nhan hong">Thông tin khách hàng</span><span class="dan-nhan vang">Hồ sơ thầu</span><span class="dan-nhan cam">Dữ liệu học sinh</span></div>
+      </div>
+      <div class="truoc-sau" data-hien>
+        <div>
+          <h3>Tài khoản cá nhân</h3>
+          <p class="mono">Pro, Max… trả cho từng người</p>
+          <ul><li>Dữ liệu theo chính sách cá nhân</li><li>Mỗi người tự kiểm tra cài đặt cho phép huấn luyện</li><li>Project, skill thuộc về từng người</li></ul>
+        </div>
+        <div class="sau">
+          <h3>Tài khoản công ty</h3>
+          <p class="mono">Claude Team, Enterprise</p>
+          <ul><li>Mặc định nội dung không được dùng để huấn luyện</li><li>Người nghỉ việc, Project và skill vẫn ở lại công ty</li><li>Công ty quản lý được ai đang dùng</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAUDE -->
+<section class="nen-tia" id="claude">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 5</b> Công cụ chính</p>
+      <h2 class="tieu-de">Claude: công cụ chính</h2>
+      <p class="ke-chuyen" data-chu>Một công cụ, nhiều ngăn đồ nghề: trò chuyện, làm sản phẩm, nghiên cứu, kết nối và tự làm việc nhiều bước.</p>
+      <div class="noi">
+        <div class="ms" data-ms="lip" data-mood="vui" aria-hidden="true"></div>
+        <p class="loi"><small>Líp</small>Có trên web, máy tính và điện thoại. Một số tính năng chỉ có ở một số nền tảng hoặc gói.</p>
+      </div>
+    </div>
+    <div class="hop" data-hien>
+      <div class="ngan" style="--c:var(--vang)">
+        <h3>Làm việc hằng ngày</h3>
+        <ul>
+          <li><b>Chat</b>Giao việc, đính kèm file, ảnh</li>
+          <li><b>Projects</b>Tài liệu, hướng dẫn chung cho một mảng việc</li>
+          <li><b>Artifacts</b>Sản phẩm hiển thị riêng để xem, dùng, chia sẻ</li>
+        </ul>
+      </div>
+      <div class="ngan" style="--c:var(--tia)">
+        <h3>Đúng chuẩn, nhớ bối cảnh</h3>
+        <ul>
+          <li><b>Skills</b>Làm đúng chuẩn công ty một loại việc (xem M4)</li>
+          <li><b>Bộ nhớ</b>Không phải giải thích lại bối cảnh nhiều lần</li>
+        </ul>
+      </div>
+      <div class="ngan" style="--c:var(--xanh)">
+        <h3>Tìm và kết nối</h3>
+        <ul>
+          <li><b>Research</b>Nghiên cứu sâu nhiều nguồn, có trích dẫn</li>
+          <li><b>Tìm kiếm web</b>Thông tin mới từ internet</li>
+          <li><b>Kết nối</b>Google Drive, Gmail, lịch và ứng dụng khác</li>
+        </ul>
+      </div>
+      <div class="ngan" style="--c:var(--chanh)">
+        <h3>Agent tự làm nhiều bước</h3>
+        <ul>
+          <li><b>Claude Code</b>Lập trình, tự động hoá, xử lý file hàng loạt</li>
+          <li><b>Claude Cowork</b>Việc văn phòng nhiều bước, chạy theo lịch</li>
+          <li><b>Claude in Chrome</b>Việc lặp lại trên các trang web</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BỐN DÒNG MÔ HÌNH -->
+<section id="mo-hinh">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Bốn dòng mô hình</h2>
+      <p class="dan">Cùng là Claude, khác kích cỡ. Việc càng khó, càng cần dòng mạnh.</p>
+    </div>
+    <div class="bac" style="--so:4">
+      <div style="--c:var(--chanh);--h:0" data-hien><div class="ms" data-ms="lip" data-dang="dau" style="--co:56px"></div><h3>Haiku</h3><p>Nhanh và nhẹ, cho việc đơn giản.</p></div>
+      <div style="--c:var(--xanh);--h:1" data-hien><div class="ms" data-ms="lip" data-dang="dau" style="--co:70px"></div><h3>Sonnet</h3><p>Cân bằng năng lực và tốc độ, cho phần lớn việc hằng ngày.</p></div>
+      <div style="--c:var(--tia);--h:2" data-hien><div class="ms" data-ms="lip" data-dang="dau" style="--co:84px"></div><h3>Opus</h3><p>Rất mạnh, cho việc phức tạp: phân tích sâu, lập trình, việc agent.</p></div>
+      <div style="--c:var(--hong);--h:3" data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui" style="--co:100px"></div><h3>Fable</h3><p>Mạnh nhất, cho suy luận khó và việc agent kéo dài.</p><p class="mono">Không có ở gói miễn phí; một số gói phải trả thêm</p></div>
+    </div>
+    <p class="dan" style="margin-top:28px;max-width:52ch">Số phiên bản (ví dụ Opus 5.5) đổi theo từng đợt phát hành. Tên dòng mô hình thì ổn định hơn.</p>
+  </div>
+</section>
+
+<!-- KHI NÀO DÙNG CÔNG CỤ KHÁC -->
+<section class="nen-toi" id="khi-nao">
+  <div class="khung hai">
+    <div class="cot">
+      <h2 class="tieu-de">Khi nào dùng công cụ khác</h2>
+      <p class="dan">Claude làm phần lớn việc. Khi Claude không có năng lực tương ứng, đổi đồ nghề.</p>
+      <div class="cam" style="--co:190px" aria-hidden="true"><div class="ms" data-ms="lip" data-mood="vui"></div><svg class="do" viewBox="0 0 64 64"><use href="#do-co"/></svg></div>
+    </div>
+    <ul class="re">
+      <li><span class="can">Tạo ảnh, video, giọng nói</span><svg class="mui" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dung"><span class="dan-nhan cam">Công cụ chuyên dụng</span><span class="nho">Xem bản đồ ở chương 2</span></span></li>
+      <li><span class="can">Thiết kế ấn phẩm theo bộ nhận diện</span><svg class="mui" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dung"><span class="dan-nhan vang">Canva</span></span></li>
+      <li><span class="can">Hỗ trợ nhanh ngay trong Google Docs</span><svg class="mui" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dung"><span class="dan-nhan xanh">Gemini</span></span></li>
+      <li><span class="can">Học nhanh một bộ tài liệu, nghe tóm tắt dạng audio</span><svg class="mui" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dung"><span class="dan-nhan">Gemini Notebook</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- HIỂU LẦM -->
+<section class="nen-tia" id="hieu-lam">
+  <div class="khung">
+    <h2 class="tieu-de">Năm hiểu lầm</h2>
+    <div class="luoi-lat">
+      <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><q>Càng dùng nhiều công cụ càng giỏi.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Dùng thành thạo một công cụ chính tốt hơn dùng sơ sơ nhiều công cụ.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>Công cụ A luôn tốt hơn công cụ B.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Mỗi công cụ mạnh ở việc khác nhau, và thứ hạng đổi theo từng đợt cập nhật.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>Bản miễn phí là đủ dùng cho công việc.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Giới hạn lượt dùng, thiếu mô hình mạnh, và chính sách dữ liệu không hợp với thông tin công ty.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Tài khoản cá nhân cũng như tài khoản công ty.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Khác về chính sách dữ liệu, và Project, skill không thuộc về công ty.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>Công cụ mới ra chắc chắn tốt hơn.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Cần thử trên việc thật trước khi tin.</span></span></button>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="ngac" aria-hidden="true"></div><p class="loi"><small>Líp</small>Bấm từng thẻ để lật xem sự thật nhé.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>Chương 6</b> Mang về</p>
+    <h2 class="tieu-de">Năm ý mang về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Không có công cụ tốt nhất, chỉ có công cụ phù hợp nhất với việc.</li>
+      <li data-hien><div class="ms" data-ms="banh" data-mau="xanh"></div>Đánh giá công cụ theo 7 tiêu chí: năng lực, tiếng Việt, tài liệu, kết nối, mức tự chủ, dữ liệu, chi phí.</li>
+      <li data-hien><div class="ms" data-ms="vuong" data-mau="vang"></div>Claude là công cụ chính của LtL; dùng công cụ khác cho ảnh, video, giọng nói, thiết kế.</li>
+      <li data-hien><div class="ms" data-ms="co" data-mau="cam"></div>Dùng tài khoản công ty cho công việc để bảo vệ dữ liệu và giữ tài sản cho công ty.</li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="la"></div>Công cụ thay đổi liên tục: hiểu tiêu chí quan trọng hơn nhớ tên.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết M3 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M4 · Dùng AI hiệu quả</span><span class="dan-nhan vien">Đúng việc, đúng đồ nghề</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="ngu-canh" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="giao-viec" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Tiếp theo, M4: đưa tài liệu cho AI, dùng skill và giao việc cho ra kết quả.</p>
+        <a class="nut" href="m4-dung-ai-hieu-qua.html">Sang M4 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html" aria-current="page">M3 · Công cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu quả</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul><li>E2 · Tự động hoá</li><li>E3 · Nội dung đa phương tiện</li><li>E5 · Đo hiệu quả</li><li>E7 · Tự cập nhật AI</li></ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>M3 · Công cụ AI</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+</body>
+</html>

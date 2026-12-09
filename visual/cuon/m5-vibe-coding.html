@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 · Vibe coding · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của M5 ===== */
+.demo [hidden] { display: none !important; }
+/* cửa sổ ứng dụng (dùng cho hình nhỏ và bản làm thử) */
+.cua-so { background: #fff; border: 2.5px solid var(--muc); border-radius: 22px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.cua-so .thanh { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 2.5px solid var(--muc); background: var(--giay); font: 700 15px var(--font); }
+.cua-so .thanh i { width: 11px; height: 11px; border-radius: 50%; background: var(--hong); flex: none; }
+.cua-so .thanh i + i { background: var(--vang); } .cua-so .thanh i + i + i { background: var(--la); margin-right: 6px; }
+.cua-so .ban { margin-left: auto; font: 500 13px var(--mono); padding: 3px 10px; border-radius: 99px; background: var(--tia-nhat); white-space: nowrap; }
+
+/* chương 1: lời + code = công cụ */
+.phep { display: grid; grid-template-columns: 1fr auto 1.15fr auto .9fr; gap: 16px; margin-bottom: 30px; }
+.phep .o { background: #fff; border: 2.5px solid var(--muc); border-radius: 30px; padding: 22px; display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+.phep .o > b { font: 800 19px/1.3 var(--font); }
+.phep .ve-o { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 160px; }
+.phep .ve-o .loi { font-size: 16px; }
+.phep .ve-o .ms { --co: 84px; }
+.dau-nhan { align-self: center; font: 900 clamp(30px, 3vw, 48px) var(--font); color: var(--hong-chu); }
+.ma { font: 500 13px/1.6 var(--mono); background: var(--tim-than); color: #E9E3F7; border-radius: 16px; padding: 12px 16px; margin: 0; white-space: pre; }
+.ma i { font-style: normal; color: var(--hong); }
+.cua-so.mini { width: 100%; max-width: 230px; }
+.cua-so.mini .thanh { padding: 8px 12px; }
+.cua-so.mini p { margin: 0; padding: 10px 14px 0; font: 600 15px var(--font); }
+.cua-so.mini .so-to { font: 900 36px/1 var(--font); padding: 6px 14px 14px; letter-spacing: -.02em; }
+
+/* đội thợ: truyện 3 khung */
+.truyen .tranh { grid-template-rows: 1fr auto; }
+.tranh .ve svg { width: min(100%, 200px); }
+.tranh .ve .loi { font-size: 15px; padding: 9px 14px; }
+.tranh .ve .hang-ve { display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.tranh .ve .hang-ve .ms { --co: 96px; }
+.ket-truyen { margin: 28px 0 0; }
+
+/* bốn cách làm */
+.bac.cao > * { min-height: calc(var(--h) * 44px + 300px); }
+.bac .dan-nhan { justify-self: start; font-size: 14px; padding: 6px 14px; }
+.ai-viet { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.ai-viet .ava { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font: 800 16px var(--font); background: var(--muc); color: var(--giay); }
+.ai-viet .ms { --co: 68px; justify-self: auto; margin-inline: -4px; }
+.cot-loi { margin-top: clamp(36px, 4.5vw, 64px); }
+.tach .nho-tach { font: 500 13px var(--mono); margin: 0 0 6px; }
+.tach h3 { margin-bottom: 12px; }
+.tach .noi-dung p { margin: 0; }
+
+/* làm thử */
+.buoc-nut { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.buoc-nut button { display: inline-flex; align-items: center; gap: 8px; border: 2.5px solid var(--muc); background: #fff; border-radius: 99px; padding: 5px 16px 5px 5px; font: 700 16px var(--font); cursor: pointer; transition: transform .15s var(--ease), background .15s; }
+.buoc-nut button:hover { transform: translateY(-2px); }
+.buoc-nut button span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tia-nhat); font: 800 15px var(--font); }
+.buoc-nut button.qua span { background: var(--la); }
+.buoc-nut button[aria-current="step"] { background: var(--muc); color: var(--giay); }
+.buoc-nut button[aria-current="step"] span { background: var(--hong); color: var(--muc); }
+.dieu-khien { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; }
+.chu-thich { font: 700 clamp(19px, 1.6vw, 23px)/1.4 var(--font); margin: 0; max-width: 46ch; min-height: 2.8em; display: flex; align-items: center; }
+.demo-hai { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; align-items: stretch; }
+.demo-hai .khung-chat { height: 440px; overflow-y: auto; align-content: start; }
+.demo .khung-chat > * { animation: vao .45s var(--ease) both; }
+@keyframes vao { from { opacity: 0; transform: translateY(10px); } }
+.khung-chat .ghi { justify-self: center; margin: 0; font: 500 13px var(--mono); color: var(--muc-2); background: var(--giay); border-radius: 99px; padding: 4px 12px; }
+.cua-so.lon { border-radius: 28px; min-height: 440px; }
+.cua-so.lon .thanh { padding: 13px 18px; }
+.cua-so.lon .than { padding: clamp(20px, 2.6vw, 32px); display: grid; align-content: center; gap: 18px; }
+.cho { display: grid; justify-items: center; text-align: center; gap: 14px; }
+.cho .ms { --co: 120px; }
+.cho p { margin: 0; font-weight: 600; color: var(--muc-2); max-width: 26ch; }
+.thanh-tai { width: min(100%, 260px); height: 12px; border-radius: 99px; background: var(--tia-nhat); overflow: hidden; }
+.thanh-tai::after { content: ""; display: block; height: 100%; width: 40%; border-radius: inherit; background: var(--tim); animation: tai 1.4s ease-in-out infinite alternate; }
+@keyframes tai { to { translate: 150% 0; } }
+.cong-cu { display: grid; gap: 16px; }
+.cong-cu h3 { font: 900 clamp(24px, 2.4vw, 32px)/1 var(--font); text-transform: uppercase; letter-spacing: -.03em; margin: 0; }
+.o-ngay { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.o-ngay label { display: grid; gap: 6px; font: 700 15px var(--font); }
+.o-ngay input { font: 600 17px var(--font); padding: 10px 12px; border: 2.5px solid var(--muc); border-radius: 14px; background: var(--giay); width: 100%; min-width: 0; color: var(--muc); }
+.o-ngay small { font: 500 13px var(--mono); color: var(--muc-2); min-height: 1.3em; }
+.ket { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; background: var(--tia-nhat); border-radius: 18px; padding: 14px 20px; min-height: 88px; align-content: center; }
+.ket b { font: 900 clamp(44px, 4.6vw, 64px)/1 var(--font); letter-spacing: -.03em; }
+.ket span { font-weight: 700; font-size: 19px; }
+.ket .bao-loi { color: var(--hong-chu); }
+.moc { justify-self: start; rotate: -2deg; font: 900 clamp(15px, 1.4vw, 18px)/1.3 var(--font); text-transform: uppercase; color: var(--hong-chu); border: 3px solid var(--hong-chu); border-radius: 10px; padding: 5px 12px; margin: 0; }
+.moc.dung { color: #1F7F47; border-color: #1F7F47; }
+.cong-cu .dong-nhan .dan-nhan { font-size: 15px; padding: 7px 14px; }
+
+/* mô tả: bốn mẹo */
+.meo { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.meo li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; }
+.meo .ms { --co: 64px; }
+.meo b { display: block; font-size: 19px; font-weight: 800; }
+
+/* kiểm tra: truyện 4 khung */
+.truyen.bon-khung { --so: 4; }
+.lich { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; max-width: 250px; font: 500 13px var(--mono); text-align: center; }
+.lich span { padding: 6px 0; border-radius: 8px; background: #fff; }
+.lich .tieu { background: none; padding: 0; }
+.lich .lam { background: var(--la); }
+.so-sanh { margin: 0; font: 500 14px var(--mono); background: #fff; border-radius: 99px; padding: 4px 12px; }
+.dau-tich { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--la); border: 2.5px solid var(--muc); }
+.dau-tich svg { width: 20px; }
+.cua-so.mini .hang-kq { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 14px; }
+.cua-so.mini .hang-kq .so-to { padding: 0; }
+.tranh .ve .ban-be .ms { --co: 84px; }
+
+/* mười từ: ngôi nhà + vòng đời */
+.nha { margin: 0; display: grid; justify-items: center; }
+.nha .mai { width: 100%; height: clamp(56px, 6vw, 92px); background: var(--hong); clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: url(#hat); }
+.nha .tuong { width: 92%; border: 2.5px solid var(--muc); background: #fff; padding: clamp(12px, 1.6vw, 18px); display: grid; gap: 12px; border-radius: 0 0 26px 26px; }
+.nha .xuong { background: var(--tim-than); color: var(--giay); border-radius: 16px; padding: 12px 16px; margin: 0; font-size: 16px; line-height: 1.45; }
+.nha .xuong b { display: block; font: 900 clamp(19px, 1.7vw, 24px)/1.15 var(--font); }
+.nha .xuong i, .phong i, .vong-doi i { font: 500 13px var(--mono); font-style: normal; }
+.phong-l { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.phong { margin: 0; background: var(--c); border-radius: 18px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; font-size: 16px; line-height: 1.4; }
+.phong b { font: 900 clamp(19px, 1.7vw, 24px)/1.15 var(--font); }
+.vong-doi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.vong-doi li { position: relative; display: grid; gap: 4px; align-content: start; font-size: 16px; line-height: 1.4; }
+.vong-doi svg { width: 84px; margin-bottom: 6px; }
+.vong-doi li b { font: 900 clamp(19px, 1.7vw, 24px)/1.15 var(--font); }
+.vong-doi li + li::before { content: "→"; position: absolute; left: -22px; top: 26px; font: 900 20px var(--font); }
+.tu-khac .dan-nhan { font-size: 15px; }
+
+/* công cụ chạy ở đâu */
+.noi-chay > div { display: grid; gap: 10px; align-content: start; }
+.noi-chay .hinh { background: var(--c); border: 2.5px solid var(--muc); border-radius: 26px; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.noi-chay .hinh svg { width: 58%; }
+.noi-chay h3 { font: 800 21px/1.25 var(--font); margin: 6px 0 0; }
+.noi-chay p { margin: 0; }
+.hop { font-size: 15px; }
+.hop b { display: inline-block; background: var(--muc); color: var(--giay); border-radius: 99px; padding: 1px 9px; font: 500 13px var(--mono); margin-right: 4px; }
+
+/* vì sao: nền tối */
+.nen-toi .truoc-sau > *, .nen-toi .khoi-chu p { color: var(--muc); }
+.nen-toi .truoc-sau p { margin: 0; }
+.vi-sao-bon { margin-top: clamp(32px, 4vw, 56px); }
+.vi-sao-bon .khoi-chu p { font-size: clamp(15px, 1.25vw, 18px); max-width: 66%; }
+
+/* làm được gì: màn hình ứng dụng */
+.man-hinh { background: var(--tim-than); border-radius: 44px; padding: clamp(12px, 1.6vw, 20px); }
+.man-hinh ul { list-style: none; margin: 0; padding: clamp(24px, 3vw, 44px) clamp(16px, 2.4vw, 36px); background: var(--giay); border-radius: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 20px; }
+.man-hinh li { display: grid; justify-items: center; text-align: center; gap: 6px; align-content: start; }
+.man-hinh .ms { --co: clamp(66px, 6vw, 88px); margin-bottom: 4px; }
+.man-hinh b { font: 800 18px/1.25 var(--font); }
+.man-hinh span { font-size: 15px; line-height: 1.4; color: var(--muc-2); max-width: 24ch; }
+
+/* giới hạn */
+.rui-ro { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.rui-ro li { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; }
+.rui-ro .ms { --co: 72px; }
+.rui-ro h3 { font: 800 clamp(20px, 1.8vw, 25px)/1.25 var(--font); margin: 0 0 2px; }
+.rui-ro p { margin: 0; }
+.xu-ly { margin-top: 6px !important; font-size: 16px; }
+.xu-ly b { display: inline-block; background: var(--muc); color: var(--giay); border-radius: 99px; padding: 1px 9px; font: 500 13px var(--mono); margin-right: 6px; }
+.bien-bao { gap: 20px; }
+.bien-bao .dan-nhan { font-size: 15px; }
+.bien-bao .dong-nhan { gap: 18px 10px; }
+.bien-bao .loi { box-shadow: none; }
+
+/* hiểu lầm: 4 thẻ */
+.luoi-lat.bon-the { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1100px) {
+  .bac.cao { grid-template-columns: 1fr 1fr; } .bac.cao > * { min-height: 0; border-radius: 26px; }
+  .truyen.bon-khung { grid-template-columns: 1fr 1fr; }
+  .luoi-lat.bon-the { grid-template-columns: 1fr 1fr; }
+  .phep { grid-template-columns: 1fr; } .phep .dau-nhan { justify-self: center; line-height: 1; }
+  .phep .o { grid-template-rows: none; grid-template-columns: 1.4fr 1fr; align-items: center; } .phep .ve-o { min-height: 0; }
+  .vong-doi { grid-template-columns: 1fr; gap: 22px; }
+  .vong-doi li { grid-template-columns: 84px 1fr; column-gap: 18px; } .vong-doi svg { grid-row: span 3; margin: 0; }
+  .vong-doi li + li::before { content: "↓"; left: 32px; top: -24px; }
+}
+@media (max-width: 820px) {
+  .demo-hai { grid-template-columns: 1fr; }
+  .demo-hai .khung-chat { height: 340px; }
+  .cua-so.lon { min-height: 0; }
+  .man-hinh ul { grid-template-columns: 1fr 1fr; }
+  .vi-sao-bon .khoi-chu p { font-size: 16px; }
+}
+@media (max-width: 620px) {
+  .bac.cao, .truyen.bon-khung, .luoi-lat.bon-the { grid-template-columns: 1fr; }
+  .phong-l { grid-template-columns: 1fr; }
+  .phep .o { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .o-ngay { grid-template-columns: 1fr; }
+  .man-hinh ul { gap: 26px 12px; }
+}
+/* chuyển động riêng của trang (vào tin nhắn, thanh tải) đã bị tắt bởi quy tắc prefers-reduced-motion chung trong ltl-cuon.css */
+</style>
+</head>
+<body>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#la-gi">Vibe coding là gì</a>
+      <a href="#lam-thu">Làm thử</a>
+      <a href="#mo-ta">Mô tả và kiểm tra</a>
+      <a href="#mang-ve">Mang về</a>
+    </nav>
+    <span class="phai">M5 · Vibe coding</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>M5</b> Đào tạo AI cơ bản</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Vibe<br>C<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span>ding</span><span class="an-di">Vibe coding</span></h1>
+      <p class="tom">Bạn tả công cụ mình cần bằng tiếng Việt. Líp viết code. Bạn chạy thử, góp ý đến khi dùng được.</p>
+      <a class="nut" href="#la-gi">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Bạn cần công cụ gì? Cứ tả, phần code để mình lo.</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="ban-be" aria-hidden="true">
+        <div class="ms troi" data-ms="banh" data-mau="xanh"></div><div class="ms troi" data-ms="vuong" data-mau="vang" data-mood="vui"></div>
+        <div class="ms troi" data-ms="hoa" data-mau="cam"></div><div class="ms troi" data-ms="tron" data-mau="la" data-mood="vui"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LÀ GÌ -->
+<section class="nen-tia" id="la-gi">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 1</b> Khái niệm</p>
+      <h2 class="tieu-de">Vibe coding là gì</h2>
+      <p class="ke-chuyen" data-chu>Bạn mô tả bằng lời điều mình muốn. Líp viết toàn bộ code. Bạn chạy thử và phản hồi, không cần đọc hay viết code.</p>
+    </div>
+    <div class="phep">
+      <div class="o" data-hien>
+        <div class="ve-o"><p class="loi"><small>Bạn</small>Mình cần trang đếm ngày nghỉ phép: chọn hai ngày, ra số ngày nghỉ.</p></div>
+        <b>Bạn mô tả bằng lời</b>
+      </div>
+      <span class="dau-nhan" aria-hidden="true">+</span>
+      <div class="o" data-hien>
+        <div class="ve-o" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>
+          <pre class="ma">let so = 0;
+for (d of ngay)
+  if (!<i>cuoiTuan</i>(d))
+    so++;</pre>
+        </div>
+        <b>Líp viết toàn bộ code</b>
+      </div>
+      <span class="dau-nhan" aria-hidden="true">=</span>
+      <div class="o" data-hien>
+        <div class="ve-o">
+          <div class="cua-so mini" role="img" aria-label="Công cụ chạy được: thứ Sáu đến thứ Hai, 2 ngày">
+            <div class="thanh"><i></i><i></i><i></i></div>
+            <div><p>Thứ Sáu → Thứ Hai</p><p class="so-to">2 ngày</p></div>
+          </div>
+        </div>
+        <b>Bạn chạy thử, phản hồi</b>
+      </div>
+    </div>
+    <div class="dong-nhan">
+      <span class="dan-nhan">Tên do Andrej Karpathy đặt, 2/2025</span>
+      <span class="dan-nhan vang">“Gần như quên rằng code tồn tại”</span>
+      <span class="dan-nhan xanh">Collins: Từ của năm 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỘI THỢ -->
+<section id="doi-tho">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Như có đội thợ giỏi</h2>
+      <p class="dan">Trước đây muốn có nhà, phải tự biết xây hoặc thuê thợ. Giờ có đội thợ luôn sẵn sàng.</p>
+    </div>
+    <div class="truyen">
+      <div class="tranh" data-hien>
+        <div class="ve">
+          <p class="loi">Nhà sơn vàng, mái hồng, cửa sổ to.</p>
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false"><rect x="2" y="2" width="196" height="146" rx="16" fill="#4A62E0"/><path d="M2 38H198M2 76H198M2 114H198M40 2V148M80 2V148M120 2V148M160 2V148" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M46 72L100 30L154 72"/><path d="M58 64V126H142V64"/><rect x="68" y="78" width="28" height="24"/><rect x="104" y="78" width="28" height="24"/><path d="M90 126V108H110V126"/></g></svg>
+        </div>
+        <p><b>Nói rõ muốn gì</b>Bạn tả ngôi nhà mình cần.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" aria-hidden="true">
+          <div class="hang-ve">
+            <svg viewBox="0 0 200 150" focusable="false"><g fill="none" stroke="#121016" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"><path d="M46 72L100 30L154 72"/><path d="M58 64V96M142 64V96"/></g><rect x="58" y="96" width="84" height="44" fill="#F2935C" stroke="#121016" stroke-width="3"/><path d="M58 107H142M58 118H142M58 129H142M78 96V107M100 96V107M122 96V107M68 107V118M90 107V118M112 107V118M134 107V118M78 118V129M100 118V129M122 118V129" stroke="#121016" stroke-width="2"/><path d="M30 140H170" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg>
+            <div class="ms" data-ms="lip" data-mood="vui"></div>
+          </div>
+        </div>
+        <p><b>Xem thợ làm</b>Trộn vữa, xây tường là việc của thợ.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve">
+          <p class="loi">Cửa sổ to hơn nhé!</p>
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false"><path d="M40 72L100 26L160 72Z" fill="#F07A95" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><rect x="54" y="70" width="92" height="70" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="66" y="84" width="12" height="12" fill="#7B93F5" stroke="#121016" stroke-width="2.5"/><rect x="122" y="84" width="12" height="12" fill="#7B93F5" stroke="#121016" stroke-width="2.5"/><path d="M90 140V112H110V140" fill="#fff" stroke="#121016" stroke-width="3"/><circle cx="72" cy="90" r="17" fill="none" stroke="#B83A63" stroke-width="3.5"/><path d="M30 140H170" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <p><b>Chỉ chỗ chưa ưng</b>Thợ sửa đến khi đúng ý.</p>
+      </div>
+    </div>
+    <p class="dan ket-truyen">Không cần biết trộn vữa. Cần biết <mark>mình muốn gì</mark> và <mark>nhìn ra chỗ chưa đúng</mark>.</p>
+  </div>
+</section>
+
+<!-- BỐN CÁCH LÀM -->
+<section class="nen-vang" id="cach-lam">
+  <div class="khung">
+    <h2 class="tieu-de">Bốn cách làm phần mềm</h2>
+    <div class="bac cao" style="--so:4">
+      <div style="--c:#fff;--h:0" data-hien>
+        <h3>Truyền thống</h3>
+        <div class="ai-viet" aria-hidden="true"><span class="ava">B</span></div>
+        <p><b>Ai viết code:</b> người viết từng dòng.</p>
+        <p><b>Cần:</b> kiến thức lập trình vững.</p>
+      </div>
+      <div style="--c:var(--xanh);--h:1" data-hien>
+        <h3>Có AI hỗ trợ</h3>
+        <div class="ai-viet" aria-hidden="true"><span class="ava">B</span><div class="ms" data-ms="lip" data-dang="dau"></div></div>
+        <p><b>Ai viết code:</b> người viết, AI gợi ý và hoàn thiện.</p>
+        <p><b>Cần:</b> biết lập trình, đọc hiểu code AI viết.</p>
+      </div>
+      <div style="--c:var(--hong);--h:2" data-hien>
+        <span class="dan-nhan den">Bài này</span>
+        <h3>Vibe coding</h3>
+        <div class="ai-viet" aria-hidden="true"><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div></div>
+        <p><b>Ai viết code:</b> AI viết.</p>
+        <p><b>Cần:</b> mô tả rõ yêu cầu, kiểm tra kết quả chạy thử.</p>
+      </div>
+      <div style="--c:var(--tia);--h:3" data-hien>
+        <h3>Agentic coding</h3>
+        <div class="ai-viet" aria-hidden="true"><div class="ms" data-ms="lip" data-dang="dau"></div><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div><div class="ms" data-ms="lip" data-dang="dau" data-mood="ngac"></div></div>
+        <p><b>Ai viết code:</b> AI agent tự lập kế hoạch, viết, chạy thử, sửa lỗi qua nhiều bước.</p>
+        <p><b>Cần:</b> mô tả mục tiêu, duyệt ở các mốc.</p>
+      </div>
+    </div>
+    <div class="tach cot-loi" data-hien>
+      <div>
+        <p class="nho-tach">Bạn lo</p>
+        <h3>Cần gì</h3>
+        <p>Để làm gì, ai dùng, vào gì, ra gì.</p>
+      </div>
+      <div class="hai" style="grid-template-columns:1fr auto;gap:16px">
+        <div class="noi-dung"><p class="nho-tach">Líp lo</p><h3>Làm thế nào</h3><p>Viết code, dựng, sửa lỗi.</p></div>
+        <div class="ms troi" data-ms="lip" style="--co:120px"></div>
+      </div>
+    </div>
+    <p class="dan" style="margin:22px 0 0">Đó là điểm cốt lõi của vibe coding. Ranh giới giữa các cách làm không cứng nhắc.</p>
+  </div>
+</section>
+
+<!-- LÀM THỬ -->
+<section class="nen-tia" id="lam-thu">
+  <div class="khung demo">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 2</b> Làm thử</p>
+      <h2 class="tieu-de">Cùng Líp làm một công cụ</h2>
+      <p class="dan">Công cụ nhỏ: đếm ngày nghỉ phép. Bấm qua sáu bước của quy trình.</p>
+    </div>
+    <ol class="buoc-nut" aria-label="Sáu bước của quy trình">
+      <li><button type="button"><span>1</span>Mô tả</button></li>
+      <li><button type="button"><span>2</span>Líp dựng</button></li>
+      <li><button type="button"><span>3</span>Chạy thử</button></li>
+      <li><button type="button"><span>4</span>Phản hồi</button></li>
+      <li><button type="button"><span>5</span>Lặp lại</button></li>
+      <li><button type="button"><span>6</span>Đưa vào dùng</button></li>
+    </ol>
+    <div class="dieu-khien">
+      <p class="chu-thich" aria-live="polite">Mô tả: công cụ để làm gì, dữ liệu vào, kết quả ra.</p>
+      <button type="button" class="nut tiep">Bước tiếp <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="demo-hai">
+      <div class="khung-chat" role="log" aria-label="Trò chuyện với Líp" tabindex="0">
+        <div class="tin toi" data-tu="1"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Làm giúp mình trang đếm ngày nghỉ phép: chọn ngày bắt đầu, ngày kết thúc, hiện số ngày nghỉ. Tiếng Việt, chữ to.</p></div>
+        <div class="tin" data-tu="2"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Xong bản 1 rồi! Bạn chạy thử nhé.</p></div>
+        <p class="ghi" data-tu="3">Bạn chạy thử bản 1</p>
+        <div class="tin toi" data-tu="4"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Nghỉ thứ Sáu đến thứ Hai mà ra 4 ngày. Đừng tính thứ Bảy, Chủ nhật. Chọn ngày ngược thì báo lỗi.</p></div>
+        <div class="tin" data-tu="5"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau"></span></span><p class="bong"><small>Líp</small>Đã sửa thành bản 2: bỏ thứ Bảy, Chủ nhật, báo lỗi khi chọn ngày ngược.</p></div>
+        <div class="tin toi" data-tu="6"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Ổn rồi. Lưu bản này và cho mình link để chia sẻ.</p></div>
+        <div class="tin" data-tu="6"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Đã lưu bản 2 và tạo link chia sẻ.</p></div>
+      </div>
+      <div class="cua-so lon">
+        <div class="thanh"><i></i><i></i><i></i>Đếm ngày nghỉ phép<span class="ban">Chưa có</span></div>
+        <div class="than">
+          <div class="cho" data-man="1">
+            <div class="ms" data-ms="lip" data-mood="ngu"></div>
+            <p>Chưa có gì. Líp đang chờ bạn mô tả.</p>
+          </div>
+          <div class="cho" data-man="4">
+            <div class="ms" data-ms="lip" data-mood="lo"></div>
+            <p>Líp đang sửa theo phản hồi của bạn…</p>
+            <div class="thanh-tai" aria-hidden="true"></div>
+          </div>
+          <div class="cong-cu" data-man="2 3 5 6">
+            <h3>Đếm ngày nghỉ phép</h3>
+            <div class="o-ngay">
+              <label>Từ ngày<input type="date" id="tu"><small></small></label>
+              <label>Đến ngày<input type="date" id="den"><small></small></label>
+            </div>
+            <output class="ket" for="tu den"></output>
+            <p class="moc" hidden></p>
+            <div class="dong-nhan" data-man="6"><span class="dan-nhan vien">Đã lưu bản 1, bản 2</span><span class="dan-nhan">Bản 2 đang dùng</span><span class="dan-nhan vang">Có link chia sẻ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÔ TẢ -->
+<section id="mo-ta">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 3</b> Mô tả và kiểm tra</p>
+      <h2 class="tieu-de">Kỹ năng số một: mô tả</h2>
+      <p class="dan">Một mô tả tốt trả lời tám câu hỏi. Ví dụ với công cụ đếm ngày nghỉ phép:</p>
+    </div>
+    <div class="hai dau">
+      <div class="khung-chat" data-hien>
+        <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
+          <div class="bong"><small>Bạn</small>
+            <p><span class="nhan-gan">Để làm gì</span>Đếm số ngày nghỉ phép khi làm đơn.</p>
+            <p><span class="nhan-gan">Ai dùng, ở đâu</span>Mọi người, trên máy tính hoặc điện thoại.</p>
+            <p><span class="nhan-gan">Đầu vào</span>Ngày bắt đầu, ngày kết thúc.</p>
+            <p><span class="nhan-gan">Đầu ra</span>Số ngày nghỉ.</p>
+            <p><span class="nhan-gan">Quy tắc</span>Không tính thứ Bảy, Chủ nhật.</p>
+            <p><span class="nhan-gan">Giao diện</span>Một trang, hai ô chọn ngày, kết quả chữ to.</p>
+            <p><span class="nhan-gan">Ràng buộc</span>Tiếng Việt, không cần đăng nhập, không lưu dữ liệu.</p>
+            <p><span class="nhan-gan">Ví dụ</span>Thứ Sáu đến thứ Hai ra 2 ngày.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cot">
+        <h3 class="tieu-vua">Bốn mẹo</h3>
+        <ul class="meo">
+          <li data-hien><div class="ms" data-ms="vuong" data-mau="vang" data-mood="vui"></div><span><b>Bắt đầu nhỏ</b>Bản đơn giản nhất chạy được trước, rồi thêm dần.</span></li>
+          <li data-hien><div class="ms" data-ms="hoa" data-mau="cam"></div><span><b>Mỗi lần vài điểm</b>Đừng dồn hai mươi yêu cầu vào một lần.</span></li>
+          <li data-hien><div class="ms" data-ms="banh" data-mau="xanh" data-mood="lo"></div><span><b>Gặp lỗi, tả hiện tượng</b>“Bấm nút Tính mà không có gì xảy ra.” Có thể gửi kèm ảnh chụp màn hình.</span></li>
+          <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div><span><b>Nhờ Líp hỏi lại</b>“Trước khi làm, hãy hỏi tôi những điều chưa rõ.”</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIỂM TRA -->
+<section class="nen-hong" id="kiem-tra">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Dùng thử thật kỹ</h2>
+      <p class="dan">Không đọc code thì phải kiểm tra bằng cách dùng thử.</p>
+    </div>
+    <div class="truyen bon-khung">
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:#fff" aria-hidden="true">
+          <div class="cua-so mini">
+            <div class="thanh"><i></i><i></i><i></i></div>
+            <div><p>Thứ Hai → Thứ Sáu</p><div class="hang-kq"><p class="so-to">5 ngày</p><span class="dau-tich"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+          </div>
+        </div>
+        <p><b>Trường hợp bình thường</b>Nhập dữ liệu thường gặp. Kết quả có đúng không?</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--vang)" aria-hidden="true">
+          <div class="lich">
+            <span class="tieu">T2</span><span class="tieu">T3</span><span class="tieu">T4</span><span class="tieu">T5</span><span class="tieu">T6</span><span class="tieu">T7</span><span class="tieu">CN</span>
+            <span class="lam">7</span><span class="lam">8</span><span class="lam">9</span><span class="lam">10</span><span class="lam">11</span><span>12</span><span>13</span>
+          </div>
+          <p class="so-sanh">Tính tay 5 = công cụ 5</p>
+        </div>
+        <p><b>Đối chiếu tính tay</b>Tính tay vài trường hợp rồi so, nhất là phép tính tiền.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--tia)" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="ngac" style="--co:96px"></div>
+          <div class="dong-nhan" style="justify-content:center"><span class="giay-to">Nhập 0</span><span class="giay-to">Để trống</span><span class="giay-to">Số rất lớn</span><span class="giay-to">Chữ vào ô số</span></div>
+        </div>
+        <p><b>Trường hợp đặc biệt</b>Công cụ báo lỗi hợp lý, hay ra kết quả vô lý?</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" style="--nen:var(--chanh)" aria-hidden="true">
+          <div class="ban-be"><div class="ms" data-ms="hoa" data-mau="cam" data-mood="ngac"></div><div class="ms" data-ms="vuong" data-mau="xanh" data-mood="vui"></div></div>
+          <span class="giay-to">Không hướng dẫn</span>
+        </div>
+        <p><b>Người khác dùng thử</b>Nhờ đồng nghiệp dùng mà không hướng dẫn. Chỗ nào khó hiểu?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MƯỜI TỪ -->
+<section id="tu-ngu">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 4</b> Từ ngữ và nơi chạy</p>
+      <h2 class="tieu-de">Mười từ hay gặp</h2>
+      <p class="dan">Không cần biết lập trình. Biết các từ này để tả yêu cầu và hiểu Líp đang nói gì.</p>
+    </div>
+    <div class="hai dau">
+      <figure class="nha" data-hien>
+        <div class="mai" aria-hidden="true"></div>
+        <div class="tuong">
+          <p class="xuong"><b>HTML · CSS · JavaScript</b><i>Khung nhà, sơn, điện nước</i><br>Ba ngôn ngữ làm nên trang web: nội dung, trình bày, xử lý tương tác.</p>
+          <div class="phong-l">
+            <p class="phong" style="--c:var(--vang)"><b>Frontend</b><i>Phòng khách</i>Phần bạn thấy và bấm: nút, ô nhập, bảng.</p>
+            <p class="phong" style="--c:var(--xanh)"><b>Backend</b><i>Bếp và kho</i>Phần xử lý, lưu trữ phía sau, người dùng không thấy.</p>
+            <p class="phong" style="--c:var(--la)"><b>Database</b><i>Tủ hồ sơ</i>Cơ sở dữ liệu: nơi lưu dữ liệu của ứng dụng.</p>
+            <p class="phong" style="--c:var(--cam)"><b>API</b><i>Quầy giao dịch</i>Cổng để phần mềm này lấy dữ liệu hoặc ra lệnh cho phần mềm khác.</p>
+          </div>
+        </div>
+      </figure>
+      <div class="cot">
+        <h3 class="tieu-vua">Từ bản thử đến bản chính thức</h3>
+        <ol class="vong-doi">
+          <li data-hien><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M10 30L40 8L70 30V60H10Z" fill="#F5BDF2" stroke="#121016" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/></svg><b>Prototype</b><i>Nhà mẫu</i><span>Bản thử để xem ý tưởng có ổn không.</span></li>
+          <li data-hien><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><rect x="12" y="26" width="56" height="34" fill="#fff" stroke="#121016" stroke-width="3"/><path d="M8 26L14 12H66L72 26Z" fill="#FFE94D" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M27 12L24 26M40 12V26M53 12L56 26" stroke="#121016" stroke-width="2.5"/><path d="M32 60V42H48V60" fill="#7B93F5" stroke="#121016" stroke-width="3"/><path d="M40 12V2" stroke="#121016" stroke-width="2.5"/><path d="M40 2L51 5.5L40 9Z" fill="#F07A95" stroke="#121016" stroke-width="2" stroke-linejoin="round"/></svg><b>Deploy</b><i>Khai trương cửa hàng</i><span>Đưa lên mạng, người khác dùng qua link.</span></li>
+          <li data-hien><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M54 18V6H62V24" fill="#fff" stroke="#121016" stroke-width="3"/><path d="M10 30L40 8L70 30Z" fill="#F07A95" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="30" width="48" height="30" fill="#86E39A" stroke="#121016" stroke-width="3"/><rect x="23" y="37" width="13" height="11" fill="#FFE94D" stroke="#121016" stroke-width="2.5"/><path d="M44 60V42H56V60" fill="#fff" stroke="#121016" stroke-width="3"/></svg><b>Production</b><i>Nhà đã vào ở</i><span>Bản chính thức dùng hằng ngày.</span></li>
+        </ol>
+        <h3 class="tieu-vua" style="margin-top:14px">Hai từ nữa</h3>
+        <div class="dong-nhan tu-khac">
+          <span class="dan-nhan hong"><b>Bug:</b> lỗi khiến phần mềm chạy sai</span>
+          <span class="dan-nhan vien"><b>Phiên bản:</b> bản lưu theo thời gian, để quay lại khi bản mới lỗi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHẠY Ở ĐÂU -->
+<section class="nen-vang" id="chay-o-dau">
+  <div class="khung">
+    <h2 class="tieu-de">Công cụ chạy ở đâu</h2>
+    <div class="bon noi-chay">
+      <div data-hien>
+        <div class="hinh" style="--c:var(--tia)"><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="3" y="3" width="154" height="104" rx="14" fill="#fff" stroke="#121016" stroke-width="3"/><path d="M3 24H157" stroke="#121016" stroke-width="3"/><circle cx="16" cy="14" r="4" fill="#F07A95"/><circle cx="28" cy="14" r="4" fill="#FFE94D"/><rect x="13" y="36" width="44" height="12" rx="6" fill="#EDE6FA"/><rect x="13" y="54" width="34" height="12" rx="6" fill="#F5BDF2"/><rect x="13" y="72" width="44" height="12" rx="6" fill="#EDE6FA"/><rect x="68" y="34" width="78" height="62" rx="10" fill="#6C43B1"/><rect x="78" y="45" width="40" height="8" rx="4" fill="#fff"/><rect x="78" y="62" width="58" height="22" rx="8" fill="#FFE94D"/></svg></div>
+        <h3>Artifact trong Claude</h3>
+        <p>Chạy ngay trong Claude, chia sẻ được bằng link.</p>
+        <p class="hop"><b>Hợp với</b>công cụ nhỏ, nội bộ, làm nhanh</p>
+      </div>
+      <div data-hien>
+        <div class="hinh" style="--c:var(--chanh)"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="width:42%"><path d="M8 4H80L112 36V134H8Z" fill="#fff" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M80 4V36H112" fill="#EDE6FA" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M44 70L30 84L44 98M76 70L90 84L76 98M66 64L54 104" fill="none" stroke="#6C43B1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>File HTML trên máy</h3>
+        <p>Một file mở bằng trình duyệt, không cần mạng.</p>
+        <p class="hop"><b>Hợp với</b>công cụ cá nhân, đơn giản</p>
+      </div>
+      <div data-hien>
+        <div class="hinh" style="--c:#fff"><svg viewBox="0 0 150 120" aria-hidden="true" focusable="false"><rect x="3" y="3" width="144" height="114" rx="12" fill="#fff" stroke="#121016" stroke-width="3"/><path d="M4.5 26V14.5a10 10 0 0 1 10-10h121a10 10 0 0 1 10 10V26Z" fill="#86E39A"/><path d="M3 26H147M3 49H147M3 72H147M3 95H147M50 3V117M100 3V117" stroke="#121016" stroke-width="2"/><circle cx="118" cy="88" r="20" fill="#6C43B1" stroke="#121016" stroke-width="3"/><path d="M112 78L128 88L112 98Z" fill="#fff"/></svg></div>
+        <h3>Google Apps Script</h3>
+        <p>Code chạy bên trong Google Sheets, Docs, Drive.</p>
+        <p class="hop"><b>Hợp với</b>tự động hoá trên dữ liệu Google của công ty</p>
+      </div>
+      <div data-hien>
+        <div class="hinh" style="--c:var(--cam)"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><circle cx="64" cy="60" r="48" fill="#7B93F5" stroke="#121016" stroke-width="3"/><path d="M16 60H112M64 12C44 34 44 86 64 108M64 12C84 34 84 86 64 108" fill="none" stroke="#121016" stroke-width="2.5"/><g fill="#F5BDF2" stroke="#121016" stroke-width="2.5"><circle cx="132" cy="30" r="10"/><path d="M116 60a16 15 0 0 1 32 0Z"/><circle cx="132" cy="76" r="10"/><path d="M116 106a16 15 0 0 1 32 0Z"/></g></svg></div>
+        <h3>Nền tảng tạo ứng dụng</h3>
+        <p>Lovable, Bolt, Replit… có sẵn nơi lưu dữ liệu, đăng nhập, đưa lên mạng.</p>
+        <p class="hop"><b>Hợp với</b>ứng dụng nhiều người dùng, cần lưu dữ liệu</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÌ SAO -->
+<section class="nen-toi" id="vi-sao">
+  <div class="khung">
+    <div class="hai">
+      <div>
+        <p class="chuong"><b>Chương 5</b> Vì sao, để làm gì</p>
+        <h2 class="tieu-de">Vì sao nên biết</h2>
+        <p class="phat-bieu" data-hien>Người <mark>hiểu việc</mark> tự làm công cụ.</p>
+      </div>
+      <div class="truoc-sau">
+        <div data-hien><h3>Trước đây</h3><p>Muốn có công cụ phải biết lập trình, hoặc thuê người rồi chờ.</p></div>
+        <div class="sau" data-hien><h3>Bây giờ</h3><p>Người hiểu nghiệp vụ nhất tự làm. Ý tưởng hôm nay, có công cụ ngay hôm nay.</p></div>
+      </div>
+    </div>
+    <div class="bon vi-sao-bon">
+      <div class="khoi-chu" data-hinh="banh" data-mau="vang" data-hien><p>Phần mềm “may đo” đúng quy trình của LtL</p></div>
+      <div class="khoi-chu" data-hinh="hoa" data-mau="#B7C4FA" data-hien><p>Hiểu cách AI agent tự lập kế hoạch, tự làm, tự sửa</p></div>
+      <div class="khoi-chu" data-hinh="vuong" data-mau="la" data-hien><p>Tả rõ một công cụ cũng là giao việc rõ, cho AI và cho người</p></div>
+      <div class="khoi-chu" data-hinh="tron" data-mau="tia" data-hien><p>Tư vấn trường học thuyết phục hơn, làm được học liệu minh hoạ</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LÀM ĐƯỢC GÌ -->
+<section id="ung-dung">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Làm được những gì</h2>
+      <p class="dan">Tám nhóm công cụ, mỗi nhóm một ví dụ.</p>
+    </div>
+    <div class="man-hinh" data-hien>
+      <ul>
+        <li><div class="ms" data-ms="banh" data-mau="xanh" data-mood="vui"></div><b>Tính toán</b><span>Tính chi phí, ước tính dự toán</span></li>
+        <li><div class="ms" data-ms="vuong" data-mau="vang"></div><b>Tra cứu</b><span>Giá, thông số thiết bị, văn bản căn cứ</span></li>
+        <li><div class="ms" data-ms="hoa" data-mau="cam" data-mood="vui"></div><b>Biểu mẫu</b><span>Form khảo sát, đăng ký, checklist bàn giao</span></li>
+        <li><div class="ms" data-ms="tron" data-mau="la"></div><b>Báo cáo, theo dõi</b><span>Tiến độ, kho, lấy dữ liệu từ Google Sheets</span></li>
+        <li><div class="ms" data-ms="banh" data-mau="tia"></div><b>Trang web</b><span>Landing page, trang sự kiện</span></li>
+        <li><div class="ms" data-ms="vuong" data-mau="hong" data-mood="vui"></div><b>Tự động hoá</b><span>Xếp, đổi tên file trên Drive; email nhắc hạn</span></li>
+        <li><div class="ms" data-ms="hoa" data-mau="chanh"></div><b>Học liệu</b><span>Quiz, mô phỏng, trò chơi học tập</span></li>
+        <li><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div><b>Bản thử ý tưởng</b><span>Prototype để trao đổi trước khi làm thật</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GIỚI HẠN -->
+<section class="nen-hong" id="gioi-han">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 6</b> Giới hạn</p>
+      <h2 class="tieu-de">Giới hạn và rủi ro</h2>
+    </div>
+    <div class="hai dau">
+      <ul class="rui-ro">
+        <li data-hien><div class="ms" data-ms="banh" data-mau="cam" data-mood="lo"></div><div><h3>Lỗi ẩn</h3><p>Sai ở trường hợp ít gặp; không đọc code thì khó nhận ra.</p><p class="xu-ly"><b>Xử lý</b>Kiểm tra kỹ, nhất là phép tính tiền.</p></div></li>
+        <li data-hien><div class="ms" data-ms="vuong" data-mau="xanh" data-mood="lo"></div><div><h3>Lỗ hổng bảo mật</h3><p>Có thể để lộ dữ liệu nếu không thiết kế cẩn thận.</p><p class="xu-ly"><b>Xử lý</b>Không đưa dữ liệu nhạy cảm vào công cụ chưa kiểm tra.</p></div></li>
+        <li data-hien><div class="ms" data-ms="hoa" data-mau="vang" data-mood="lo"></div><div><h3>Bảo trì</h3><p>Người làm nghỉ việc hoặc quên cách làm, công cụ hỏng không ai sửa.</p><p class="xu-ly"><b>Xử lý</b>Lưu mô tả yêu cầu, các phiên bản; ghi rõ ai phụ trách.</p></div></li>
+        <li data-hien><div class="ms" data-ms="tron" data-mau="la" data-mood="lo"></div><div><h3>Phạm vi</h3><p>Hợp với công cụ nhỏ, nội bộ, bản thử.</p><p class="xu-ly"><b>Xử lý</b>Không thay hệ thống quan trọng khi chưa có người chuyên môn kiểm tra.</p></div></li>
+      </ul>
+      <div class="the toi bien-bao" data-hien>
+        <h3>Chuyển cho R&amp;D hoặc đối tác chuyên môn khi công cụ:</h3>
+        <div class="dong-nhan">
+          <span class="dan-nhan hong">Lưu dữ liệu nhạy cảm: khách hàng, học sinh, tài chính</span>
+          <span class="dan-nhan vang">Cần đăng nhập, phân quyền nhiều người</span>
+          <span class="dan-nhan tia">Thành phần quan trọng của quy trình</span>
+          <span class="dan-nhan">Cho kết quả dùng chính thức với khách hàng mà chưa kiểm tra kỹ</span>
+          <span class="dan-nhan xanh">Kết nối hệ thống cốt lõi của công ty</span>
+        </div>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Thấy một dấu hiệu nào ở trên, chuyển cho người chuyên môn nhé.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIỂU LẦM -->
+<section class="nen-tia" id="hieu-lam">
+  <div class="khung">
+    <h2 class="tieu-de">Bốn hiểu lầm</h2>
+    <div class="luoi-lat bon-the">
+      <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>Vibe coding chỉ dành cho dân kỹ thuật.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Dành cho người hiểu nghiệp vụ và mô tả rõ được yêu cầu. Không cần biết lập trình.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>AI làm ra là dùng được ngay.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Phải kiểm tra kỹ, nhất là tính toán và dữ liệu quan trọng.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Vibe coding thay được lập trình viên.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Hợp với công cụ nhỏ và bản thử. Hệ thống lớn, quan trọng vẫn cần người chuyên môn.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>Phải làm ứng dụng lớn mới có giá trị.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Giá trị lớn nhất thường đến từ công cụ nhỏ giúp tiết kiệm vài giờ mỗi tuần.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>Chương 7</b> Mang về</p>
+    <h2 class="tieu-de">Năm ý mang về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Vibe coding: mô tả bằng lời, AI viết code, mình chạy thử và phản hồi.</li>
+      <li data-hien><div class="ms" data-ms="vuong" data-mau="vang"></div>Kỹ năng cốt lõi là mô tả yêu cầu rõ ràng và kiểm tra kết quả kỹ lưỡng, không phải lập trình.</li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="cam"></div>Mô tả → AI dựng → chạy thử → phản hồi → lặp lại → đưa vào dùng. Bắt đầu nhỏ, thêm dần.</li>
+      <li data-hien><div class="ms" data-ms="banh" data-mau="xanh"></div>Người hiểu nghiệp vụ tự làm công cụ cho nghiệp vụ của mình, không phụ thuộc đội lập trình.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="lo"></div>Hợp với công cụ nhỏ, nội bộ, bản thử. Dữ liệu nhạy cảm và hệ thống quan trọng cần người chuyên môn kiểm tra.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết khoá cơ bản!</span><span class="dan-nhan chanh">Đã xong M1 đến M5</span><span class="dan-nhan vien">Bạn tả, Líp code</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="vuong" data-mau="vang" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="co" data-mau="cam" data-mood="vui" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Bạn đã học xong năm module cơ bản. Về trang khoá học để ôn lại từng module.</p>
+        <a class="nut" href="index.html">Về trang khoá học <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu quả</a></li>
+          <li><a href="m5-vibe-coding.html" aria-current="page">M5 · Vibe coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul><li>E2 · Tự động hoá</li><li>E3 · Nội dung đa phương tiện</li><li>E5 · Đo hiệu quả</li><li>E7 · Tự cập nhật AI</li></ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>M5 · Vibe coding</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+<script>
+/* M5: làm thử công cụ đếm ngày nghỉ phép qua 6 bước. Bước 2–4 là bản 1 (có lỗi), bước 5–6 là bản 2. */
+(() => {
+  const d = document.querySelector('.demo');
+  if (!d) return;
+  const $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
+  const nut = $$('.buoc-nut button'), tu = $('#tu'), den = $('#den'), ket = $('.ket'), moc = $('.moc');
+  const ban = $('.thanh .ban'), chat = $('.khung-chat'), tiep = $('.tiep'), chu = $('.chu-thich');
+  const CHU = [
+    'Mô tả: công cụ để làm gì, dữ liệu vào, kết quả ra.',
+    'Líp dựng: viết code, ra bản chạy được. Bạn không cần đọc code.',
+    'Chạy thử như người dùng thật. Thứ Sáu đến thứ Hai mà ra 4 ngày?',
+    'Phản hồi: chỉ rõ chỗ sai, mỗi lần vài điểm.',
+    'Lặp lại: Líp sửa, bạn thử lại, đến khi đạt.',
+    'Đưa vào dùng: lưu bản chạy tốt, chia sẻ. Giờ bạn tự chọn ngày thử đi!',
+  ];
+  const MAU = { 2: ['2026-12-07', '2026-12-09'], 3: ['2026-12-11', '2026-12-14'], 5: ['2026-12-11', '2026-12-14'] };
+  const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const NGAY = 864e5;
+  const ngay = v => { const [y, m, n] = v.split('-').map(Number); return Date.UTC(y, m - 1, n); };
+  // 7 ngày liền nhau luôn có 5 ngày làm việc; chỉ đếm từng ngày phần lẻ, để khoảng rất dài không treo trang
+  const ngayLam = (a, z) => {
+    const tuan = Math.floor((Math.round((z - a) / NGAY) + 1) / 7);
+    let n = tuan * 5;
+    for (let t = a + tuan * 7 * NGAY; t <= z; t += NGAY) if (new Date(t).getUTCDay() % 6) n++; // 0 = Chủ nhật, 6 = thứ Bảy
+    return n;
+  };
+  console.assert(ngayLam(ngay('2026-12-11'), ngay('2026-12-14')) === 2 && ngayLam(ngay('2026-12-07'), ngay('2026-12-11')) === 5
+    && ngayLam(ngay('2026-12-07'), ngay('2026-12-20')) === 10 && ngayLam(ngay('2026-12-12'), ngay('2026-12-13')) === 0, 'M5: đếm ngày làm việc sai');
+  let b = 1;
+
+  const tinh = () => {
+    [tu, den].forEach(i => { i.nextElementSibling.textContent = i.value ? THU[new Date(ngay(i.value)).getUTCDay()] : ''; });
+    moc.hidden = true;
+    if (!tu.value || !den.value) { ket.innerHTML = '<span>Chọn đủ hai ngày nhé.</span>'; return; }
+    const a = ngay(tu.value), z = ngay(den.value);
+    if (b < 5) { // bản 1: đếm cả cuối tuần, không chặn ngày ngược
+      const n = Math.round((z - a) / NGAY) + 1;
+      ket.innerHTML = `<b>${n}</b><span>ngày</span>`;
+      if (b === 3 && (a > z || n !== ngayLam(a, z))) {
+        moc.className = 'moc'; moc.hidden = false;
+        moc.textContent = a > z ? 'Sai: chọn ngày ngược vẫn ra số' : 'Sai: tính cả thứ Bảy, Chủ nhật';
+      }
+      return;
+    }
+    if (a > z) { ket.innerHTML = '<span class="bao-loi">Ngày kết thúc đang trước ngày bắt đầu.</span>'; return; }
+    ket.innerHTML = `<b>${ngayLam(a, z)}</b><span>ngày làm việc</span>`;
+    if (b === 5) { moc.className = 'moc dung'; moc.hidden = false; moc.textContent = 'Đúng: đã bỏ thứ Bảy, Chủ nhật'; }
+  };
+
+  const di = k => {
+    b = k;
+    nut.forEach((n, i) => {
+      if (i + 1 === b) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current');
+      n.classList.toggle('qua', i + 1 < b);
+    });
+    $$('[data-tu]').forEach(e => { e.hidden = +e.dataset.tu > b; });
+    $$('[data-man]').forEach(e => { e.hidden = !e.dataset.man.split(' ').includes(String(b)); });
+    if (MAU[b]) [tu.value, den.value] = MAU[b];
+    ban.textContent = b < 2 ? 'Chưa có' : b < 5 ? 'Bản 1' : 'Bản 2';
+    chu.textContent = CHU[b - 1];
+    tiep.innerHTML = b < 6 ? 'Bước tiếp <span aria-hidden="true">→</span>' : 'Làm lại từ đầu <span aria-hidden="true">↺</span>';
+    tinh();
+    chat.scrollTop = chat.scrollHeight;
+  };
+
+  nut.forEach((n, i) => n.addEventListener('click', () => di(i + 1)));
+  tiep.addEventListener('click', () => di(b % 6 + 1));
+  [tu, den].forEach(i => i.addEventListener('input', tinh));
+  di(1);
+})();
+</script>
+</body>
+</html>

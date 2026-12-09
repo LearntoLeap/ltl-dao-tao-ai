@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 · Bản chất AI · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của M1 ===== */
+/* vòng tròn lồng nhau */
+.vong { position: relative; aspect-ratio: 1; width: min(100%, 520px); margin-inline: auto; }
+.vong > div { position: absolute; left: 50%; bottom: 0; translate: -50% 0; border-radius: 50%; display: flex; justify-content: center; padding-top: 3.4%; font: 800 clamp(13px, 1.2vw, 16px) var(--font); }
+.vong .v1 { width: 100%; height: 100%; background: var(--tia); } .vong .v2 { width: 80%; height: 80%; background: var(--xanh); }
+.vong .v3 { width: 61%; height: 61%; background: var(--vang); } .vong .v4 { width: 43%; height: 43%; background: var(--cam); }
+.vong .v5 { width: 27%; height: 27%; background: none; padding: 0; } .vong .v5 .ms { --co: 100%; }
+.dinh-nghia { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.dinh-nghia li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+.dinh-nghia li::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--c); margin-top: 4px; }
+
+/* poster minh hoạ */
+.poster { aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; border: 2.5px solid var(--muc); display: grid; position: relative; width: 100%; max-width: 360px; }
+.poster.lan-1 { background: #1F5FD6; color: #fff; text-align: center; grid-template-rows: 1fr auto auto auto; padding: 22px 18px; }
+.poster.lan-1 svg { width: 78%; margin: 0 auto; align-self: center; }
+.poster.lan-1 .to { font: 900 clamp(24px, 2.6vw, 34px)/1 var(--font); letter-spacing: .01em; margin: 10px 0 6px; }
+.poster.lan-1 .khau { font-size: 15px; margin: 0 0 14px; }
+.poster.lan-1 .tt { font-size: 13px; background: rgba(0,0,0,.25); border-radius: 8px; padding: 8px; margin: 0; }
+.poster.lan-2 { background: var(--tim); color: #fff; padding: 22px; grid-template-rows: auto auto 1fr auto; gap: 10px; margin-inline: 0; }
+.poster.lan-2 img { height: 28px; width: auto; }
+.poster.lan-2 .to { font: 900 clamp(28px, 3.3vw, 44px)/.92 var(--font); letter-spacing: -.04em; text-transform: uppercase; margin: 14px 0 0; }
+.poster.lan-2 .dong-nhan { gap: 8px; } .poster.lan-2 .dan-nhan { font-size: 14px; padding: 7px 13px; }
+.poster.lan-2 .ms { --co: 62%; align-self: center; justify-self: center; }
+
+/* bàn phím đoán chữ */
+.ban-phim { background: #fff; border-radius: 30px; padding: 22px; border: 2.5px solid var(--muc); margin-bottom: 22px; }
+.ban-phim .o-go { font: 700 clamp(22px, 2.3vw, 30px) var(--font); padding: 8px 4px 18px; min-height: 2.4em; }
+.ban-phim .o-go i { font-style: normal; color: var(--tim); }
+.goi-y { display: flex; gap: 8px; }
+.goi-y span { flex: 1; text-align: center; padding: 11px; border-radius: 14px; background: #F1EEF6; font-weight: 700; transition: background .3s, color .3s; }
+.goi-y span.chon { background: var(--tim); color: #fff; }
+/* ảo giác */
+.ao-giac { background: var(--muc); color: var(--giay); border-radius: 30px; padding: clamp(22px, 2.6vw, 32px); display: grid; gap: 14px; }
+.ao-giac .dau-the { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; }
+.ao-giac .dau-the .ms { --co: 88px; }
+.ao-giac .hoi { font: 500 14px/1.5 var(--mono); color: #CFC8DE; margin: 0; }
+.ao-giac .tra-loi { font: 700 clamp(19px, 1.8vw, 24px)/1.4 var(--font); margin: 0; }
+.ao-giac .che { display: inline-block; width: 1.4em; height: .9em; background: var(--giay); border-radius: 4px; vertical-align: -.05em; }
+.dau-moc { justify-self: start; rotate: -3deg; font: 900 clamp(16px, 1.6vw, 21px) var(--font); text-transform: uppercase; color: var(--hong); border: 3px solid var(--hong); border-radius: 10px; padding: 5px 12px; }
+
+/* công thức */
+.hang-cong-thuc { display: grid; grid-template-columns: repeat(4, 1fr auto) 1.2fr; align-items: center; gap: 10px; }
+.yt { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.yt .ms { --co: clamp(96px, 9.5vw, 150px); transition: transform .4s var(--ease), filter .4s; }
+.yt[data-v="0"] .ms { transform: scale(.82); filter: grayscale(.85); }
+.yt b { font: 800 17px/1.3 var(--font); }
+.yt .ai { font: 500 13px var(--mono); padding: 3px 10px; border-radius: 99px; background: var(--la); }
+.yt .ai.hang { background: #fff; box-shadow: inset 0 0 0 1.5px var(--muc); }
+.muc { display: inline-flex; background: #fff; border-radius: 99px; padding: 4px; box-shadow: 0 0 0 2px var(--muc); }
+.muc button { border: 0; background: none; padding: 7px 10px; border-radius: 99px; font: 700 14px var(--font); cursor: pointer; }
+.muc button[aria-pressed="true"] { background: var(--muc); color: var(--giay); }
+.dau-nhan { font: 900 clamp(30px, 3vw, 48px) var(--font); color: var(--hong-chu); }
+.ket-qua { display: grid; justify-items: center; }
+.ket-qua svg { width: 100%; max-width: 300px; aspect-ratio: 1; }
+.ket-qua circle { transition: r .6s var(--ease), cx .6s var(--ease), cy .6s var(--ease); }
+.ket-qua .so { font: 900 clamp(38px, 4.2vw, 64px)/1 var(--font); letter-spacing: -.03em; margin: 4px 0 0; }
+.ket-qua .loi-kq { font-weight: 600; text-align: center; max-width: 24ch; margin: 8px 0 0; min-height: 3em; }
+.chot { font: 800 clamp(22px, 2.4vw, 34px)/1.3 var(--font); letter-spacing: -.02em; max-width: 36ch; margin: 36px 0 0; }
+
+@media (max-width: 820px) {
+  .hang-cong-thuc { grid-template-columns: 1fr 1fr; gap: 26px 12px; } .hang-cong-thuc .dau-nhan { display: none; } .ket-qua { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#gap-lip">Gặp Líp</a>
+      <a href="#doan">Líp làm việc thế nào</a>
+      <a href="#cong-thuc">Công thức</a>
+      <a href="#mang-ve">Mang về</a>
+    </nav>
+    <span class="phai">M1 · Bản chất AI</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>M1</b> Đào tạo AI cơ bản</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Giao việc<br>Ch<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span> AI</span><span class="an-di">Giao việc cho AI</span></h1>
+      <p class="tom">Gặp Líp, trợ lý AI cực kỳ giỏi nhưng chưa biết gì về LtL. Hiểu Líp làm việc thế nào là biết cách giao việc cho ra kết quả.</p>
+      <a class="nut" href="#vi-sao">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Chào bạn! Mình đọc rất nhiều, nhưng chưa biết gì về LtL cả.</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="ban-be" aria-hidden="true">
+        <div class="ms troi" data-ms="mo-hinh"></div><div class="ms troi" data-ms="ngu-canh"></div>
+        <div class="ms troi" data-ms="giao-viec" data-mood="vui"></div><div class="ms troi" data-ms="kiem-duyet"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÌ SAO -->
+<section id="vi-sao">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">AI đã thành đồ nghề</h2>
+      <p class="dan">Dùng bằng tiếng Việt, không cần lập trình. Việc mất vài giờ nay còn vài phút, nếu biết giao việc.</p>
+    </div>
+    <div class="ba">
+      <div class="khoi-chu" data-hinh="banh" data-mau="tia" data-hien><p>Khách hàng muốn người tư vấn AI là người dùng AI thật</p></div>
+      <div class="khoi-chu" data-hinh="hoa" data-mau="chanh" data-hien><p>Trường học được yêu cầu đưa AI vào giáo dục (NQ 57, NQ 71)</p></div>
+      <div class="khoi-chu" data-hinh="vuong" data-mau="#B7C4FA" data-hien><p>Đội 20 người làm được việc của một đội lớn hơn</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GẶP LÍP -->
+<section class="nen-tia" id="gap-lip">
+  <div class="khung hai">
+    <div class="san-khau">
+      <div class="ms lon troi" data-ms="lip"></div>
+    </div>
+    <div>
+      <p class="chuong"><b>Chương 1</b> Trợ lý mới</p>
+      <h2 class="tieu-de">Gặp Líp</h2>
+      <p class="ke-chuyen" data-chu>Hãy coi AI như Líp: trợ lý mới vào công ty, cực kỳ giỏi, nhưng chưa biết gì về LtL và đôi khi tự tin nói sai.</p>
+      <div class="hai dau">
+        <div class="cot">
+          <h3 class="tieu-vua">Líp giỏi</h3>
+          <div class="dong-nhan"><span class="dan-nhan">Làm rất nhanh</span><span class="dan-nhan">Biết rất rộng</span><span class="dan-nhan">Viết tốt</span><span class="dan-nhan">Không biết mệt</span></div>
+        </div>
+        <div class="cot">
+          <h3 class="tieu-vua">Líp chưa biết</h3>
+          <div class="dong-nhan"><span class="dan-nhan vien">Khách hàng là ai</span><span class="dan-nhan vien">Sản phẩm có gì</span><span class="dan-nhan vien">Văn phong công ty</span><span class="dan-nhan hong">Khi nào mình sai</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TỪ AI ĐẾN LÍP -->
+<section>
+  <div class="khung hai">
+    <div class="vong" aria-hidden="true" data-hien>
+      <div class="v1">Trí tuệ nhân tạo</div><div class="v2">Học máy</div><div class="v3">Học sâu</div><div class="v4">AI tạo sinh</div>
+      <div class="v5"><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div></div>
+    </div>
+    <div>
+      <h2 class="tieu-de">Từ AI đến Líp</h2>
+      <ul class="dinh-nghia">
+        <li style="--c:var(--tia)"><span><b>Trí tuệ nhân tạo:</b> máy làm việc vốn cần trí tuệ người.</span></li>
+        <li style="--c:var(--xanh)"><span><b>Học máy:</b> tự rút quy luật từ thật nhiều dữ liệu.</span></li>
+        <li style="--c:var(--vang)"><span><b>Học sâu:</b> học máy bằng mạng nơ-ron nhiều lớp.</span></li>
+        <li style="--c:var(--cam)"><span><b>AI tạo sinh:</b> tạo ra nội dung mới: chữ, ảnh, video, code.</span></li>
+        <li style="--c:var(--hong)"><span><b>LLM:</b> AI tạo sinh làm việc với ngôn ngữ, như Claude, ChatGPT, Gemini. Líp là một LLM.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- THỬ GIAO VIỆC -->
+<section class="nen-vang" id="thu-giao">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 2</b> Lần đầu giao việc</p>
+      <h2 class="tieu-de">Thử giao việc</h2>
+      <p class="ke-chuyen" data-chu>Bạn cần poster cho buổi chia sẻ nội bộ về AI. Bạn gõ đúng một câu.</p>
+      <div class="khung-chat" data-hien>
+        <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Làm giúp mình một poster cho sự kiện.</p></div>
+        <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Xong rồi! Mình làm trong 3 giây.</p></div>
+      </div>
+    </div>
+    <div class="cot">
+      <div class="poster lan-1" role="img" aria-label="Poster AI làm lần 1: nền xanh, tiêu đề chung chung, không có ngày giờ" data-hien>
+        <svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="80" r="56" fill="#FF9F1C"/><path d="M100 22l9 26 26 9-26 9-9 26-9-26-26-9 26-9z" fill="#fff"/><path d="M38 20l4 11 11 4-11 4-4 11-4-11-11-4 11-4z M166 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/></svg>
+        <p class="to">SỰ KIỆN ĐẶC BIỆT</p>
+        <p class="khau">Bùng nổ cùng công nghệ tương lai!</p>
+        <p class="tt">Thời gian: ........ · Địa điểm: ........</p>
+      </div>
+      <div class="dong-nhan">
+        <span class="dan-nhan hong">Sự kiện gì? Ngày nào?</span><span class="dan-nhan vang">Sai màu LtL</span>
+        <span class="dan-nhan cam">Tự bịa khẩu hiệu</span><span class="dan-nhan tia">Ai dùng cũng được</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XEN -->
+<section class="xen">
+  <div class="khung">
+    <p class="cau-xen" data-hien>Líp không lười.<br>Líp chỉ <span class="chu-sap" aria-hidden="true"><span>k</span><span>h</span><span>ô</span><span>n</span><span>g</span> <span>b</span><span>i</span><span>ế</span><span>t</span></span><span class="an-di">không biết</span>.</p>
+    <p class="dan">Muốn giao việc tốt, cần hiểu Líp làm việc thế nào.</p>
+  </div>
+</section>
+
+<!-- ĐOÁN CHỮ + ẢO GIÁC -->
+<section class="nen-tia" id="doan">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 3</b> Líp làm việc thế nào</p>
+      <h2 class="tieu-de">Líp đoán chữ tiếp theo</h2>
+    </div>
+    <div class="hai dau">
+      <div>
+        <div class="ban-phim" data-hien aria-label="Ví dụ bàn phím gợi ý chữ tiếp theo" role="img">
+          <div class="o-go">Chúc mừng năm <i>mới</i></div>
+          <div class="goi-y"><span class="chon">mới</span><span>nay</span><span>học</span></div>
+        </div>
+        <p class="dan">Như bàn phím gợi ý chữ, nhưng Líp đã đọc lượng văn bản khổng lồ. Líp trả lời bằng cách đoán từng chút một.</p>
+        <div class="dong-nhan">
+          <span class="dan-nhan chanh"><b>Huấn luyện trước:</b> đọc và đoán chữ</span>
+          <span class="dan-nhan xanh"><b>Tinh chỉnh:</b> học làm trợ lý</span>
+          <span class="dan-nhan vang"><b>Token:</b> mảnh chữ Líp đọc, viết</span>
+        </div>
+      </div>
+      <div class="cot">
+        <div class="ao-giac" data-hien>
+          <div class="dau-the">
+            <p class="hoi">Hỏi, không kèm tài liệu:<br>“Văn bản nào quy định việc này, điều mấy?”</p>
+            <div class="ms" data-ms="lip" data-dang="dau" data-mood="lo"></div>
+          </div>
+          <p class="tra-loi">Theo Thông tư số <span class="che"></span>/20<span class="che"></span>, Điều <span class="che"></span><span class="an-di">(số hiệu nghe rất thật)</span>, quy định rằng…</p>
+          <span class="dau-moc">Nghe rất thật · có thể bịa</span>
+          <p style="margin:0">Líp không tra cứu, Líp đoán câu nghe hợp lý nhất. Sai vẫn nói rất tự tin. Đó là <b>ảo giác</b>.</p>
+        </div>
+        <div class="dong-nhan"><span class="dan-nhan">Đưa nguồn</span><span class="dan-nhan">Bắt dẫn nguồn</span><span class="dan-nhan">Tự kiểm chứng</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MẶT BÀN: truyện 3 khung -->
+<section id="mat-ban">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Líp chỉ thấy mặt bàn</h2>
+      <p class="dan">Mặt bàn là cửa sổ ngữ cảnh: những gì bạn đưa vào cuộc trò chuyện.</p>
+    </div>
+    <div class="truyen">
+      <div class="tranh" data-hien>
+        <div class="ve" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="lo" style="--co:120px"></div>
+          <div class="ban-nho"></div>
+          <div class="dong-nhan"><span class="giay-to mo">Logo.png</span><span class="giay-to mo">Lịch sự kiện</span><span class="giay-to mo">Poster cũ</span></div>
+        </div>
+        <p><b>Chưa đặt lên bàn</b>Tài liệu trong máy bạn, trong đầu bạn: Líp không thấy, phải đoán.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="vui" style="--co:120px"></div>
+          <div class="ban-nho"><span class="giay-to" style="--r:-4deg">Logo.png</span><span class="giay-to" style="--r:3deg">Lịch sự kiện</span><span class="giay-to" style="--r:-2deg">Poster cũ</span></div>
+        </div>
+        <p><b>Đặt lên bàn</b>Câu hỏi, tài liệu, lượt trao đổi trước: Líp dùng được. Bàn có giới hạn.</p>
+      </div>
+      <div class="tranh" data-hien>
+        <div class="ve" aria-hidden="true">
+          <div class="ms" data-ms="lip" data-mood="ngu" style="--co:120px"></div>
+          <div class="ban-nho"></div>
+        </div>
+        <p><b>Trò chuyện mới</b>Bàn được dọn sạch. Mặc định Líp không nhớ lần trước.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BA ĐIỀU NỮA -->
+<section class="nen-hong">
+  <div class="khung">
+    <h2 class="tieu-de">Ba điều nữa về Líp</h2>
+    <div class="ba">
+      <div class="the vang dac" data-hien>
+        <h3>Có mốc kiến thức</h3><p>Chuyện mới sau lúc Líp học xong thì Líp không biết.</p>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Gửi mình văn bản mới, hoặc bật tìm web nhé.</p></div>
+      </div>
+      <div class="the xanh dac" data-hien>
+        <h3>Mỗi lần hỏi một khác</h3><p>Hỏi hai lần có thể ra hai câu trả lời khác nhau.</p>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip"></div><p class="loi">Muốn ổn định, đưa mình mẫu và tiêu chí.</p></div>
+      </div>
+      <div class="the tia dac" data-hien>
+        <h3>Việc khó: bật suy luận</h3><p>Líp nghĩ từng bước trước khi trả lời, như làm nháp.</p>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi">Chậm hơn, nhưng chắc hơn.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÔNG THỨC -->
+<section class="cong-thuc" id="cong-thuc">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 4</b> Công thức</p>
+      <h2 class="tieu-de">Công thức kết quả</h2>
+      <p class="dan">Bấm chỉnh từng yếu tố. Mặc định là lần làm poster ở chương 2.</p>
+    </div>
+    <div class="hang-cong-thuc">
+      <div class="yt" data-v="1">
+        <div class="ms" data-ms="mo-hinh"></div><b>Năng lực mô hình</b><span class="ai hang">do hãng AI quyết</span>
+        <div class="muc" role="group" aria-label="Mức năng lực mô hình"><button data-v="0" aria-pressed="false">0</button><button data-v=".5" aria-pressed="false">Vừa</button><button data-v="1" aria-pressed="true">Tốt</button></div>
+      </div>
+      <span class="dau-nhan" aria-hidden="true">×</span>
+      <div class="yt" data-v="0">
+        <div class="ms" data-ms="ngu-canh"></div><b>Ngữ cảnh</b><span class="ai">trong tay bạn</span>
+        <div class="muc" role="group" aria-label="Mức ngữ cảnh"><button data-v="0" aria-pressed="true">0</button><button data-v=".5" aria-pressed="false">Vừa</button><button data-v="1" aria-pressed="false">Tốt</button></div>
+      </div>
+      <span class="dau-nhan" aria-hidden="true">×</span>
+      <div class="yt" data-v=".5">
+        <div class="ms" data-ms="giao-viec"></div><b>Giao việc</b><span class="ai">trong tay bạn</span>
+        <div class="muc" role="group" aria-label="Mức giao việc"><button data-v="0" aria-pressed="false">0</button><button data-v=".5" aria-pressed="true">Vừa</button><button data-v="1" aria-pressed="false">Tốt</button></div>
+      </div>
+      <span class="dau-nhan" aria-hidden="true">×</span>
+      <div class="yt" data-v="0">
+        <div class="ms" data-ms="kiem-duyet"></div><b>Kiểm duyệt</b><span class="ai">trong tay bạn</span>
+        <div class="muc" role="group" aria-label="Mức kiểm duyệt"><button data-v="0" aria-pressed="true">0</button><button data-v=".5" aria-pressed="false">Vừa</button><button data-v="1" aria-pressed="false">Tốt</button></div>
+      </div>
+      <span class="dau-nhan" aria-hidden="true">=</span>
+      <div class="ket-qua">
+        <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+          <g filter="url(#dinh)"><circle cx="72" cy="72" r="52" fill="#7B93F5"/><circle cx="228" cy="72" r="8" fill="#FFE03D"/><circle cx="72" cy="228" r="30" fill="#F2935C"/><circle cx="228" cy="228" r="8" fill="#6FD98A"/></g>
+          <g class="mat-kq" style="opacity:0;transition:opacity .4s"><rect x="128" y="124" width="14" height="34" rx="7" fill="#121016"/><rect x="158" y="124" width="14" height="34" rx="7" fill="#121016"/></g>
+        </svg>
+        <p class="so">0%</p>
+        <p class="loi-kq" aria-live="polite">Một yếu tố bằng 0 là kết quả bằng 0.</p>
+      </div>
+    </div>
+    <p class="chot">Đây là phép nhân: một yếu tố bằng 0, kết quả bằng 0. <mark>Ba trên bốn yếu tố nằm trong tay bạn.</mark></p>
+  </div>
+</section>
+
+<!-- GIAO LẠI -->
+<section class="nen-tia" id="giao-lai">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 5</b> Giao lại</p>
+      <h2 class="tieu-de">Giao lại cho rõ</h2>
+      <div class="khung-chat" data-hien>
+        <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
+          <div class="bong"><small>Bạn</small>
+            <p><span class="nhan-gan">Bối cảnh</span>Buổi chia sẻ nội bộ “AI cho dân văn phòng”.</p>
+            <p><span class="nhan-gan">Thông tin</span>15:00 thứ Sáu, phòng họp tầng 3.</p>
+            <p><span class="nhan-gan">Người xem</span>20 đồng nghiệp, chưa rành AI.</p>
+            <p><span class="nhan-gan">Phong cách</span>Tím hồng LtL, vui, có mascot.</p>
+            <p><span class="nhan-gan">Định dạng</span>A4 dọc, chữ to đọc được từ xa.</p>
+            <p><span class="nhan-gan">Tài liệu</span>Kèm logo và một poster cũ làm mẫu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cot">
+      <div class="poster lan-2" role="img" aria-label="Poster lần 2: nền tím LtL, tiêu đề AI cho dân văn phòng, 15:00 thứ Sáu, phòng họp tầng 3, có robot Líp" data-hien>
+        <img src="../assets/logo-ltl-trang.png" alt="">
+        <p class="to">AI cho dân văn phòng</p>
+        <div class="ms" data-ms="lip" data-mood="vui" data-vay></div>
+        <div class="dong-nhan"><span class="dan-nhan vang">15:00 · Thứ Sáu</span><span class="dan-nhan">Phòng họp tầng 3</span></div>
+      </div>
+      <div class="dong-nhan">
+        <span class="dan-nhan">Đúng sự kiện, đúng giờ</span><span class="dan-nhan xanh">Đúng màu LtL</span><span class="dan-nhan den">Bạn vẫn soát lại trước khi in</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BẠN GIAO VIỆC, LÍP LÀM -->
+<section id="vai-tro">
+  <div class="khung">
+    <p class="chuong"><b>Chương 6</b> Vai của bạn</p>
+    <h2 class="tieu-de">Bạn giao việc. Líp làm.</h2>
+    <div class="tach" data-hien>
+      <div>
+        <h3>Bạn</h3>
+        <ul><li>Xác định cần làm gì, để làm gì</li><li>Đưa bối cảnh, tài liệu, tiêu chí</li><li>Kiểm tra, quyết định, <b>chịu trách nhiệm</b></li></ul>
+      </div>
+      <div class="hai" style="grid-template-columns:1fr auto;gap:16px">
+        <div><h3>Líp</h3><ul><li>Làm nhanh</li><li>Làm theo bối cảnh được đưa</li><li>Sửa theo phản hồi</li></ul></div>
+        <div class="ms troi" data-ms="lip" style="--co:130px"></div>
+      </div>
+    </div>
+    <div class="hai" style="margin-top:clamp(40px,5vw,72px)">
+      <div><p class="phat-bieu" data-hien>AI <mark>khuếch đại</mark> chuyên môn.</p><p class="dan" style="margin-top:14px">Không thay thế chuyên môn.</p></div>
+      <div class="cot">
+        <h3 class="tieu-vua">Giá trị của bạn nằm ở</h3>
+        <div class="dong-nhan"><span class="dan-nhan chanh">Xác định đúng vấn đề</span><span class="dan-nhan tia">Diễn đạt rõ yêu cầu</span><span class="dan-nhan xanh">Chuyên môn để thẩm định</span><span class="dan-nhan vang">Ra quyết định</span><span class="dan-nhan">Quan hệ con người</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BA CẤP ĐỘ -->
+<section class="nen-vang" id="cap-do">
+  <div class="khung">
+    <h2 class="tieu-de">Ba cấp độ dùng AI</h2>
+    <div class="bac">
+      <div style="--c:var(--chanh);--h:0" data-hien><h3>Hỏi đáp</h3><p>Hỏi một câu, đọc một câu trả lời.</p><p class="mono">“Giải thích giúp mình token là gì.”</p></div>
+      <div style="--c:var(--xanh);--h:1" data-hien><h3>Cộng tác</h3><p>Giao việc có bối cảnh, tài liệu, tiêu chí; sửa qua lại.</p><p class="mono">“Soạn kế hoạch sự kiện từ ghi chú cuộc họp này.”</p></div>
+      <div style="--c:var(--hong);--h:2" data-hien><div class="ms troi" data-ms="lip" data-mood="vui"></div><h3>Uỷ thác</h3><p>AI tự làm chuỗi nhiều bước; bạn duyệt ở các mốc.</p><p class="mono">“Đọc 30 file cũ, gộp thành một bảng, đánh dấu chỗ mâu thuẫn.”</p></div>
+    </div>
+    <p class="dan" style="margin-top:28px">Phần lớn người mới dừng ở cấp 1. Giá trị lớn nhất nằm ở <mark>cấp 2 và 3</mark>.</p>
+  </div>
+</section>
+
+<!-- NÊN GIAO -->
+<section id="nen-giao">
+  <div class="khung hai dau">
+    <div class="cot">
+      <h2 class="tieu-de">Nên giao cho Líp</h2>
+      <div class="dong-nhan">
+        <span class="dan-nhan">Soạn bản nháp</span><span class="dan-nhan chanh">Tóm tắt tài liệu dài</span><span class="dan-nhan xanh">Dịch, chuẩn hoá</span><span class="dan-nhan vang">Phân tích số liệu</span>
+        <span class="dan-nhan tia">Lên ý tưởng</span><span class="dan-nhan cam">Rà soát lỗi</span><span class="dan-nhan">Trình bày lại</span><span class="dan-nhan hong">Làm công cụ nhỏ</span>
+      </div>
+    </div>
+    <div class="cot">
+      <h2 class="tieu-de">Đừng giao trọn</h2>
+      <ul class="dinh-nghia">
+        <li style="--c:var(--hong)"><span><b>Quyết định cuối:</b> AI phân tích, người quyết.</span></li>
+        <li style="--c:var(--hong)"><span><b>Số liệu chưa kiểm:</b> luôn đối chiếu bản gốc.</span></li>
+        <li style="--c:var(--hong)"><span><b>Việc cần niềm tin:</b> gặp gỡ, đàm phán, chăm sóc khách.</span></li>
+        <li style="--c:var(--hong)"><span><b>Dữ liệu nhạy cảm:</b> chỉ dùng tài khoản công ty.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="khung"><p class="phat-bieu" style="margin-top:clamp(36px,5vw,64px)">“Do AI viết” không phải lý do.</p></div>
+</section>
+
+<!-- HIỂU LẦM -->
+<section class="nen-tia" id="hieu-lam">
+  <div class="khung">
+    <h2 class="tieu-de">Sáu hiểu lầm</h2>
+    <div class="luoi-lat">
+      <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><q>AI biết mọi thứ.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Có mốc kiến thức, không biết gì về công ty mình, và có thể bịa.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>Nói tự tin là nói đúng.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">AI nói sai cũng tự tin y như khi nói đúng.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>Phải giỏi công nghệ mới dùng được.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Chỉ cần giao việc rõ bằng tiếng Việt và có chuyên môn.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Dùng AI là lười, là gian lận.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Là kỹ năng nghề nghiệp, như dùng Excel. Trách nhiệm vẫn là của mình.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>AI dở, hỏi mãi không ra.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Thường do giao việc mơ hồ và thiếu tài liệu, không phải do AI.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--hong)"><span class="trong"><span class="mat-truoc"><q>AI làm thay hết, khỏi cần học.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Không có chuyên môn thì không biết giao gì, không nhận ra khi AI sai.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>Chương 7</b> Mang về</p>
+    <h2 class="tieu-de">Sáu ý mang về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="lo"></div>AI là cỗ máy dự đoán, không phải kho tra cứu, nên có thể sai một cách tự tin.</li>
+      <li data-hien><div class="ms" data-ms="ngu-canh"></div>AI chỉ biết những gì đã học và những gì bạn đặt lên bàn.</li>
+      <li data-hien><div class="ms" data-ms="giao-viec"></div>Đầu ra tốt cần ngữ cảnh tốt và giao việc rõ.</li>
+      <li data-hien><div class="ms" data-ms="kiem-duyet"></div>AI thực hiện; bạn giao việc, kiểm duyệt và chịu trách nhiệm.</li>
+      <li data-hien><div class="ms" data-ms="mo-hinh"></div>AI khuếch đại chuyên môn, không thay thế chuyên môn.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Giá trị lớn nhất nằm ở cộng tác và uỷ thác.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết M1 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M2 · Các loại AI</span><span class="dan-nhan vien">Bạn giao việc, Líp làm</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="ngu-canh" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="giao-viec" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Tiếp theo, M2: chatbot, trợ lý, workflow và agent khác nhau thế nào.</p>
+        <a class="nut" href="m2-cac-loai-ai.html">Sang M2 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html" aria-current="page">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công cụ AI</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu quả</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul><li>E2 · Tự động hoá</li><li>E3 · Nội dung đa phương tiện</li><li>E5 · Đo hiệu quả</li><li>E7 · Tự cập nhật AI</li></ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội bộ</span><span>M1 · Bản chất AI</span></div>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+</body>
+</html>
