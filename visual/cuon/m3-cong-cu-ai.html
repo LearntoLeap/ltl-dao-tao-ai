@@ -90,6 +90,59 @@
 .ngan li { background: #fff; border-radius: 14px; padding: 8px 12px; font-size: 15px; line-height: 1.35; }
 .ngan li b { display: block; font-size: 16px; font-weight: 800; }
 
+/* chọn dạng sản phẩm theo việc */
+.dang-sp { margin-top: clamp(36px, 4.4vw, 64px); }
+.dang { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dang li { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; background: #fff; border: 2.5px solid var(--muc); border-radius: 22px; padding: 14px 16px; }
+.dang svg { grid-row: span 2; width: 52px; height: 52px; overflow: visible; }
+.dang span { align-self: end; font-size: 15px; line-height: 1.35; color: var(--muc-2); }
+.dang b { align-self: start; font: 800 18px/1.25 var(--font); }
+.meo { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; font-size: 16px; line-height: 1.45; }
+.meo b { font-weight: 800; }
+
+/* chọn mô hình, mức suy nghĩ */
+.bang-chon { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 22px 24px; display: grid; gap: 6px; }
+.bang-chon h3 { font: 900 clamp(19px, 1.7vw, 24px)/1.25 var(--font); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
+.bang-chon > p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muc-2); }
+.muc-mh, .muc-nghi { list-style: none; margin: 0; padding: 0; display: grid; }
+.muc-mh li, .muc-nghi li { padding: 10px 0; border-top: 2px dashed #DAD4E6; }
+.muc-mh li:first-child, .muc-nghi li:first-child { border-top: 0; }
+.muc-mh li { display: grid; grid-template-columns: 72px 1fr; column-gap: 12px; align-items: center; }
+.muc-mh .ms { justify-self: center; }
+.muc-mh b { display: block; font: 800 18px/1.3 var(--font); }
+.muc-mh div span { display: block; font-size: 15px; line-height: 1.45; color: var(--muc-2); }
+.muc-nghi li { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; font-size: 16px; line-height: 1.4; }
+.muc-ten { display: inline-flex; align-items: center; gap: 10px; min-width: 9.5em; font: 800 15px/1.2 var(--font); }
+.vach { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; flex: none; }
+.vach i { width: 8px; border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 2px var(--muc); }
+.vach i:nth-child(1) { height: 8px; } .vach i:nth-child(2) { height: 13px; } .vach i:nth-child(3) { height: 18px; } .vach i:nth-child(4) { height: 22px; }
+.vach[data-n="1"] i:nth-child(-n+1), .vach[data-n="2"] i:nth-child(-n+2), .vach[data-n="3"] i:nth-child(-n+3), .vach[data-n="4"] i { background: var(--tim); }
+.canh-ve { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px 16px; }
+.canh-ve .ms:first-child { --co: clamp(88px, 9vw, 120px); }
+.canh-ve .ms + .giay-to + .ms { --co: clamp(64px, 6.6vw, 86px); }
+.may-photo { width: 112px; height: auto; overflow: visible; }
+
+/* dùng không hết lượt */
+.ganh { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: center; }
+.ganh .loi { max-width: none; }
+.chong { display: grid; justify-items: center; gap: 6px; }
+.chong > span { font: 700 14px/1.3 var(--font); padding: 5px 14px; border-radius: 14px 14px 14px 4px; background: var(--c, #F1EEF6); box-shadow: inset 0 0 0 2px var(--muc); rotate: var(--r, 0deg); }
+.chong > .cham { background: none; box-shadow: none; font: 900 18px/1 var(--font); padding: 0; }
+.chong > .giay-to { border-radius: 8px; box-shadow: none; background: #fff; }
+.han-muc { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 22px 24px; display: grid; gap: 12px; }
+.han-muc p { margin: 0; }
+.han-muc .mono { color: var(--muc-2); }
+.nguoi { display: flex; gap: 8px; }
+.nguoi svg { width: 40px; height: 40px; }
+.thanh { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; align-items: center; font: 700 15px/1.3 var(--font); }
+.thanh > i { display: block; height: 18px; border-radius: 99px; background: #F1EEF6; box-shadow: inset 0 0 0 2px var(--muc); overflow: hidden; }
+.thanh > i > i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, var(--xanh) 0 25%, var(--vang) 25% 50%, var(--la) 50% 75%, var(--hong) 75%); box-shadow: inset 0 0 0 2px var(--muc); border-radius: 99px; }
+.chu-han-muc { font-size: 16px; line-height: 1.45; }
+.tiet-kiem { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tiet-kiem li { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; font-size: 15px; line-height: 1.45; color: var(--muc-2); }
+.tiet-kiem li::before { content: "✓"; grid-row: span 2; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--la); box-shadow: inset 0 0 0 2.5px var(--muc); font: 900 15px/1 var(--font); color: var(--muc); }
+.tiet-kiem b { display: block; font: 800 17px/1.3 var(--font); color: var(--muc); }
+
 /* khi nào dùng công cụ khác */
 .re { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(22px, 2.6vw, 34px); }
 .re li { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 14px; align-items: center; }
@@ -109,6 +162,7 @@
   .chon-do .o-do { grid-area: auto; }
   .ban-do { grid-template-columns: 1fr 1fr; }
   .nhom.rong, .nhom.doi { grid-column: span 2; }
+  .dang { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 820px) {
   .phieu { margin-top: 26px; }
@@ -124,6 +178,9 @@
   .re li { grid-template-columns: 1fr; gap: 10px; }
   .re .mui { rotate: 90deg; width: 30px; }
   .chon-do .tab-nut button { font-size: 15px; padding: 6px 14px; }
+  .dang, .meo { grid-template-columns: 1fr; }
+  .ganh { grid-template-columns: 1fr; justify-items: center; }
+  .muc-nghi li { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   /* trên điện thoại: đầu robot nằm cạnh tên để cột ngắn lại */
@@ -150,6 +207,7 @@
   <symbol id="do-ma" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="7" fill="#24183D" stroke="#121016" stroke-width="3"/><circle cx="13" cy="17" r="3" fill="#F07A95"/><circle cx="22" cy="17" r="3" fill="#FFE94D"/><circle cx="31" cy="17" r="3" fill="#86E39A"/><path d="M22 30l-8 8 8 8M42 30l8 8-8 8M35 27l-6 22" fill="none" stroke="#DCEB6E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="do-banh-rang" viewBox="0 0 64 64"><g fill="#DCEB6E" stroke="#121016" stroke-width="3" stroke-linejoin="round"><rect x="27" y="3" width="10" height="14" rx="2"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(45 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(90 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(135 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(180 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(225 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(270 32 32)"/><rect x="27" y="3" width="10" height="14" rx="2" transform="rotate(315 32 32)"/><circle cx="32" cy="32" r="19"/></g><circle cx="32" cy="32" r="7" fill="#fff" stroke="#121016" stroke-width="3"/></symbol>
   <symbol id="do-bang" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round"><rect x="5" y="8" width="54" height="48" rx="6" fill="#fff"/><path d="M5 14a6 6 0 0 1 6-6h42a6 6 0 0 1 6 6v7H5z" fill="#7B93F5"/><path d="M5 33h54M5 45h54M23 21v35M41 21v35" fill="none"/></g></symbol>
+  <symbol id="nguoi" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" style="fill:var(--c)" stroke="#121016" stroke-width="2.5"/><circle cx="20" cy="15" r="6" fill="#fff" stroke="#121016" stroke-width="2.5"/><path d="M9 33a11 10 0 0 1 22 0" fill="#fff" stroke="#121016" stroke-width="2.5" stroke-linejoin="round"/></symbol>
   <symbol id="do-tep" viewBox="0 0 64 64"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="4" width="34" height="44" rx="5" fill="#F5BDF2" transform="rotate(9 37 26)"/><rect x="10" y="12" width="34" height="46" rx="5" fill="#fff"/><path d="M17 42h16" stroke="#FFE94D" stroke-width="8"/><path d="M18 24h18M18 32h18M18 42h12" fill="none"/></g></symbol>
 </defs></svg>
 
@@ -537,7 +595,7 @@
     <div class="cot">
       <p class="chuong"><b>Chương 5</b> Công&nbsp;cụ chính</p>
       <h2 class="tieu-de">Claude: công&nbsp;cụ chính</h2>
-      <p class="ke-chuyen" data-chu>Một công&nbsp;cụ, nhiều ngăn đồ nghề: trò chuyện, làm sản phẩm, nghiên&nbsp;cứu, kết nối và tự làm&nbsp;việc nhiều bước.</p>
+      <p class="ke-chuyen" data-chu>Một công&nbsp;cụ, nhiều ngăn đồ nghề: trò chuyện, làm sản&nbsp;phẩm, nghiên&nbsp;cứu, kết nối và tự làm&nbsp;việc nhiều bước.</p>
       <div class="noi">
         <div class="ms" data-ms="lip" data-mood="vui" aria-hidden="true"></div>
         <p class="loi"><small>Líp</small>Có trên web, máy tính và điện thoại. Một số tính năng chỉ có ở một số nền tảng hoặc gói.</p>
@@ -549,7 +607,7 @@
         <ul>
           <li><b>Chat</b>Giao&nbsp;việc, đính kèm file, ảnh</li>
           <li><b>Projects</b>Tài&nbsp;liệu, hướng dẫn chung cho một mảng việc</li>
-          <li><b>Artifacts</b>Sản phẩm hiển thị riêng để xem, dùng, chia sẻ</li>
+          <li><b>Artifacts</b>Sản&nbsp;phẩm hiển thị riêng để xem, dùng, chia sẻ</li>
         </ul>
       </div>
       <div class="ngan" style="--c:var(--tia)">
@@ -577,6 +635,19 @@
       </div>
     </div>
   </div>
+  <div class="khung dang-sp">
+    <h3 class="tieu-vua">Chọn dạng sản&nbsp;phẩm theo&nbsp;việc</h3>
+    <ul class="dang" data-hien>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-tep"/></svg><span>Chủ yếu là chữ</span><b>Tài&nbsp;liệu</b></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-bang"/></svg><span>Con số phải đúng</span><b>Bảng tính</b></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-slide"/></svg><span>Cần trình bày</span><b>Slide</b></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#do-ma"/></svg><span>Cần xem, bấm, dùng&nbsp;thử</span><b>Trang web, công&nbsp;cụ nhỏ</b></li>
+    </ul>
+    <ul class="meo">
+      <li><b>Bảng tính:</b> yêu cầu dùng công thức, không điền số cứng, để bấm vào ô là kiểm&nbsp;được.</li>
+      <li><b>Sửa có mục tiêu:</b> chỉ rõ chỗ cần sửa, dặn giữ nguyên phần còn&nbsp;lại.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- BỐN DÒNG MÔ HÌNH -->
@@ -593,6 +664,107 @@
       <div style="--c:var(--hong);--h:3" data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui" style="--co:100px"></div><h3>Fable</h3><p>Mạnh nhất, cho suy luận khó và việc agent kéo dài.</p><p class="mono">Không có ở gói miễn phí; một số gói phải trả thêm</p></div>
     </div>
     <p class="dan" style="margin-top:28px;max-width:52ch">Số phiên bản (ví dụ Opus 5.5) đổi theo từng đợt phát hành. Tên dòng mô&nbsp;hình thì ổn định hơn.</p>
+  </div>
+</section>
+
+<!-- CHỌN MÔ HÌNH VÀ MỨC SUY NGHĨ -->
+<section class="nen-vang" id="chon-mo-hinh">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Chọn mô&nbsp;hình theo&nbsp;việc</h2>
+      <p class="dan">So chi phí để <mark>xong cả việc</mark>, không so giá từng lượt. Mô&nbsp;hình nhỏ làm sai, phải làm lại nhiều lần thì tổng lại đắt&nbsp;hơn.</p>
+    </div>
+    <div class="hai dau">
+      <div class="cot">
+        <div class="bang-chon" data-hien>
+          <h3>Việc nào, mô&nbsp;hình nào</h3>
+          <ol class="muc-mh">
+            <li><span class="ms" data-ms="lip" data-dang="dau" style="--co:44px" aria-hidden="true"></span><div><b>Mô&nbsp;hình nhỏ, nhanh</b><span>Việc đơn giản, có khuôn rõ: trích thông&nbsp;tin, phân loại, chuẩn hoá định&nbsp;dạng.</span></div></li>
+            <li><span class="ms" data-ms="lip" data-dang="dau" style="--co:56px" aria-hidden="true"></span><div><b>Mô&nbsp;hình cân bằng</b><span>Phần lớn việc hằng ngày: soạn thảo, tóm tắt, phân tích thông&nbsp;thường.</span></div></li>
+            <li><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui" style="--co:70px" aria-hidden="true"></span><div><b>Mô&nbsp;hình mạnh nhất</b><span>Lập kế&nbsp;hoạch, việc cần phán đoán, việc khó&nbsp;nhất.</span></div></li>
+          </ol>
+        </div>
+        <div class="bang-chon" data-hien>
+          <h3>Mức suy&nbsp;nghĩ (effort)</h3>
+          <p>Một số giao diện cho chọn AI suy&nbsp;nghĩ ít hay nhiều trước khi trả&nbsp;lời.</p>
+          <ul class="muc-nghi">
+            <li><span>Việc đơn giản?</span><span class="muc-ten"><span class="vach" data-n="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Thấp</span></li>
+            <li><span>Sai mà không ai phát hiện thì mất tiền, mất&nbsp;khách?</span><span class="muc-ten"><span class="vach" data-n="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cao</span></li>
+            <li><span>Việc dài, muốn giao rồi đi làm&nbsp;việc&nbsp;khác?</span><span class="muc-ten"><span class="vach" data-n="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cao nhất</span></li>
+            <li><span>Không thuộc các trường hợp&nbsp;trên</span><span class="muc-ten"><span class="vach" data-n="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Trung bình</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="truyen" style="--so:1">
+        <div class="tranh" data-hien>
+          <div class="ve" style="--nen:var(--hong-nhat)" aria-hidden="true">
+            <div class="canh-ve">
+              <div class="ms" data-ms="lip" data-mood="ngu"></div>
+              <svg class="may-photo" viewBox="0 0 120 112"><g stroke="#121016" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="4" width="50" height="22" rx="2" fill="#fff" transform="rotate(-6 55 15)"/><rect x="6" y="20" width="108" height="14" rx="5" fill="#B7C4FA"/><rect x="6" y="34" width="108" height="62" rx="8" fill="#fff"/><rect x="16" y="44" width="34" height="14" rx="3" fill="#24183D"/><circle cx="64" cy="51" r="4" fill="#86E39A"/><circle cx="78" cy="51" r="4" fill="#F07A95"/><path d="M16 74h60M18 96v10M102 96v10" fill="none"/><rect x="82" y="64" width="34" height="24" rx="2" fill="#fff" transform="rotate(10 99 76)"/></g></svg>
+            </div>
+            <div class="dong-nhan"><span class="giay-to" style="--r:-2deg">Mô&nbsp;hình mạnh nhất</span><span class="giay-to mo" style="--r:3deg">Photo tài&nbsp;liệu</span></div>
+          </div>
+          <p><b>Nhờ giám đốc đi photo</b>Giao mọi việc cho mô&nbsp;hình mạnh nhất: làm được, nhưng lãng&nbsp;phí.</p>
+        </div>
+        <div class="tranh" data-hien>
+          <div class="ve" style="--nen:#DDE4FC" aria-hidden="true">
+            <div class="canh-ve">
+              <div class="ms" data-ms="lip" data-mood="vui"></div>
+              <span class="giay-to" style="--r:-4deg">Kế&nbsp;hoạch →</span>
+              <div class="ms" data-ms="lip" data-mau="xanh"></div>
+            </div>
+            <div class="dong-nhan"><span class="giay-to" style="--r:-2deg">Mạnh: lập kế&nbsp;hoạch</span><span class="giay-to" style="--r:2deg">Vừa: làm theo</span></div>
+          </div>
+          <p><b>Mạnh lập kế&nbsp;hoạch, vừa làm theo</b>Một cách kết hợp hay&nbsp;dùng.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÙNG CLAUDE KHÔNG HẾT LƯỢT -->
+<section id="het-luot">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Dùng Claude không hết&nbsp;lượt</h2>
+      <p class="dan">Gói trả phí giới hạn lượt dùng theo khung vài giờ và theo tuần, tính chung cho mọi nơi dùng tài&nbsp;khoản&nbsp;đó.</p>
+    </div>
+    <div class="hai dau">
+      <div class="cot">
+        <h3 class="tieu-vua" style="margin:0">Vì sao hết lượt nhanh</h3>
+        <div class="minh-hoa ganh" data-hien>
+          <div class="chong" aria-hidden="true">
+            <span style="--c:var(--tia);--r:-3deg">Tin 1</span>
+            <span style="--c:var(--vang);--r:2deg">Tin 2</span>
+            <span style="--c:var(--la);--r:-1deg">Tin 3</span>
+            <span class="cham">⋮</span>
+            <span style="--c:var(--xanh);--r:3deg">Tin 48</span>
+            <span style="--c:var(--chanh);--r:-2deg">Tin 49</span>
+            <span class="giay-to" style="--r:2deg">Tài&nbsp;liệu đính kèm</span>
+            <div class="ms" data-ms="lip" data-mood="lo" style="--co:110px"></div>
+          </div>
+          <p class="loi"><small>Líp · tin&nbsp;nhắn thứ 50</small>Mỗi tin&nbsp;nhắn mới, mình đọc lại <b>toàn bộ</b> hội&nbsp;thoại và tài&nbsp;liệu đính kèm. Tin thứ 50 phải “gánh” cả 49 tin&nbsp;trước.</p>
+        </div>
+      </div>
+      <div class="cot">
+        <div class="han-muc" data-hien>
+          <p class="mono">Tài&nbsp;khoản chung của phòng</p>
+          <div class="nguoi" aria-hidden="true">
+            <svg viewBox="0 0 40 40" style="--c:var(--xanh)"><use href="#nguoi"/></svg><svg viewBox="0 0 40 40" style="--c:var(--vang)"><use href="#nguoi"/></svg><svg viewBox="0 0 40 40" style="--c:var(--la)"><use href="#nguoi"/></svg><svg viewBox="0 0 40 40" style="--c:var(--hong)"><use href="#nguoi"/></svg>
+          </div>
+          <p class="thanh"><span>Khung vài giờ</span><i aria-hidden="true"><i style="--w:78%"></i></i></p>
+          <p class="thanh"><span>Theo tuần</span><i aria-hidden="true"><i style="--w:56%"></i></i></p>
+          <p class="chu-han-muc">Ở LtL, mỗi phòng dùng chung một tài&nbsp;khoản nên <b>cả phòng dùng chung hạn&nbsp;mức</b>.</p>
+        </div>
+        <h3 class="tieu-vua" style="margin:6px 0 0">Cách tiết&nbsp;kiệm lượt</h3>
+        <ul class="tiet-kiem">
+          <li><b>Mỗi việc một hội&nbsp;thoại</b>Hội&nbsp;thoại dài thì bàn&nbsp;giao sang hội&nbsp;thoại&nbsp;mới.</li>
+          <li><b>Trích đúng phần cần của tài&nbsp;liệu dài</b>Trích ở một hội&nbsp;thoại riêng, rồi chỉ đưa phần đó vào hội&nbsp;thoại&nbsp;chính.</li>
+          <li><b>Chọn mô&nbsp;hình và mức suy&nbsp;nghĩ theo&nbsp;việc</b>Việc nhỏ không cần mô&nbsp;hình mạnh nhất, mức suy&nbsp;nghĩ&nbsp;cao.</li>
+          <li><b>Giao&nbsp;việc rõ ngay từ&nbsp;đầu</b>Đủ 6 thành phần (M4), đỡ phải sửa qua lại nhiều&nbsp;lần.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -632,13 +804,14 @@
 <section class="y-chinh" id="mang-ve">
   <div class="khung">
     <p class="chuong"><b>Chương 6</b> Mang về</p>
-    <h2 class="tieu-de">Năm ý mang về</h2>
+    <h2 class="tieu-de">Sáu ý mang về</h2>
     <ol>
       <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Không có công&nbsp;cụ tốt nhất, chỉ có công&nbsp;cụ phù hợp nhất với việc.</li>
       <li data-hien><div class="ms" data-ms="banh" data-mau="xanh"></div>Đánh giá công&nbsp;cụ theo 7 tiêu chí: năng lực, tiếng Việt, tài&nbsp;liệu, kết nối, mức tự chủ, dữ&nbsp;liệu, chi phí.</li>
       <li data-hien><div class="ms" data-ms="vuong" data-mau="vang"></div>Claude là công&nbsp;cụ chính của LtL; dùng công&nbsp;cụ khác cho ảnh, video, giọng&nbsp;nói, thiết&nbsp;kế.</li>
       <li data-hien><div class="ms" data-ms="co" data-mau="cam"></div>Dùng tài&nbsp;khoản công ty cho công việc để bảo vệ dữ&nbsp;liệu và giữ tài sản cho công ty.</li>
       <li data-hien><div class="ms" data-ms="hoa" data-mau="la"></div>Công&nbsp;cụ thay đổi liên tục: hiểu tiêu chí quan trọng hơn nhớ tên.</li>
+      <li data-hien><div class="ms" data-ms="tron" data-mau="tia"></div>Chọn mô&nbsp;hình và mức suy&nbsp;nghĩ theo việc. Mỗi việc một hội&nbsp;thoại để không hết lượt, nhất là khi cả phòng dùng chung tài&nbsp;khoản.</li>
     </ol>
   </div>
 </section>
@@ -680,6 +853,7 @@
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
     <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M3 · Công&nbsp;cụ AI</span></div>
+    <p class="tham-khao">Một số ý tham khảo từ <a href="https://nhatanh.ai/">nhatanh.ai</a> (Nhật&nbsp;Anh&nbsp;AI), đã viết lại cho bối cảnh LtL.</p>
   </div>
 </footer>
 

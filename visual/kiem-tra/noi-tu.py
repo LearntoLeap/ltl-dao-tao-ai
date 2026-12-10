@@ -12,6 +12,8 @@ CUM = [
     'dữ liệu', 'kế hoạch', 'báo cáo', 'văn bản', 'thông tin', 'nội dung', 'hình ảnh', 'âm thanh',
     'chỉ số', 'thời gian', 'chất lượng', 'cập nhật', 'bản quyền', 'thương hiệu', 'kiểm tra',
     'tuần này', 'tuần trước', 'đang dùng', 'lưu ý', 'vai trò',
+    'suy nghĩ', 'sản phẩm', 'chấm công', 'sự kiện', 'tư vấn', 'hội thoại', 'hạn mức', 'tiết kiệm',
+    'hoá đơn', 'kế toán', 'bằng chứng', 'đối chiếu', 'phỏng vấn', 'bàn giao', 'tin nhắn', 'đồng nghiệp',
     # tên riêng, cụm cố định
     'vibe coding', 'agentic coding', 'ra ngoài?', 'đúng chưa?', 'nhận diện?', 'điều khoản?',
     'Claude Cowork', 'Claude Code', 'Claude in Chrome', 'Gemini Notebook', 'ChatGPT Work', 'Google Apps Script',
@@ -39,6 +41,7 @@ for f in sys.argv[1:]:
             continue
         phan[i], n = mau.subn(lambda m: bang[m.group(0)], phan[i])
         dem += n
-    s = ''.join(phan).replace(' ', '&nbsp;')
+        phan[i] = phan[i].replace('\u00a0', '&nbsp;')  # chỉ phần chữ; trong <script>, <style> giữ nguyên ký tự
+    s = ''.join(phan)
     io.open(f, 'w', encoding='utf-8').write(s)
     print(f, dem)

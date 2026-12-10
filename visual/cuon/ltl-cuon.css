@@ -232,6 +232,8 @@ mark { background: none; color: inherit; box-shadow: inset 0 -.4em var(--vang); 
 .chan ul a:hover, .chan ul a[aria-current] { color: var(--muc); text-decoration: underline; text-underline-offset: 3px; }
 .chu-thuong-hieu { font: 900 clamp(44px, 12.2vw, 172px)/.85 var(--font); letter-spacing: -.055em; margin: 36px 0 22px; white-space: nowrap; }
 .chan .cuoi { display: flex; justify-content: space-between; gap: 16px; border-top: 2.5px solid var(--muc); padding-top: 12px; font: 500 13px var(--mono); }
+.chan .tham-khao { margin: 10px 0 0; font: 500 13px/1.5 var(--mono); color: var(--muc-2); }
+.chan .tham-khao a { color: inherit; }
 
 /* ---------- máy tính bảng, điện thoại ---------- */
 @media (max-width: 1000px) {

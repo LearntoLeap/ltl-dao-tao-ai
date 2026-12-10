@@ -69,6 +69,8 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .du-an-trong > div { background: var(--tia-nhat); border-radius: 16px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
 .du-an-trong b { width: 100%; font-size: 15px; }
 .ghi-chu { margin: 0; background: var(--vang); padding: 10px 12px; border-radius: 4px 4px 14px 4px; font: 500 14px/1.45 var(--mono); }
+.ghi-chu .quy-moi { display: block; margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--muc); font-weight: 700; }
+.ghi-chu .quy-moi small { display: block; font: 500 13px/1.35 var(--mono); color: var(--tim); }
 .du-an-hoi { display: flex; flex-wrap: wrap; gap: 8px; }
 .du-an-hoi span { flex: 1; text-align: center; padding: 8px 10px; border-radius: 12px; background: var(--chanh); font: 700 14px var(--font); white-space: nowrap; }
 .o-drive, .o-nho { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
@@ -108,8 +110,8 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .bong-y { margin: 0; background: #fff; border-radius: 18px 18px 18px 4px; padding: 10px 14px; font: 600 15px/1.35 var(--font); box-shadow: 0 0 0 2px var(--muc); justify-self: start; }
 
 /* 4.2 · tìm skill: bậc đi xuống */
-.doc-xuong h3 { font-size: clamp(20px, 1.8vw, 26px); }
-.tin-cay { justify-self: start; font: 700 13px var(--font); background: rgba(255, 255, 255, .75); border-radius: 99px; padding: 3px 11px; }
+.doc-xuong h3, .thang h3 { font-size: clamp(20px, 1.8vw, 26px); }
+.tin-cay, .nac { justify-self: start; font: 700 13px var(--font); background: rgba(255, 255, 255, .75); border-radius: 99px; padding: 3px 11px; }
 .kiem-ngoai { margin-top: clamp(32px, 4vw, 56px); }
 .nen-tang { margin-top: clamp(28px, 3vw, 40px); } .nen-tang .tieu-vua { margin: 0 8px 0 0; }
 
@@ -168,8 +170,24 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .cau-doan { min-height: 46px; }
 .cau-doan .dan-nhan { font-size: 14px; padding: 7px 14px; }
 
+/* 4.3 · câu chống bịa: bản kết quả có nhãn chỗ trống */
+.cau-chep { margin: 0; background: var(--giay); color: var(--muc); border-radius: 8px 26px 26px 26px; padding: 18px 22px 20px; display: grid; gap: 10px; justify-items: start; }
+.cau-chep p { margin: 0; font: 600 clamp(17px, 1.4vw, 19px)/1.55 var(--font); }
+.cho { display: inline-block; font: 700 14px/1.35 var(--mono); padding: 1px 7px; border-radius: 7px; background: var(--hong); color: var(--muc); white-space: nowrap; }
+.cho.n-mo { background: var(--vang); } .cho.n-uoc { background: var(--tia); }
+.bao-cao { background: #fff; color: var(--muc); border-radius: 26px; overflow: hidden; display: grid; }
+.bc-dau { margin: 0; padding: 12px 20px; background: var(--tim); color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font: 800 16px/1.3 var(--font); }
+.bc-dau small { font: 500 13px var(--mono); color: #EDE6FA; }
+.bao-cao dl { margin: 0; padding: 6px 20px; display: grid; }
+.bao-cao dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; align-items: baseline; }
+.bao-cao dl > div + div { border-top: 1.5px solid #E6E1EE; }
+.bao-cao dt { font-weight: 600; color: var(--muc-2); }
+.bao-cao dd { margin: 0; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.bao-cao dd small { width: 100%; font: 500 13px var(--mono); color: var(--muc-2); }
+.bao-cao .noi { padding: 4px 20px 18px; }
+
 /* 4.3 · kỹ thuật: bảng ghim */
-.ghim { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); align-items: start; }
+.ghim { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); align-items: start; }
 .ghi { position: relative; background: var(--c); border-radius: 8px 8px 26px 8px; padding: 28px 20px 20px; display: grid; gap: 8px; align-content: start; rotate: var(--r, 0deg); }
 .ghi::before { content: ""; position: absolute; top: 10px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--muc); }
 .ghi h3 { font: 800 clamp(18px, 1.5vw, 21px)/1.25 var(--font); margin: 0; }
@@ -178,7 +196,26 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .ghi.toi { --c: var(--muc); color: var(--giay); }
 .ghi.toi::before { background: var(--hong); }
 .ghim > :nth-child(4n+1) { --r: -1.2deg; } .ghim > :nth-child(4n+2) { --r: 1deg; }
-.ghim > :nth-child(4n+3) { --r: -.6deg; } .ghim > :nth-child(4n) { --r: 1.4deg; }
+.ghim > :nth-child(4n+3) { --r: -.6deg; } .ghim > :nth-child(4n) { --r: .8deg; }
+.phim { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-weight: 700; }
+.phim kbd { font: 800 15px var(--font); background: #fff; border: 2px solid var(--muc); border-radius: 8px; padding: 3px 10px; box-shadow: 0 3px 0 var(--muc); }
+
+/* 4.3 · bàn giao sang hội thoại mới */
+.chuyen-giao { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.chuyen-giao > .mui { font: 900 30px var(--font); }
+.ht { background: #fff; border: 2.5px solid var(--muc); border-radius: 24px; overflow: hidden; display: grid; align-content: start; }
+.ht-ten { margin: 0; padding: 9px 16px; background: var(--muc); color: var(--giay); font: 800 15px var(--font); }
+.ht.moi .ht-ten { background: var(--tim); color: #fff; }
+.ht-than { padding: 14px; display: grid; gap: 8px; }
+.ht-than .vach { display: block; height: 10px; width: var(--w); border-radius: 99px; background: #E3DEEA; }
+.ht-than .vach:nth-child(even) { justify-self: end; background: var(--tia); }
+.ht-than .giay-to { justify-self: end; background: var(--vang); }
+.to-ban-giao { background: var(--vang); border-radius: 6px 6px 26px 6px; padding: 20px 22px 22px; box-shadow: 0 0 0 2.5px var(--muc); rotate: -1deg; display: grid; gap: 12px; }
+.to-ban-giao .tieu-vua { margin: 0; }
+.to-ban-giao .so-tron li { font-size: 16px; }
+
+/* 4.3 · thang 4 nấc tự kiểm */
+.thang .cau { font: 500 14px/1.5 var(--mono); }
 
 /* 4.3 · vòng phản hồi */
 .vong-lap { position: relative; width: min(100%, 460px); aspect-ratio: 1; margin-inline: auto; }
@@ -225,6 +262,8 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
   .o-noi, .ke-hoach { min-height: 0; }
   .xen .mui-ten { display: none; }
   .bac.doc-xuong > * { min-height: 0; }
+  .chuyen-giao { grid-template-columns: 1fr; }
+  .chuyen-giao > .mui { rotate: 90deg; justify-self: center; line-height: 1.3; }
 }
 @media (max-width: 600px) {
   .cap { grid-template-columns: 1fr; } .cap .mui { rotate: 90deg; justify-self: center; line-height: 1.3; }
@@ -232,7 +271,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
   .o-drive, .o-nho { grid-template-columns: 1fr; justify-items: center; }
 }
 @media (max-width: 480px) {
-  .ho-so, .ghim { grid-template-columns: 1fr; }
+  .ho-so, .ghim, .bao-cao dl > div { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -318,12 +357,12 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
       <p class="dan">Mỗi loại là một tập hồ sơ Líp cần. Bài mẫu tốt hay bị bỏ qua nhất, mà lại hiệu&nbsp;quả nhất.</p>
     </div>
     <div class="ho-so" data-hien>
-      <div class="tap" style="--c:var(--tia)"><h3>Tri thức nền</h3><p>Công ty, sản phẩm, giải pháp.</p><span class="vd">Hồ sơ năng lực</span></div>
-      <div class="tap" style="--c:var(--xanh)"><h3>Quy&nbsp;trình, quy định</h3><p>Cách công ty làm&nbsp;việc.</p><span class="vd">Quy&nbsp;trình triển khai, bàn giao</span></div>
+      <div class="tap" style="--c:var(--tia)"><h3>Tri thức nền</h3><p>Công ty, sản&nbsp;phẩm, giải pháp.</p><span class="vd">Hồ sơ năng lực</span></div>
+      <div class="tap" style="--c:var(--xanh)"><h3>Quy&nbsp;trình, quy định</h3><p>Cách công ty làm&nbsp;việc.</p><span class="vd">Quy&nbsp;trình triển khai, bàn&nbsp;giao</span></div>
       <div class="tap" style="--c:var(--vang)"><h3>Mẫu biểu</h3><p>Khung chuẩn của văn&nbsp;bản.</p><span class="vd">Mẫu hợp đồng, biên bản</span></div>
       <div class="tap" style="--c:var(--chanh)"><h3>Dữ&nbsp;liệu</h3><p>Dạng bảng, cập&nbsp;nhật thường xuyên.</p><span class="vd">Bảng giá, danh mục thiết bị</span></div>
       <div class="tap" style="--c:var(--cam)"><h3>Căn cứ pháp lý</h3><p>Văn&nbsp;bản pháp luật liên quan.</p><span class="vd">Thông tư, nghị quyết</span></div>
-      <div class="tap" style="--c:var(--hong)"><h3>Bài mẫu tốt</h3><p>Sản phẩm chất&nbsp;lượng đã làm.</p><span class="vd">Bài đăng có tương tác tốt</span><span class="dan-nhan den">Hiệu&nbsp;quả nhất</span></div>
+      <div class="tap" style="--c:var(--hong)"><h3>Bài mẫu tốt</h3><p>Sản&nbsp;phẩm chất&nbsp;lượng đã làm.</p><span class="vd">Bài đăng có tương tác tốt</span><span class="dan-nhan den">Hiệu&nbsp;quả nhất</span></div>
       <div class="tap" style="--c:var(--la)"><h3>Bộ nhận diện</h3><p>Quy chuẩn hình&nbsp;ảnh, giọng văn.</p><span class="vd">Logo, màu, font, cách xưng hô</span></div>
       <div class="o-lip"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Một bài mẫu tốt giúp mình hiểu “thế nào là đạt” nhanh hơn mọi lời mô tả.</p></div>
     </div>
@@ -395,11 +434,11 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
           <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
             <div class="bong"><small>Bạn</small><p><span class="kep">ghi-chu-cuoc-hop.docx</span></p><p>Tóm tắt giúp mình. Chỉ dựa vào tài&nbsp;liệu đính kèm; không có thì ghi “không có trong tài&nbsp;liệu”.</p></div>
           </div>
-          <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Mình chỉ dùng file này. Sang hội thoại mới, bạn gửi lại nhé.</p></div>
+          <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Mình chỉ dùng file này. Sang hội&nbsp;thoại mới, bạn gửi lại nhé.</p></div>
         </div>
         <div class="cot">
-          <h3 class="tieu-vua">Đính kèm trong hội thoại</h3>
-          <p>Chỉ dùng trong hội thoại đó. Hội thoại mới phải đính kèm lại.</p>
+          <h3 class="tieu-vua">Đính kèm trong hội&nbsp;thoại</h3>
+          <p>Chỉ dùng trong hội&nbsp;thoại đó. Hội&nbsp;thoại mới phải đính kèm lại.</p>
           <div class="dong-nhan"><span class="dan-nhan vang">Dùng khi: việc một lần</span></div>
         </div>
       </div>
@@ -409,13 +448,17 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
           <p class="du-an-ten">Project của một mảng việc</p>
           <div class="du-an-trong">
             <div><b>Tài&nbsp;liệu</b><span class="giay-to">Hồ sơ năng lực</span><span class="giay-to">Bảng giá hiện hành</span><span class="giay-to">Bài mẫu tốt</span></div>
-            <div><b>Hướng dẫn</b><p class="ghi-chu">Luôn dùng số liệu trong tài&nbsp;liệu, không tự đưa số. Văn phong trang trọng.</p></div>
+            <div><b>Hướng dẫn</b><p class="ghi-chu">Luôn dùng số liệu trong tài&nbsp;liệu, không tự đưa số. Văn phong trang trọng.<span class="quy-moi">+ Xưng “chúng tôi”, không xưng “mình”.<small>nhắc lần 2 → ghi thành quy&nbsp;tắc</small></span></p></div>
           </div>
-          <div class="du-an-hoi"><span>Hội thoại 1</span><span>Hội thoại 2</span><span>Hội thoại 3</span></div>
+          <div class="du-an-hoi"><span>Hội&nbsp;thoại 1</span><span>Hội&nbsp;thoại 2</span><span>Hội&nbsp;thoại 3</span></div>
         </div>
         <div class="cot">
           <h3 class="tieu-vua">Project</h3>
-          <p>Bộ tài&nbsp;liệu và hướng dẫn cố định, dùng chung cho mọi hội thoại trong đó. Mở hội thoại mới là giao&nbsp;việc luôn.</p>
+          <p>Bộ tài&nbsp;liệu và hướng dẫn cố định, dùng chung cho mọi hội&nbsp;thoại trong đó. Mở hội&nbsp;thoại mới là giao&nbsp;việc luôn.</p>
+          <ul class="bon-tu">
+            <li style="--c:var(--vang)"><span><b>Nhắc lần thứ hai thì ghi thành quy&nbsp;tắc</b> trong hướng dẫn, khỏi phải nhắc nữa.</span></li>
+            <li style="--c:var(--xanh)"><span><b>Giữ hướng dẫn ngắn</b> (cả file context): quy&nbsp;tắc chính và “mục lục” trỏ tới tài&nbsp;liệu. Dài quá, AI dễ bỏ sót và tốn lượt.</span></li>
+          </ul>
           <p class="nho">Có trong Claude, ChatGPT; Gemini&nbsp;Notebook có bản tương tự, gọi là Notebook.</p>
           <div class="dong-nhan"><span class="dan-nhan xanh">Dùng khi: một mảng việc thường xuyên</span></div>
         </div>
@@ -485,7 +528,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
         </div>
         <div class="cot">
           <h3 class="tieu-vua">Bộ nhớ của AI</h3>
-          <p>Một số công&nbsp;cụ tự ghi nhớ thông&nbsp;tin chung về bạn qua các hội thoại. Tiện, nhưng không thay được source chuẩn.</p>
+          <p>Một số công&nbsp;cụ tự ghi nhớ thông&nbsp;tin chung về bạn qua các hội&nbsp;thoại. Tiện, nhưng không thay được source chuẩn.</p>
           <div class="dong-nhan"><span class="dan-nhan">Dùng cho: thông&nbsp;tin chung về bạn</span></div>
         </div>
       </div>
@@ -625,7 +668,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
   <div class="khung">
     <p class="chuong"><b>4.3</b> Prompt giao&nbsp;việc</p>
     <h2 class="cau-xen" data-hien>Bớt câu thần chú.<br>Thêm <span class="chu-sap" aria-hidden="true"><span>b</span><span>ố</span><span>i</span> <span>c</span><span>ả</span><span>n</span><span>h</span></span><span class="an-di">bối cảnh</span>.</h2>
-    <p class="dan">Prompt là toàn bộ những gì bạn đưa cho AI: yêu cầu, bối cảnh, tài&nbsp;liệu, ví dụ. Giao&nbsp;việc như cho đồng nghiệp giỏi nhưng mới vào công ty.</p>
+    <p class="dan">Prompt là toàn bộ những gì bạn đưa cho AI: yêu cầu, bối cảnh, tài&nbsp;liệu, ví dụ. Giao&nbsp;việc như cho đồng&nbsp;nghiệp giỏi nhưng mới vào công ty.</p>
     <div class="dong-nhan"><span class="dan-nhan vien">Prompt engineering: tìm câu chữ hay</span><span class="mui-ten" aria-hidden="true">→</span><span class="dan-nhan chanh">Context engineering: đúng và đủ bối cảnh</span></div>
   </div>
 </section>
@@ -651,8 +694,8 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
         <div class="khung-chat">
           <div class="tin toi"><span class="ava" aria-hidden="true">B</span>
             <div class="bong lenh"><small>Lời giao&nbsp;việc của bạn</small>
-              <p data-p="v"><span class="nhan-gan">Vai&nbsp;trò</span>Bạn là chuyên viên tổ chức sự kiện nội&nbsp;bộ, làm&nbsp;việc thực tế, chu đáo.</p>
-              <p data-p="b"><span class="nhan-gan">Bối cảnh</span>Công ty tổ chức buổi chia sẻ “AI cho dân văn&nbsp;phòng”, 15:00 thứ Sáu, phòng họp tầng 3, cho 20 đồng nghiệp chưa rành AI. Mục đích: ai cũng thử được AI cho một việc thật.</p>
+              <p data-p="v"><span class="nhan-gan">Vai&nbsp;trò</span>Bạn là chuyên viên tổ chức sự&nbsp;kiện nội&nbsp;bộ, làm&nbsp;việc thực tế, chu đáo.</p>
+              <p data-p="b"><span class="nhan-gan">Bối cảnh</span>Công ty tổ chức buổi chia sẻ “AI cho dân văn&nbsp;phòng”, 15:00 thứ Sáu, phòng họp tầng 3, cho 20 đồng&nbsp;nghiệp chưa rành AI. Mục đích: ai cũng thử được AI cho một việc thật.</p>
               <p data-p="n"><span class="nhan-gan">Nhiệm vụ</span>Soạn kế&nbsp;hoạch tổ chức buổi chia sẻ nội&nbsp;bộ.</p>
               <p data-p="t"><span class="nhan-gan">Tiêu chí, ràng buộc</span>Buổi dài 90 phút, có ít nhất 30 phút thực hành. Mỗi việc chuẩn bị có người phụ trách và hạn. Không quá 1 trang.</p>
               <p data-p="d"><span class="nhan-gan">Định dạng đầu ra</span>Chương trình và phân công trình bày dạng bảng.</p>
@@ -675,6 +718,31 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
   </div>
 </section>
 
+<!-- 4.3 · CÂU CHỐNG BỊA -->
+<section class="nen-toi" id="chong-bia">
+  <div class="khung hai">
+    <div class="cot">
+      <h2 class="tieu-de">Câu chống bịa</h2>
+      <p class="dan">Biến chỗ Líp có thể bịa thành <mark>chỗ bạn thấy ngay</mark> để bổ sung.</p>
+      <blockquote class="cau-chep" data-hien>
+        <span class="nhan-gan">Chép dùng ngay</span>
+        <p>“Chỉ dùng thông&nbsp;tin trong tài&nbsp;liệu tôi đưa. Chỗ nào thiếu, ghi <span class="cho">[cần bổ sung]</span>; chỗ nào đọc không rõ, ghi <span class="cho n-mo">[không rõ]</span>; không tự điền. Phần nào là ước lượng thì đánh dấu rõ.”</p>
+      </blockquote>
+      <div class="dong-nhan"><span class="dan-nhan vang">Dùng khi có số&nbsp;liệu, tên riêng, căn cứ</span><span class="dan-nhan tia">Ghi vào hướng dẫn Project, skill nội&nbsp;bộ</span></div>
+    </div>
+    <div class="bao-cao" data-hien>
+      <p class="bc-dau"><span>Báo&nbsp;cáo sau buổi chia sẻ</span><small>nguồn: diem-danh.xlsx, ghi-chep.jpg</small></p>
+      <dl>
+        <div><dt>Số người tham dự</dt><dd>18</dd></div>
+        <div><dt>Chi phí in tài&nbsp;liệu</dt><dd><span class="cho">[cần bổ sung]</span></dd></div>
+        <div><dt>Người lo máy chiếu</dt><dd><span class="cho n-mo">[không rõ]</span><small>chữ viết tay bị nhoè</small></dd></div>
+        <div><dt>Số người muốn học tiếp</dt><dd>khoảng 12 <span class="cho n-uoc">[ước lượng]</span></dd></div>
+      </dl>
+      <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Không có trong tài&nbsp;liệu thì mình ghi rõ, không tự điền.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 4.3 · KỸ THUẬT -->
 <section id="ky-thuat">
   <div class="khung">
@@ -684,11 +752,12 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
     </div>
     <div class="ghim" data-hien>
       <div class="ghi" style="--c:var(--vang)"><h3>Chia nhỏ việc lớn</h3><p>Dàn ý → duyệt dàn ý → viết từng phần → rà soát tổng thể.</p></div>
-      <div class="ghi" style="--c:var(--tia)"><h3>Bảo AI hỏi lại</h3><p class="cau">“Trước khi làm, hãy hỏi tôi những thông&nbsp;tin bạn còn thiếu.”</p></div>
-      <div class="ghi" style="--c:var(--xanh)"><h3>Duyệt cách làm trước</h3><p class="cau">“Đề xuất cách bạn sẽ làm. Tôi duyệt rồi bạn mới làm.”</p></div>
-      <div class="ghi" style="--c:var(--chanh)"><h3>Cho ví dụ</h3><p>Đưa 1–3 mẫu tốt để AI bắt chước cấu trúc và văn phong.</p></div>
-      <div class="ghi" style="--c:var(--cam)"><h3>Bảo AI tự kiểm&nbsp;tra</h3><p class="cau">“Đối chiếu kết&nbsp;quả với yêu cầu, liệt kê điểm bạn chưa chắc.”</p></div>
-      <div class="ghi" style="--c:var(--la)"><h3>Nhờ AI viết prompt</h3><p class="cau">“Viết giúp tôi lời giao&nbsp;việc soạn kế&nbsp;hoạch sự kiện, có chỗ trống để điền.”</p></div>
+      <div class="ghi" style="--c:var(--tia)"><h3>Để AI phỏng&nbsp;vấn mình</h3><p class="cau">“Trước khi làm, phỏng&nbsp;vấn tôi: mỗi lần một câu, kèm gợi ý trả lời. Hỏi xong, tóm tắt yêu cầu để tôi duyệt.”</p><p>Sửa lúc còn là yêu cầu rẻ hơn sửa khi đã làm xong.</p></div>
+      <div class="ghi" style="--c:var(--hong)"><h3>Nói thay vì gõ</h3><p class="phim"><kbd>Windows</kbd> + <kbd>H</kbd> đọc chính tả</p><p>Nói như giao&nbsp;việc cho đồng&nbsp;nghiệp. Đọc lại, sửa chỗ máy nghe nhầm, thường là tên riêng.</p></div>
+      <div class="ghi" style="--c:var(--xanh)"><h3>Duyệt cách làm&nbsp;trước</h3><p class="cau">“Đề xuất cách bạn sẽ làm. Tôi duyệt rồi bạn mới làm.”</p></div>
+      <div class="ghi" style="--c:var(--chanh)"><h3>Cho ví dụ</h3><p>Đưa 1–3 mẫu tốt. <b>Một mẫu thật đáng giá hơn mười tính từ</b> như “hiện đại”, “chuyên nghiệp”.</p><p>Nói rõ phần nào giữ, phần nào đổi.</p></div>
+      <div class="ghi" style="--c:var(--cam)"><h3>Bảo AI tự kiểm&nbsp;tra</h3><p class="cau">“Đối&nbsp;chiếu kết&nbsp;quả với yêu cầu, liệt kê điểm bạn chưa chắc.”</p></div>
+      <div class="ghi" style="--c:var(--la)"><h3>Nhờ AI viết prompt</h3><p class="cau">“Viết giúp tôi lời giao&nbsp;việc soạn kế&nbsp;hoạch sự&nbsp;kiện, có chỗ trống để điền.”</p></div>
       <div class="ghi" style="--c:var(--hong)"><h3>Bật suy luận</h3><p>Cho việc phức tạp: phân tích, tính toán, lập kế&nbsp;hoạch, so sánh phương án.</p></div>
       <div class="ghi toi"><h3>Lưu vào thư viện</h3><p>Prompt dùng tốt: lưu thành mẫu có chỗ trống. Dùng rất thường xuyên: nâng thành Project hoặc skill.</p></div>
     </div>
@@ -718,9 +787,62 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
       <h2 class="tieu-de">Phản hồi cụ thể</h2>
       <p class="dan">Bản đầu hiếm khi hoàn hảo. Sửa qua lại là cách dùng AI bình thường.</p>
       <div class="cap" data-hien><p class="kem"><small>Chung chung</small>“Viết lại hay hơn.”</p><span class="mui" aria-hidden="true">→</span><p class="tot"><small>Cụ thể</small>“Đoạn 2 quá dài, rút còn 3 câu, giữ nguyên số liệu.”</p></div>
-      <div class="cap" data-hien><p class="kem"><small>Chung chung</small>“Chưa đúng ý.”</p><span class="mui" aria-hidden="true">→</span><p class="tot"><small>Cụ thể</small>“Giọng văn quá quảng cáo. Viết như chuyên gia tư vấn, bỏ từ ‘tuyệt vời’, ‘đột phá’.”</p></div>
-      <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi"><small>Líp</small>Hội thoại dài, lạc hướng? Nhờ mình tóm tắt điều đã thống nhất, rồi mở hội thoại mới với bản tóm tắt đó.</p></div>
+      <div class="cap" data-hien><p class="kem"><small>Chung chung</small>“Chưa đúng ý.”</p><span class="mui" aria-hidden="true">→</span><p class="tot"><small>Cụ thể</small>“Giọng văn quá quảng cáo. Viết như chuyên gia tư&nbsp;vấn, bỏ từ ‘tuyệt vời’, ‘đột phá’.”</p></div>
     </div>
+  </div>
+</section>
+
+<!-- 4.3 · BÀN GIAO SANG HỘI THOẠI MỚI -->
+<section id="ban-giao">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Bàn&nbsp;giao sang hội&nbsp;thoại mới</h2>
+      <p class="dan">Hội&nbsp;thoại càng dài, Líp càng dễ quên, dễ bịa, mỗi tin&nbsp;nhắn càng tốn lượt. Nhờ Líp viết lời nhắn bàn&nbsp;giao, dán vào đầu hội&nbsp;thoại mới.</p>
+    </div>
+    <div class="chuyen-giao">
+      <div class="ht" data-hien>
+        <p class="ht-ten">Hội&nbsp;thoại cũ · rất dài</p>
+        <div class="ht-than">
+          <span class="vach" style="--w:62%"></span><span class="vach" style="--w:48%"></span><span class="vach" style="--w:80%"></span><span class="vach" style="--w:40%"></span><span class="vach" style="--w:70%"></span>
+          <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Đã chốt giọng văn nào nhỉ?</p></div>
+        </div>
+      </div>
+      <span class="mui" aria-hidden="true">→</span>
+      <div class="to-ban-giao" data-hien>
+        <h3 class="tieu-vua">Lời nhắn bàn&nbsp;giao</h3>
+        <ol class="so-tron" style="--c:var(--muc);--c2:var(--vang)">
+          <li><span><b>Đã xong:</b> dàn ý, phần 1 và 2.</span></li>
+          <li><span><b>Còn lại, theo thứ tự:</b> phần 3, rồi phần tóm tắt.</span></li>
+          <li><span><b>Tài&nbsp;liệu ở đâu:</b> thư mục BaoCao_TongKet trên Drive.</span></li>
+          <li><span><b>Đã chốt, kèm lý do:</b> văn phong trang trọng, vì gửi ban giám đốc.</span></li>
+        </ol>
+      </div>
+      <span class="mui" aria-hidden="true">→</span>
+      <div class="ht moi" data-hien>
+        <p class="ht-ten">Hội&nbsp;thoại mới</p>
+        <div class="ht-than">
+          <span class="giay-to">Lời nhắn bàn&nbsp;giao · 4 mục</span>
+          <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi">Rõ rồi. Mình làm tiếp phần 3.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.3 · THANG 4 NẤC TỰ KIỂM -->
+<section class="nen-vang" id="tu-kiem">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Thang&nbsp;4&nbsp;nấc tự&nbsp;kiểm</h2>
+      <p class="dan">Để Líp tự kiểm trước khi bạn kiểm. Việc càng quan trọng, càng leo cao.</p>
+    </div>
+    <div class="bac thang" style="--so:4">
+      <div style="--c:var(--chanh);--h:.3" data-hien><span class="nac">Nấc 1</span><h3>Tự đối&nbsp;chiếu</h3><p>So kết&nbsp;quả với từng tiêu chí đã giao, liệt kê điểm chưa chắc.</p></div>
+      <div style="--c:var(--xanh);--h:.8" data-hien><span class="nac">Nấc 2</span><h3>Hỏi lại</h3><p class="cau">“Đã làm đủ hết yêu cầu chưa? Còn gì bỏ sót?”</p><p>Lần hỏi này Líp thường tìm thêm chỗ thiếu.</p></div>
+      <div style="--c:var(--tia);--h:1.3" data-hien><span class="nac">Nấc 3</span><h3>Đòi bằng&nbsp;chứng</h3><p>Đặt điều kiện “xong” kiểm được: đủ 25 hạng mục, tổng tiền khớp từng dòng cộng lại.</p></div>
+      <div style="--c:var(--hong);--h:1.8" data-hien><span class="nac">Nấc 4</span><h3>Người soát thứ hai</h3><p>Hội&nbsp;thoại mới, không có lịch sử: đưa kết&nbsp;quả và yêu cầu gốc, nhờ tìm lỗi.</p><div class="ms troi" data-ms="lip" data-mood="vui"></div></div>
+    </div>
+    <p class="chot">Sau 4 nấc, <mark>bạn vẫn là người kiểm cuối</mark>, theo bảng soát ngay dưới đây.</p>
   </div>
 </section>
 
@@ -740,7 +862,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
       <fieldset>
         <legend>Soát trước khi dùng</legend>
         <label><input type="checkbox"><span><b>Số liệu, phép tính</b>Đúng với nguồn chưa? Cộng trừ đúng&nbsp;chưa?</span></label>
-        <label><input type="checkbox"><span><b>Tên riêng</b>Tên người, tên sản phẩm đúng&nbsp;chưa?</span></label>
+        <label><input type="checkbox"><span><b>Tên riêng</b>Tên người, tên sản&nbsp;phẩm đúng&nbsp;chưa?</span></label>
         <label><input type="checkbox"><span><b>Căn cứ, trích dẫn</b>Văn&nbsp;bản có thật, còn hiệu lực, đúng điều&nbsp;khoản?</span></label>
         <label><input type="checkbox"><span><b>Chuẩn công ty</b>Đúng mẫu, đúng giọng văn, đúng bộ nhận&nbsp;diện?</span></label>
         <label><input type="checkbox"><span><b>Chính tả, trình bày</b>Đọc lại một lượt.</span></label>
@@ -778,6 +900,8 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
         <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><span class="cau">Tin ngay kết&nbsp;quả đầu tiên</span><span class="goi">Lật xem →</span></span><span class="mat-sau">Sai sót lọt ra ngoài. Sửa: kiểm duyệt trước khi dùng.</span></span></button>
         <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><span class="cau">Gõ từ khoá như tìm Google</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI không biết bạn cần gì. Sửa: viết thành câu giao&nbsp;việc đầy đủ.</span></span></button>
         <button class="lat" aria-pressed="false" style="--c:var(--hong)"><span class="trong"><span class="mat-truoc"><span class="cau">Phản hồi chung chung: “chưa hay”</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI sửa lung tung. Sửa: chỉ rõ chỗ nào, sửa thế nào.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--la)"><span class="trong"><span class="mat-truoc"><span class="cau">Một hội&nbsp;thoại kéo dài cho mọi việc</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI quên, bịa, tốn lượt. Sửa: mỗi việc một hội&nbsp;thoại; dài thì bàn&nbsp;giao sang hội&nbsp;thoại mới.</span></span></button>
+        <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><span class="cau">Không cho AI chỗ để nói “không biết”</span><span class="goi">Lật xem →</span></span><span class="mat-sau">AI tự điền cho đủ. Sửa: thêm câu chống bịa, để AI ghi [cần bổ sung], [không rõ].</span></span></button>
       </div>
     </div>
   </div>
@@ -787,13 +911,14 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 <section class="y-chinh" id="mang-ve">
   <div class="khung">
     <p class="chuong"><b>M4</b> Mang về</p>
-    <h2 class="tieu-de">Năm ý mang về</h2>
+    <h2 class="tieu-de">Sáu ý mang về</h2>
     <ol>
       <li data-hien><div class="ms" data-ms="ngu-canh"></div>Source quyết định chất&nbsp;lượng: rác vào, rác ra. Mỗi tài&nbsp;liệu một bản chuẩn, có người phụ trách.</li>
       <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Đặt đúng chỗ: đính kèm cho việc một lần, Project cho việc thường xuyên, skill cho quy&nbsp;trình chuẩn, file context cho dự án dài.</li>
       <li data-hien><div class="ms" data-ms="tron" data-mau="tia"></div>Skill là sổ tay quy&nbsp;trình cho AI. Skill bên ngoài phải kiểm&nbsp;tra trước khi dùng.</li>
       <li data-hien><div class="ms" data-ms="giao-viec"></div>Giao&nbsp;việc đủ 6 phần. Bối cảnh và tiêu chí hay bị thiếu nhất.</li>
       <li data-hien><div class="ms" data-ms="kiem-duyet"></div>Phản hồi cụ thể, kiểm duyệt trước khi dùng. Bạn chịu trách nhiệm kết&nbsp;quả cuối cùng.</li>
+      <li data-hien><div class="ms" data-ms="hoa" data-mau="hong"></div>Cho AI chỗ nói “không biết” bằng câu chống bịa, để AI tự kiểm theo 4 nấc, hội&nbsp;thoại dài thì bàn&nbsp;giao sang hội&nbsp;thoại mới.</li>
     </ol>
   </div>
 </section>
@@ -835,6 +960,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
     <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M4 · Dùng AI hiệu&nbsp;quả</span></div>
+    <p class="tham-khao">Một số ý tham khảo từ <a href="https://nhatanh.ai/">nhatanh.ai</a> (Nhật&nbsp;Anh&nbsp;AI), đã viết lại cho bối cảnh LtL.</p>
   </div>
 </footer>
 

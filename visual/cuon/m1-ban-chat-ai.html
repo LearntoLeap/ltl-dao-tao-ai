@@ -70,8 +70,37 @@
 .ket-qua .loi-kq { font-weight: 600; text-align: center; max-width: 24ch; margin: 8px 0 0; min-height: 3em; }
 .chot { font: 800 clamp(22px, 2.4vw, 34px)/1.3 var(--font); letter-spacing: -.02em; max-width: 36ch; margin: 36px 0 0; }
 
+/* xét từng đầu việc: bảng đánh dấu ba điểm */
+.ba-diem { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 700; }
+.ba-diem li { display: flex; align-items: center; gap: 10px; }
+.so-diem { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 800 15px var(--font); }
+.bang-viec { max-width: 1000px; background: #fff; border: 2.5px solid var(--muc); border-radius: 28px; padding: 4px 22px; }
+.hang-viec { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, 48px) minmax(0, 1fr); gap: 10px 14px; align-items: center; padding: 14px 0; }
+.hang-viec + .hang-viec { border-top: 2px solid #E4E0EA; }
+.hang-viec > :nth-child(2), .hang-viec > :nth-child(3), .hang-viec > :nth-child(4) { justify-self: center; }
+.dau-bang { font: 700 14px var(--font); color: var(--muc-2); padding-block: 12px 8px; }
+.ten-viec { font-weight: 700; line-height: 1.35; }
+.ten-viec small { display: block; font: 500 13px var(--mono); color: var(--muc-2); margin-top: 2px; }
+.tich { width: 38px; height: 38px; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 2px dashed #8E889C; background: #fff; }
+.tich::after { content: ""; width: 12px; height: 3px; border-radius: 2px; background: #8E889C; }
+.tich.co, .tich[aria-pressed="true"] { border: 2.5px solid var(--muc); background: var(--la); }
+.tich.co::after, .tich[aria-pressed="true"]::after { width: 9px; height: 16px; border-radius: 1px; background: none; border: solid var(--muc); border-width: 0 3.5px 3.5px 0; rotate: 45deg; translate: 0 -2px; }
+button.tich { cursor: pointer; border: 2.5px solid var(--muc); }
+button.tich:hover { background: var(--tia-nhat); }
+.thu-viec { border-top: 2.5px dashed var(--muc) !important; }
+.kq { display: inline-block; font: 700 15px/1.3 var(--font); padding: 7px 14px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 2px var(--muc); }
+.kq.du { background: var(--muc); color: var(--giay); }
+.trong-dung { max-width: 1000px; margin-top: clamp(28px, 3.4vw, 44px); }
+.trong-dung .tieu-vua { margin: 0; }
+
 @media (max-width: 820px) {
   .hang-cong-thuc { grid-template-columns: 1fr 1fr; gap: 26px 12px; } .hang-cong-thuc .dau-nhan { display: none; } .ket-qua { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .hang-viec { grid-template-columns: minmax(0, 1fr) repeat(3, 38px); gap: 10px; }
+  .hang-viec > :last-child { grid-column: 1 / -1; }
+  .dau-bang > :last-child { display: none; }
+  .tich { width: 34px; height: 34px; }
 }
 </style>
 </head>
@@ -121,7 +150,7 @@
       <p class="dan">Dùng bằng tiếng Việt, không cần lập trình. Việc mất vài giờ nay còn vài phút, nếu biết giao&nbsp;việc.</p>
     </div>
     <div class="ba">
-      <div class="khoi-chu" data-hinh="banh" data-mau="tia" data-hien><p>Trường Tiểu học, THCS muốn người tư vấn AI là người dùng AI thật</p></div>
+      <div class="khoi-chu" data-hinh="banh" data-mau="tia" data-hien><p>Trường Tiểu học, THCS muốn người tư&nbsp;vấn AI là người dùng AI thật</p></div>
       <div class="khoi-chu" data-hinh="hoa" data-mau="chanh" data-hien><p>Trường, Phòng/Sở GD&amp;ĐT được yêu cầu chuyển đổi số, đưa AI vào giáo dục (NQ&nbsp;57, NQ&nbsp;71)</p></div>
       <div class="khoi-chu" data-hinh="vuong" data-mau="#B7C4FA" data-hien><p>Đội 20 người làm được việc của một đội lớn hơn</p></div>
     </div>
@@ -145,7 +174,7 @@
         </div>
         <div class="cot">
           <h3 class="tieu-vua">Líp chưa biết</h3>
-          <div class="dong-nhan"><span class="dan-nhan vien">Khách hàng là ai</span><span class="dan-nhan vien">Sản phẩm có gì</span><span class="dan-nhan vien">Văn phong công ty</span><span class="dan-nhan hong">Khi nào mình sai</span></div>
+          <div class="dong-nhan"><span class="dan-nhan vien">Khách hàng là ai</span><span class="dan-nhan vien">Sản&nbsp;phẩm có gì</span><span class="dan-nhan vien">Văn phong công ty</span><span class="dan-nhan hong">Khi nào mình sai</span></div>
         </div>
       </div>
     </div>
@@ -180,7 +209,7 @@
       <h2 class="tieu-de">Thử giao&nbsp;việc</h2>
       <p class="ke-chuyen" data-chu>Bạn cần poster cho buổi chia sẻ nội&nbsp;bộ về AI. Bạn gõ đúng một câu.</p>
       <div class="khung-chat" data-hien>
-        <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Làm giúp mình một poster cho sự kiện.</p></div>
+        <div class="tin toi"><span class="ava" aria-hidden="true">B</span><p class="bong"><small>Bạn</small>Làm giúp mình một poster cho sự&nbsp;kiện.</p></div>
         <div class="tin"><span class="ava"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><p class="bong"><small>Líp</small>Xong rồi! Mình làm trong 3 giây.</p></div>
       </div>
     </div>
@@ -192,7 +221,7 @@
         <p class="tt">Thời&nbsp;gian: ........ · Địa điểm: ........</p>
       </div>
       <div class="dong-nhan">
-        <span class="dan-nhan hong">Sự kiện gì? Ngày nào?</span><span class="dan-nhan vang">Sai màu LtL</span>
+        <span class="dan-nhan hong">Sự&nbsp;kiện gì? Ngày nào?</span><span class="dan-nhan vang">Sai màu LtL</span>
         <span class="dan-nhan cam">Tự bịa khẩu hiệu</span><span class="dan-nhan tia">Ai dùng cũng được</span>
       </div>
     </div>
@@ -255,14 +284,14 @@
         <div class="ve" aria-hidden="true">
           <div class="ms" data-ms="lip" data-mood="lo" style="--co:120px"></div>
           <div class="ban-nho"></div>
-          <div class="dong-nhan"><span class="giay-to mo">Logo.png</span><span class="giay-to mo">Lịch sự kiện</span><span class="giay-to mo">Poster cũ</span></div>
+          <div class="dong-nhan"><span class="giay-to mo">Logo.png</span><span class="giay-to mo">Lịch sự&nbsp;kiện</span><span class="giay-to mo">Poster cũ</span></div>
         </div>
         <p><b>Chưa đặt lên bàn</b>Tài&nbsp;liệu trong máy bạn, trong đầu bạn: Líp không thấy, phải đoán.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true">
           <div class="ms" data-ms="lip" data-mood="vui" style="--co:120px"></div>
-          <div class="ban-nho"><span class="giay-to" style="--r:-4deg">Logo.png</span><span class="giay-to" style="--r:3deg">Lịch sự kiện</span><span class="giay-to" style="--r:-2deg">Poster cũ</span></div>
+          <div class="ban-nho"><span class="giay-to" style="--r:-4deg">Logo.png</span><span class="giay-to" style="--r:3deg">Lịch sự&nbsp;kiện</span><span class="giay-to" style="--r:-2deg">Poster cũ</span></div>
         </div>
         <p><b>Đặt lên bàn</b>Câu hỏi, tài&nbsp;liệu, lượt trao đổi trước: Líp dùng được. Bàn có giới hạn.</p>
       </div>
@@ -351,7 +380,7 @@
           <div class="bong"><small>Bạn</small>
             <p><span class="nhan-gan">Bối cảnh</span>Buổi chia sẻ nội&nbsp;bộ “AI cho dân văn&nbsp;phòng”.</p>
             <p><span class="nhan-gan">Thông&nbsp;tin</span>15:00 thứ Sáu, phòng họp tầng 3.</p>
-            <p><span class="nhan-gan">Người xem</span>20 đồng nghiệp, chưa rành AI.</p>
+            <p><span class="nhan-gan">Người xem</span>20 đồng&nbsp;nghiệp, chưa rành AI.</p>
             <p><span class="nhan-gan">Phong cách</span>Tím hồng LtL, vui, có mascot.</p>
             <p><span class="nhan-gan">Định dạng</span>A4 dọc, chữ to đọc được từ xa.</p>
             <p><span class="nhan-gan">Tài&nbsp;liệu</span>Kèm logo và một poster cũ làm mẫu.</p>
@@ -367,7 +396,7 @@
         <div class="dong-nhan"><span class="dan-nhan vang">15:00 · Thứ Sáu</span><span class="dan-nhan">Phòng họp tầng 3</span></div>
       </div>
       <div class="dong-nhan">
-        <span class="dan-nhan">Đúng sự kiện, đúng giờ</span><span class="dan-nhan xanh">Đúng màu LtL</span><span class="dan-nhan den">Bạn vẫn soát lại trước khi in</span>
+        <span class="dan-nhan">Đúng sự&nbsp;kiện, đúng giờ</span><span class="dan-nhan xanh">Đúng màu LtL</span><span class="dan-nhan den">Bạn vẫn soát lại trước khi in</span>
       </div>
     </div>
   </div>
@@ -404,10 +433,60 @@
     <h2 class="tieu-de">Ba cấp độ dùng AI</h2>
     <div class="bac">
       <div style="--c:var(--chanh);--h:0" data-hien><h3>Hỏi đáp</h3><p>Hỏi một câu, đọc một câu trả lời.</p><p class="mono">“Giải thích giúp mình token là gì.”</p></div>
-      <div style="--c:var(--xanh);--h:1" data-hien><h3>Cộng tác</h3><p>Giao&nbsp;việc có bối cảnh, tài&nbsp;liệu, tiêu chí; sửa qua lại.</p><p class="mono">“Soạn kế&nbsp;hoạch sự kiện từ ghi chú cuộc họp này.”</p></div>
+      <div style="--c:var(--xanh);--h:1" data-hien><h3>Cộng tác</h3><p>Giao&nbsp;việc có bối cảnh, tài&nbsp;liệu, tiêu chí; sửa qua lại.</p><p class="mono">“Soạn kế&nbsp;hoạch sự&nbsp;kiện từ ghi chú cuộc họp này.”</p></div>
       <div style="--c:var(--hong);--h:2" data-hien><div class="ms troi" data-ms="lip" data-mood="vui"></div><h3>Uỷ thác</h3><p>AI tự làm chuỗi nhiều bước; bạn duyệt ở các mốc.</p><p class="mono">“Đọc 30 file cũ, gộp thành một bảng, đánh dấu chỗ mâu thuẫn.”</p></div>
     </div>
     <p class="dan" style="margin-top:28px">Phần lớn người mới dừng ở cấp 1. Giá trị lớn nhất nằm ở <mark>cấp 2 và 3</mark>.</p>
+  </div>
+</section>
+
+<!-- XÉT TỪNG ĐẦU VIỆC -->
+<section class="nen-hong" id="dau-viec">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Xét từng đầu&nbsp;việc</h2>
+      <p class="dan">Không xét cả nghề. Một vị trí gồm nhiều đầu&nbsp;việc nhỏ; với từng việc, đánh dấu ba điểm.</p>
+    </div>
+    <ol class="ba-diem">
+      <li><span class="so-diem" aria-hidden="true">1</span>Làm hoàn toàn trên máy tính</li>
+      <li><span class="so-diem" aria-hidden="true">2</span>Lặp lại hằng ngày, hằng tuần</li>
+      <li><span class="so-diem" aria-hidden="true">3</span>Dễ kiểm đúng hay sai</li>
+    </ol>
+    <div class="bang-viec" role="table" aria-label="Đánh dấu ba điểm cho từng đầu việc">
+      <div class="hang-viec dau-bang" role="row">
+        <span role="columnheader">Đầu&nbsp;việc</span>
+        <span role="columnheader" aria-label="Điểm 1: làm hoàn toàn trên máy tính"><span class="so-diem">1</span></span>
+        <span role="columnheader" aria-label="Điểm 2: lặp lại hằng ngày, hằng tuần"><span class="so-diem">2</span></span>
+        <span role="columnheader" aria-label="Điểm 3: dễ kiểm đúng hay sai"><span class="so-diem">3</span></span>
+        <span role="columnheader">AI làm đến đâu</span>
+      </div>
+      <div class="hang-viec" role="row" data-hien>
+        <span class="ten-viec" role="cell">Tổng hợp chấm&nbsp;công hằng&nbsp;tháng</span>
+        <span class="tich co" role="cell" aria-label="Có"></span><span class="tich co" role="cell" aria-label="Có"></span><span class="tich co" role="cell" aria-label="Có"></span>
+        <span role="cell"><span class="kq du">Giao AI phần lớn, bạn kiểm&nbsp;duyệt</span></span>
+      </div>
+      <div class="hang-viec" role="row" data-hien>
+        <span class="ten-viec" role="cell">Làm poster cho sự&nbsp;kiện</span>
+        <span class="tich co" role="cell" aria-label="Có"></span><span class="tich" role="cell" aria-label="Không"></span><span class="tich" role="cell" aria-label="Không"></span>
+        <span role="cell"><span class="kq">AI chỉ hỗ trợ một phần</span></span>
+      </div>
+      <div class="hang-viec" role="row" data-hien>
+        <span class="ten-viec" role="cell">Gặp khách để tư&nbsp;vấn</span>
+        <span class="tich" role="cell" aria-label="Không"></span><span class="tich" role="cell" aria-label="Không"></span><span class="tich" role="cell" aria-label="Không"></span>
+        <span role="cell"><span class="kq">AI chỉ hỗ trợ một phần</span></span>
+      </div>
+      <div class="hang-viec thu-viec" role="row">
+        <span class="ten-viec" role="cell">Việc của bạn<small>Bấm tích từng ô</small></span>
+        <span role="cell"><button class="tich" aria-pressed="false" aria-label="Điểm 1: làm hoàn toàn trên máy tính"></button></span>
+        <span role="cell"><button class="tich" aria-pressed="false" aria-label="Điểm 2: lặp lại hằng ngày, hằng tuần"></button></span>
+        <span role="cell"><button class="tich" aria-pressed="false" aria-label="Điểm 3: dễ kiểm đúng hay sai"></button></span>
+        <span role="cell"><span class="kq" aria-live="polite">Tích ô để xem kết&nbsp;quả</span></span>
+      </div>
+    </div>
+    <div class="hai trong-dung" data-hien>
+      <div><h3 class="tieu-vua">Người được trọng&nbsp;dụng</h3><p class="nho" style="margin:4px 0 0">khi phần việc lặp lại đã giao cho AI, là người:</p></div>
+      <div class="dong-nhan"><span class="dan-nhan chanh">Hiểu quy&nbsp;trình</span><span class="dan-nhan xanh">Biết kiểm&nbsp;tra kết&nbsp;quả của AI</span><span class="dan-nhan vang">Hướng dẫn được đồng&nbsp;nghiệp</span></div>
+    </div>
   </div>
 </section>
 
@@ -425,7 +504,7 @@
       <h2 class="tieu-de">Đừng giao trọn</h2>
       <ul class="dinh-nghia">
         <li style="--c:var(--hong)"><span><b>Quyết định cuối:</b> AI phân tích, người quyết.</span></li>
-        <li style="--c:var(--hong)"><span><b>Số liệu chưa kiểm:</b> luôn đối chiếu bản gốc.</span></li>
+        <li style="--c:var(--hong)"><span><b>Số liệu chưa kiểm:</b> luôn đối&nbsp;chiếu bản gốc.</span></li>
         <li style="--c:var(--hong)"><span><b>Việc cần niềm tin:</b> gặp gỡ, đàm phán, chăm sóc khách.</span></li>
         <li style="--c:var(--hong)"><span><b>Dữ&nbsp;liệu nhạy cảm:</b> chỉ dùng tài&nbsp;khoản công ty.</span></li>
       </ul>
@@ -502,9 +581,24 @@
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
     <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M1 · Bản chất AI</span></div>
+    <p class="tham-khao">Một số ý tham khảo từ <a href="https://nhatanh.ai/">nhatanh.ai</a> (Nhật&nbsp;Anh&nbsp;AI), đã viết lại cho bối cảnh LtL.</p>
   </div>
 </footer>
 
 <script src="ltl-cuon.js"></script>
+<script>
+/* M1: người học tự tích ba điểm cho một việc của mình */
+(() => {
+  const hang = document.querySelector('.thu-viec'), kq = hang.querySelector('.kq');
+  hang.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    const thieu = 3 - hang.querySelectorAll('[aria-pressed="true"]').length;
+    kq.textContent = thieu ? `Thiếu ${thieu} điểm: AI chỉ hỗ trợ một phần` : 'Đủ ba điểm: giao AI phần lớn, bạn kiểm duyệt';
+    kq.classList.toggle('du', !thieu);
+  });
+})();
+</script>
 </body>
 </html>

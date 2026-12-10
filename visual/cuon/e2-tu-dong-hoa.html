@@ -130,9 +130,26 @@
 .uoc .pt { font: 900 clamp(26px, 2.6vw, 40px)/1 var(--font); color: var(--hong-chu); }
 .uoc .pt.chu { font: 700 17px/1.3 var(--font); color: var(--muc); }
 
-/* sáu luồng mẫu */
+/* tám luồng mẫu */
 .luong-mau { align-items: start; }
 .luong-mau .the { gap: 14px; }
+
+/* không chắc, không tự điền: thí điểm bằng so sánh */
+.buoc-td { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: td; }
+.buoc-td li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; counter-increment: td; }
+.buoc-td li::before { content: counter(td); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 800 15px/1 var(--font); }
+.so-bang { margin: 0; display: grid; gap: 14px; }
+.hai-bang { display: flex; flex-wrap: wrap; gap: 14px; }
+.hai-bang table { flex: 1 1 270px; border-collapse: separate; border-spacing: 0; background: #fff; border: 2.5px solid var(--muc); border-radius: 20px; overflow: hidden; font: 500 14px/1.3 var(--mono); }
+.hai-bang caption { caption-side: top; text-align: left; padding: 0 0 8px 4px; font: 800 17px/1.3 var(--font); }
+.hai-bang th, .hai-bang td { padding: 8px 8px; text-align: right; border-bottom: 2px solid var(--tia-nhat); white-space: nowrap; }
+.hai-bang th:first-child, .hai-bang td:first-child { text-align: left; padding-left: 12px; }
+.hai-bang th:last-child, .hai-bang td:last-child { padding-right: 12px; }
+.hai-bang th { font: 800 13px/1.3 var(--font); background: var(--tia-nhat); }
+.hai-bang tr:last-child td { border-bottom: 0; }
+.hai-bang .lech, .o-lech { background: var(--hong); font-weight: 800; }
+.so-bang figcaption { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.o-lech { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 2px solid var(--muc); }
 
 /* bốn khái niệm */
 .truyen.bon-khung { --so: 4; }
@@ -213,7 +230,7 @@
     <div>
       <p class="chuong"><b>E2</b> Phần mở rộng</p>
       <h1 class="khong-lo"><span aria-hidden="true">Tự&nbsp;động<br>H<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span>á</span><span class="an-di">Tự&nbsp;động&nbsp;hoá</span></h1>
-      <p class="tom">Việc lặp đi lặp lại mỗi ngày, mỗi tuần: vẽ luồng một lần, phần mềm tự chạy mỗi khi có sự kiện. Bước cần đọc hiểu thì có&nbsp;Líp.</p>
+      <p class="tom">Việc lặp đi lặp lại mỗi ngày, mỗi tuần: vẽ luồng một lần, phần mềm tự chạy mỗi khi có sự&nbsp;kiện. Bước cần đọc hiểu thì có&nbsp;Líp.</p>
       <a class="nut" href="#la-gi">Bắt đầu <span aria-hidden="true">↓</span></a>
     </div>
     <div class="san-khau">
@@ -258,7 +275,7 @@
       <p class="dan">Ví dụ: có dự án mới là tự tạo bộ thư mục chuẩn và báo đúng&nbsp;người.</p>
     </div>
     <ul class="nam">
-      <li><div class="ms" data-ms="tron" data-mau="vang"></div><b>Kích&nbsp;hoạt <small>trigger</small></b><span>Sự kiện làm luồng bắt đầu chạy</span></li>
+      <li><div class="ms" data-ms="tron" data-mau="vang"></div><b>Kích&nbsp;hoạt <small>trigger</small></b><span>Sự&nbsp;kiện làm luồng bắt đầu chạy</span></li>
       <li><div class="ms" data-ms="banh" data-mau="xanh"></div><b>Hành&nbsp;động <small>action</small></b><span>Việc phần mềm thực hiện</span></li>
       <li><div class="ms" data-ms="hoa" data-mau="cam"></div><b>Điều&nbsp;kiện <small>logic</small></b><span>Rẽ nhánh theo tình huống</span></li>
       <li><div class="ms" data-ms="vuong" data-mau="tia"></div><b>Dữ&nbsp;liệu</b><span>Thông&nbsp;tin vào, ra ở mỗi bước</span></li>
@@ -365,16 +382,17 @@
     <div class="dau-canh">
       <p class="chuong"><b>Chương 2</b> Lắp thử</p>
       <h2 class="tieu-de">Lắp&nbsp;thử một&nbsp;luồng</h2>
-      <p class="dan">Chọn lúc chạy, bấm để ghép bước, rồi cho luồng chạy. Mẫu sẵn: tổng hợp chấm công cuối&nbsp;tháng.</p>
+      <p class="dan">Chọn lúc chạy, bấm để ghép bước, rồi cho luồng chạy. Mẫu sẵn: tổng hợp chấm&nbsp;công cuối&nbsp;tháng.</p>
     </div>
     <div class="lap" id="lap">
       <div class="bang-lap">
-        <div class="mau-nut" role="group" aria-label="Nạp luồng mẫu"><span class="nho">Nạp mẫu:</span><button type="button" data-m="cham">Chấm&nbsp;công</button><button type="button" data-m="tuan">Báo&nbsp;cáo&nbsp;tuần</button><button type="button" data-m="yeu">Phân loại&nbsp;email</button></div>
+        <div class="mau-nut" role="group" aria-label="Nạp luồng mẫu"><span class="nho">Nạp mẫu:</span><button type="button" data-m="cham">Chấm&nbsp;công</button><button type="button" data-m="tuan">Báo&nbsp;cáo&nbsp;tuần</button><button type="button" data-m="yeu">Phân loại&nbsp;email</button><button type="button" data-m="hd">Nhập hoá&nbsp;đơn</button></div>
         <h3 data-so="1">Khi nào chạy?</h3>
         <div class="chon-kh" role="group" aria-label="Sự kiện kích hoạt">
           <button type="button" data-k="thang">Cuối&nbsp;tháng</button>
           <button type="button" data-k="thu6">Chiều thứ&nbsp;Sáu</button>
           <button type="button" data-k="email">Có email mới vào hộp&nbsp;thư</button>
+          <button type="button" data-k="hoadon">Có lô hoá&nbsp;đơn mới</button>
         </div>
         <h3 data-so="2">Ghép các bước</h3>
         <p class="nho">Bấm để thêm vào cuối luồng, bấm lần nữa để&nbsp;bỏ.</p>
@@ -383,6 +401,7 @@
           <button type="button" data-b="bang" data-ra="Bảng tổng hợp"><span class="bieu" aria-hidden="true"><span class="ms" data-ms="banh" data-mau="xanh"></span></span><span class="ten">Tạo bảng tổng&nbsp;hợp</span></button>
           <button type="button" data-b="doc" data-ra="Đã phân loại, trích thông tin"><span class="bieu" aria-hidden="true"><span class="ms" data-ms="lip" data-dang="dau"></span></span><span class="ten">Líp đọc, phân&nbsp;loại&nbsp;email</span></button>
           <button type="button" data-b="tom" data-ra="Bản tóm tắt"><span class="bieu" aria-hidden="true"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span><span class="ten">Líp viết tóm&nbsp;tắt</span></button>
+          <button type="button" data-b="hd" data-ra="Ô không chắc ghi “không rõ”"><span class="bieu" aria-hidden="true"><span class="ms" data-ms="lip" data-dang="dau"></span></span><span class="ten">Líp đọc, đối&nbsp;chiếu hoá&nbsp;đơn</span></button>
           <button type="button" data-b="ghi" data-ra="Dòng mới trong bảng"><span class="bieu" aria-hidden="true"><span class="ms" data-ms="banh" data-mau="xanh"></span></span><span class="ten">Ghi vào&nbsp;bảng</span></button>
           <button type="button" data-b="duyet" data-ra="Bạn đã duyệt"><span class="bieu" aria-hidden="true"><span class="ava-b"></span></span><span class="ten">Chờ bạn&nbsp;duyệt</span></button>
           <button type="button" data-b="gui" data-ra="Email đã gửi"><span class="bieu" aria-hidden="true"><span class="ms" data-ms="banh" data-mau="xanh" data-mood="vui"></span></span><span class="ten">Gửi&nbsp;email</span></button>
@@ -443,14 +462,14 @@
   </div>
 </section>
 
-<!-- SÁU LUỒNG HAY GẶP -->
+<!-- TÁM LUỒNG HAY GẶP -->
 <section class="nen-hong" id="vi-du">
   <div class="khung">
     <div class="dau-canh">
-      <h2 class="tieu-de">Sáu luồng hay&nbsp;gặp</h2>
-      <p class="dan">Hai luồng có Líp đứng ở bước cần đọc&nbsp;hiểu.</p>
+      <h2 class="tieu-de">Tám luồng hay&nbsp;gặp</h2>
+      <p class="dan">Bốn luồng có Líp đứng ở bước cần đọc&nbsp;hiểu.</p>
     </div>
-    <div class="ba luong-mau">
+    <div class="bon luong-mau">
       <article class="the" data-hien>
         <h3>Tạo hồ&nbsp;sơ dự&nbsp;án</h3>
         <div class="xich dung"><span class="buoc khi"><b>Khi</b>có dự&nbsp;án mới trong bảng theo&nbsp;dõi</span><span class="mui" aria-hidden="true"></span><span class="buoc">tạo bộ thư&nbsp;mục chuẩn trên&nbsp;Drive</span><span class="mui" aria-hidden="true"></span><span class="buoc">gửi link cho người phụ&nbsp;trách</span></div>
@@ -475,6 +494,60 @@
         <h3>Phân&nbsp;loại yêu&nbsp;cầu</h3>
         <div class="xich dung"><span class="buoc khi"><b>Khi</b>có email mới vào hộp&nbsp;thư tư&nbsp;vấn</span><span class="mui" aria-hidden="true"></span><span class="buoc ai"><span class="ms" data-ms="lip" data-dang="dau"></span><b>Líp</b><span>đọc, phân&nbsp;loại, trích thông&nbsp;tin</span></span><span class="mui" aria-hidden="true"></span><span class="buoc">ghi vào bảng khách&nbsp;hàng, báo người phụ&nbsp;trách</span></div>
       </article>
+      <article class="the tia" data-hien>
+        <h3>Ghi lại <span class="lien">trao đổi</span> với&nbsp;khách</h3>
+        <div class="xich dung"><span class="buoc khi"><b>Khi</b>dán đoạn chat Zalo hoặc email với&nbsp;khách</span><span class="mui" aria-hidden="true"></span><span class="buoc ai"><span class="ms" data-ms="lip" data-dang="dau"></span><b>Líp</b><span>trích khách&nbsp;hàng, nhu&nbsp;cầu, việc đã hứa, hạn, bước tiếp&nbsp;theo</span></span><span class="mui" aria-hidden="true"></span><span class="buoc dung-lai"><b>Người duyệt</b>người phụ&nbsp;trách xem&nbsp;lại</span><span class="mui" aria-hidden="true"></span><span class="buoc">ghi vào bảng khách&nbsp;hàng</span></div>
+      </article>
+      <article class="the tia" data-hien>
+        <h3>Nhập hoá&nbsp;đơn</h3>
+        <div class="xich dung"><span class="buoc khi"><b>Khi</b>có lô hoá&nbsp;đơn mới (ảnh,&nbsp;PDF)</span><span class="mui" aria-hidden="true"></span><span class="buoc ai"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span><b>Líp</b><span>đọc từng hoá&nbsp;đơn, đối&nbsp;chiếu: trước&nbsp;thuế + VAT =&nbsp;tổng</span></span><span class="mui" aria-hidden="true"></span><span class="buoc">chỗ không rõ, không khớp: ghi “không&nbsp;rõ”</span><span class="mui" aria-hidden="true"></span><span class="buoc dung-lai"><b>Người kiểm</b>danh&nbsp;sách cho kế&nbsp;toán</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- KHÔNG CHẮC, KHÔNG TỰ ĐIỀN -->
+<section class="nen-vang" id="khong-ro">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Không chắc, không tự&nbsp;điền</h2>
+      <p class="dan">Hai luồng cuối chung một nguyên&nbsp;tắc: Líp đọc và trích. Chỗ không chắc ghi “không&nbsp;rõ”, gom thành danh&nbsp;sách cho người&nbsp;kiểm.</p>
+    </div>
+    <div class="hai dau">
+      <div class="cot">
+        <h3 class="tieu-vua">Thí điểm bằng so&nbsp;sánh</h3>
+        <ol class="buoc-td">
+          <li>Lấy 10 hoá&nbsp;đơn tuần&nbsp;trước mà kế&nbsp;toán đã tự&nbsp;nhập.</li>
+          <li>Cho Líp xử lý đúng 10 hoá&nbsp;đơn đó.</li>
+          <li>So hai bảng. Ô lệch là chỗ cần kiểm kỹ trước khi giao&nbsp;việc này cho&nbsp;Líp.</li>
+        </ol>
+        <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Chỗ nào không chắc, mình ghi “không&nbsp;rõ” chứ không&nbsp;đoán.</p></div>
+      </div>
+      <figure class="so-bang" data-hien>
+        <div class="hai-bang">
+          <table>
+            <caption>Kế&nbsp;toán tự&nbsp;nhập</caption>
+            <thead><tr><th>HĐ</th><th>Trước&nbsp;thuế</th><th>VAT</th><th>Tổng</th></tr></thead>
+            <tbody>
+              <tr><td>0121</td><td>1.200</td><td>120</td><td>1.320</td></tr>
+              <tr><td>0122</td><td>850</td><td>85</td><td>935</td></tr>
+              <tr><td>0123</td><td>2.400</td><td>240</td><td>2.640</td></tr>
+              <tr><td>0124</td><td>560</td><td>56</td><td>616</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Líp xử&nbsp;lý</caption>
+            <thead><tr><th>HĐ</th><th>Trước&nbsp;thuế</th><th>VAT</th><th>Tổng</th></tr></thead>
+            <tbody>
+              <tr><td>0121</td><td>1.200</td><td>120</td><td>1.320</td></tr>
+              <tr><td>0122</td><td>850</td><td>85</td><td>935</td></tr>
+              <tr><td>0123</td><td>2.400</td><td class="lech">không&nbsp;rõ<span class="an-di"> (lệch)</span></td><td>2.640</td></tr>
+              <tr><td class="lech">0142<span class="an-di"> (lệch)</span></td><td>560</td><td>56</td><td>616</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption><span class="o-lech" aria-hidden="true"></span>Ô lệch: chỗ cần kiểm kỹ. Bảng trích 4 trong 10 hoá&nbsp;đơn, đơn vị nghìn&nbsp;đồng.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -499,7 +572,7 @@
           <span class="giay-to hoi">Có gì mới&nbsp;không?</span>
           <div class="noi nho-lai"><div class="ms" data-ms="vuong" data-mau="xanh" data-mood="vui"></div><p class="loi">Vừa có dòng&nbsp;mới!</p></div>
         </div>
-        <p><b>Webhook · tự báo&nbsp;tin</b>Có sự kiện là báo ngay, thay vì phần mềm kia cứ phải hỏi “có gì mới&nbsp;không?”.</p>
+        <p><b>Webhook · tự báo&nbsp;tin</b>Có sự&nbsp;kiện là báo ngay, thay vì phần mềm kia cứ phải hỏi “có gì mới&nbsp;không?”.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" style="--nen:#B7C4FA" aria-hidden="true">
@@ -571,7 +644,7 @@
         <div class="dau-the"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="16" y="4" width="32" height="56" rx="8" fill="#fff" stroke="#121016" stroke-width="3"/><rect x="21" y="14" width="18" height="9" rx="4.5" fill="#7B93F5"/><rect x="25" y="27" width="18" height="9" rx="4.5" fill="#F5BDF2"/><rect x="21" y="40" width="14" height="9" rx="4.5" fill="#7B93F5"/><path d="M28 54h8" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg><h3>Zalo</h3></div>
         <div class="zalo-dong"><span class="dan-nhan hong">Zalo cá&nbsp;nhân</span><p>Gần như không tự&nbsp;động&nbsp;hoá được theo cách chính&nbsp;thức.</p></div>
         <div class="zalo-dong"><span class="dan-nhan xanh">Zalo&nbsp;Official Account&nbsp;(OA)</span><p>Dành cho doanh&nbsp;nghiệp, có API để gửi tin, nhận tin tự&nbsp;động.</p></div>
-        <p class="canh-bao"><b>Từ 6/2026</b>API chỉ có ở gói OA Growth và Complete. Tin nhắn vượt hạn mức miễn phí tính phí theo&nbsp;tin.</p>
+        <p class="canh-bao"><b>Từ 6/2026</b>API chỉ có ở gói OA Growth và Complete. Tin&nbsp;nhắn vượt hạn&nbsp;mức miễn phí tính phí theo&nbsp;tin.</p>
         <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Kiểm&nbsp;tra bảng&nbsp;giá của Zalo trước khi triển&nbsp;khai&nbsp;nhé.</p></div>
       </article>
     </div>
@@ -661,6 +734,7 @@
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
     <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>E2 · Tự&nbsp;động&nbsp;hoá</span></div>
+    <p class="tham-khao">Một số ý tham khảo từ <a href="https://nhatanh.ai/">nhatanh.ai</a> (Nhật&nbsp;Anh&nbsp;AI), đã viết lại cho bối cảnh LtL.</p>
   </div>
 </footer>
 
@@ -672,16 +746,17 @@
   if (!g) return;
   const $ = s => g.querySelector(s), $$ = s => [...g.querySelectorAll(s)];
   const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const KH = { thang: 'cuối tháng', thu6: 'chiều thứ Sáu', email: 'có email mới vào hộp thư' };
-  const MAU = { cham: ['thang', ['gom', 'bang', 'gui']], tuan: ['thu6', ['gom', 'tom', 'gui']], yeu: ['email', ['doc', 'ghi', 'gui']] };
-  const AI = ['doc', 'tom'];
+  const KH = { thang: 'cuối tháng', thu6: 'chiều thứ Sáu', email: 'có email mới vào hộp thư', hoadon: 'có lô hoá đơn mới' };
+  const MAU = { cham: ['thang', ['gom', 'bang', 'gui']], tuan: ['thu6', ['gom', 'tom', 'gui']], yeu: ['email', ['doc', 'ghi', 'gui']], hd: ['hoadon', ['hd', 'duyet', 'ghi']] };
+  const AI = ['doc', 'tom', 'hd'];
   // mức của luồng và lời nhắc của Líp khi kích hoạt và bước đọc email không khớp nhau
   const danhGia = (k, b) => ({
     muc: b.some(x => AI.includes(x)) ? 'Mức\u00a02 · Workflow có bước\u00a0AI' : 'Mức\u00a01 · Workflow cố\u00a0định',
-    nhac: k === 'email' && !b.includes('doc') ? 'Email viết tự do là dữ liệu không có cấu trúc. Thêm bước “Líp đọc, phân loại email” để luồng hiểu&nbsp;được.'
-      : k !== 'email' && b.includes('doc') ? 'Mình đọc email nào đây? Chọn kích hoạt “Có email mới vào hộp&nbsp;thư”.' : '',
+    // chuỗi trong script dùng \u00a0, không dùng ký tự nbsp: noi-tu.py đổi ký tự đó thành thực thể HTML cả trong script
+    nhac: k === 'email' && !b.includes('doc') ? 'Email viết tự do là dữ liệu không có cấu trúc. Thêm bước “Líp đọc, phân loại email” để luồng hiểu\u00a0được.'
+      : k !== 'email' && b.includes('doc') ? 'Mình đọc email nào đây? Chọn kích hoạt “Có email mới vào hộp\u00a0thư”.' : '',
   });
-  console.assert(danhGia('thang', ['gom', 'bang', 'gui']).muc.startsWith('Mức&nbsp;1') && danhGia('thu6', ['tom']).muc.startsWith('Mức&nbsp;2')
+  console.assert(danhGia('thang', ['gom', 'bang', 'gui']).muc.startsWith('Mức\u00a01') && danhGia('thu6', ['tom']).muc.startsWith('Mức\u00a02') && danhGia('hoadon', ['hd', 'duyet', 'ghi']).muc.startsWith('Mức\u00a02')
     && danhGia('email', ['ghi']).nhac && !danhGia('email', ['doc', 'ghi']).nhac && danhGia('thu6', ['doc']).nhac && !danhGia('thang', ['gom']).nhac, 'E2: đánh giá luồng sai');
 
   const kh = $$('.chon-kh button'), kho = $$('.kho button'), luong = $('.luong'), chay = $('.chay'), bao = $('.bao'), ket = $('.ket-lap'), nhac = $('.nhac');

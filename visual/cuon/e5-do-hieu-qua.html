@@ -104,6 +104,32 @@
 .so-tay .dong-nhan { margin-top: 20px; }
 .so-tay .dong-nhan .dan-nhan { font-size: 15px; }
 
+/* bộ đề chuẩn: tập hồ sơ + phiếu chấm 3 mức */
+#bo-de .dau-canh { max-width: none; }  /* tiêu đề vừa một dòng từ 768px trở lên */
+.bo-de { align-items: stretch; }
+.tap-de { margin: 0; display: grid; justify-items: start; align-content: start; }
+.tai-tap { position: relative; z-index: 1; margin: 0 0 -2.5px 26px; background: var(--vang); border: 2.5px solid var(--muc); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 8px 24px 6px; font: 900 18px/1.25 var(--font); text-transform: uppercase; letter-spacing: -.01em; }
+.than-tap { width: 100%; background: var(--vang); border: 2.5px solid var(--muc); border-radius: 8px 28px 28px 28px; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 14px; }
+.hang-de { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 8px; align-items: center; }
+.hang-de .giay-to { font-size: 14px; padding: 9px 10px; text-align: center; }
+.hang-de .toi-de { font: 900 22px/1 var(--font); color: var(--hong-chu); text-align: center; }
+.dau-hang { font: 500 13px/1.3 var(--mono); }
+.dau-hang span:last-child { grid-column: 3; }
+.than-tap .moc-mt { margin-top: 4px; background: #fff; }  /* nền trắng: chữ xanh trên nền vàng chỉ 4.1:1 */
+.than-tap .nho { margin: 0; color: var(--muc); }
+.phieu-cham { background: #fff; border: 2.5px solid var(--muc); border-radius: 24px; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 14px; align-content: start; }
+.phieu-cham .dau-so { margin: 0; }
+.phieu-cham table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.phieu-cham th { font: 700 14px/1.3 var(--font); text-align: center; padding: 8px 6px; border-bottom: 4px double var(--hong-chu); }
+.phieu-cham th:first-child, .phieu-cham tbody th { text-align: left; }
+.phieu-cham tbody th { font-size: 16px; padding: 12px 6px; border-bottom: 1.5px solid #B7C4FA; }
+.phieu-cham td { text-align: center; padding: 10px 4px; border-bottom: 1.5px solid #B7C4FA; }
+.phieu-cham .muc { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 2.5px var(--muc); font: 900 17px/1 var(--font); }
+.phieu-cham .chu-giai { justify-content: flex-start; margin: 0; font-size: 14px; }
+.phieu-cham .chu-giai .muc { width: 26px; height: 26px; font-size: 14px; }
+.ket-cham { list-style: none; margin: 0; padding: 14px 0 0; border-top: 2.5px solid var(--muc); display: grid; gap: 8px; font-size: 16px; line-height: 1.45; }
+.ket-cham b { font-weight: 800; }
+
 /* máy tính giờ tiết kiệm */
 .may-tinh { background: #fff; border: 2.5px solid var(--muc); border-radius: 34px; padding: clamp(20px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 56px); }
 .nhap { display: grid; gap: 22px; align-content: start; }
@@ -207,6 +233,7 @@
   .may-tinh { grid-template-columns: 1fr; }
   #gia-tri .can { order: 1; }
   .viet-lai li { grid-template-columns: 1fr; gap: 8px; }
+  .bo-de { gap: 28px; }
   .mui { justify-self: center; }
   .mui::before { content: "↓"; }
 }
@@ -218,6 +245,12 @@
 @media (max-width: 480px) {
   .tach-ms .ms { --co: 72px; }
   .dong-vach { grid-template-columns: 1fr; gap: 4px; }
+  /* tập hồ sơ: mỗi cặp xếp dọc, nhãn cột chuyển vào từng tờ */
+  .hang-de { grid-template-columns: 1fr; justify-items: center; gap: 4px; }
+  .dau-hang { display: none; }
+  .dau-hang + .hang-de ~ .hang-de { margin-top: 10px; }
+  .hang-de .giay-to::before { content: attr(data-nhan); display: block; font: 500 13px/1.3 var(--mono); }
+  .hang-de .toi-de { rotate: 90deg; width: 32px; line-height: 32px; }
 }
 /* chuyển động riêng của trang (thanh, công tắc) đã bị tắt bởi quy tắc prefers-reduced-motion chung trong ltl-cuon.css */
 </style>
@@ -384,7 +417,7 @@
           <h3>Kết&nbsp;quả</h3>
           <p class="cau-hoi">Dùng có hiệu&nbsp;quả không?</p>
           <p>Đo <b>kết&nbsp;quả</b> đạt được.</p>
-          <ul><li>Thời&nbsp;gian tiết kiệm</li><li>Tỷ lệ lỗi giảm</li><li>Số hồ sơ hoàn thành tăng</li></ul>
+          <ul><li>Thời&nbsp;gian tiết&nbsp;kiệm</li><li>Tỷ lệ lỗi giảm</li><li>Số hồ sơ hoàn thành tăng</li></ul>
         </div>
         <div class="ms troi" data-ms="lip" data-mood="vui"></div>
       </div>
@@ -486,13 +519,52 @@
   </div>
 </section>
 
+<!-- BỘ ĐỀ CHUẨN -->
+<section id="bo-de">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Bộ đề chuẩn của&nbsp;phòng</h2>
+      <p class="dan">Nhật&nbsp;ký đo thời&nbsp;gian. Chất&nbsp;lượng thì đo bằng bộ đề: chạy ngay khi bắt&nbsp;đầu dùng AI cho một&nbsp;việc.</p>
+      <div class="dong-nhan"><span class="dan-nhan vien">Chạy lại khi có</span><span class="dan-nhan">Mô&nbsp;hình mới</span><span class="dan-nhan vang">Skill mới</span><span class="dan-nhan xanh">Cách làm mới</span></div>
+    </div>
+    <div class="hai dau bo-de">
+      <figure class="tap-de" data-hien>
+        <figcaption class="tai-tap">Bộ đề</figcaption>
+        <div class="than-tap">
+          <div class="hang-de dau-hang" aria-hidden="true"><span>Dữ&nbsp;liệu mẫu</span><span>Kết&nbsp;quả mong&nbsp;muốn</span></div>
+          <div class="hang-de"><span class="giay-to" style="--r:-2deg" data-nhan="Dữ liệu mẫu">10&nbsp;hoá&nbsp;đơn</span><span class="toi-de" aria-hidden="true">→</span><span class="giay-to noi-bat" style="--r:2deg" data-nhan="Kết quả mong muốn">Bảng nhập&nbsp;đúng</span></div>
+          <div class="hang-de"><span class="giay-to" style="--r:2deg" data-nhan="Dữ liệu mẫu">3&nbsp;báo&nbsp;cáo&nbsp;cũ</span><span class="toi-de" aria-hidden="true">→</span><span class="giay-to noi-bat" style="--r:-2deg" data-nhan="Kết quả mong muốn">Tóm&nbsp;tắt&nbsp;chuẩn</span></div>
+          <p class="nho">Dữ&nbsp;liệu mẫu không nhạy&nbsp;cảm.</p>
+          <p class="moc-mt dung">Trưởng phòng đã&nbsp;duyệt</p>
+        </div>
+      </figure>
+      <div class="phieu-cham" data-hien>
+        <div class="dau-so"><h3>Phiếu chấm</h3><span class="gia-dinh">ví dụ giả định</span></div>
+        <table>
+          <thead><tr><th scope="col">Việc</th><th scope="col">Lần&nbsp;1</th><th scope="col">Lần&nbsp;2</th><th scope="col">Lần&nbsp;3</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nhập hoá&nbsp;đơn</th><td><span class="muc" style="--c:var(--la)" aria-hidden="true">✓</span><span class="an-di">Đúng</span></td><td><span class="muc" style="--c:var(--la)" aria-hidden="true">✓</span><span class="an-di">Đúng</span></td><td><span class="muc" style="--c:var(--la)" aria-hidden="true">✓</span><span class="an-di">Đúng</span></td></tr>
+            <tr><th scope="row">Tóm tắt báo&nbsp;cáo</th><td><span class="muc" style="--c:var(--la)" aria-hidden="true">✓</span><span class="an-di">Đúng</span></td><td><span class="muc" style="--c:var(--vang)" aria-hidden="true">½</span><span class="an-di">Đúng một phần</span></td><td><span class="muc" style="--c:var(--hong)" aria-hidden="true">✗</span><span class="an-di">Chưa làm được</span></td></tr>
+          </tbody>
+        </table>
+        <p class="chu-giai" aria-hidden="true"><span><span class="muc" style="--c:var(--la)">✓</span>Đúng</span><span><span class="muc" style="--c:var(--vang)">½</span>Đúng một&nbsp;phần</span><span><span class="muc" style="--c:var(--hong)">✗</span>Chưa làm&nbsp;được</span></p>
+        <ul class="ket-cham">
+          <li><b>Nhập hoá&nbsp;đơn</b> đúng ổn định: <mark>giao AI nhiều hơn</mark>, giảm mức kiểm&nbsp;tra.</li>
+          <li><b>Tóm tắt báo&nbsp;cáo</b> chưa ổn định: giữ mức kiểm&nbsp;tra như&nbsp;cũ.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="noi mot-hai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi"><small>Líp</small>Mỗi việc chạy vài lần nhé. Mỗi lần mình có thể cho kết&nbsp;quả khác&nbsp;nhau.</p></div>
+  </div>
+</section>
+
 <!-- CHƯƠNG 5: MÁY TÍNH -->
 <section class="nen-tia" id="tinh-thu">
   <div class="khung">
     <div class="dau-canh">
       <p class="chuong"><b>Chương 5</b> Quy đổi ra giá trị</p>
       <h2 class="tieu-de">Tính&nbsp;thử giờ tiết&nbsp;kiệm</h2>
-      <p class="dan">Giá trị = số giờ tiết kiệm × chi phí một giờ&nbsp;công. Thử với một việc của bạn.</p>
+      <p class="dan">Giá trị = số giờ tiết&nbsp;kiệm × chi phí một giờ&nbsp;công. Thử với một việc của bạn.</p>
     </div>
     <div class="may-tinh" data-hien>
       <div class="nhap">
@@ -535,7 +607,7 @@
         <div class="vach-mt" aria-hidden="true">
           <div class="dong-vach"><span>Cách cũ</span><div class="ray"><i class="v-cu" style="--c:var(--cam)"></i></div></div>
           <div class="dong-vach"><span>Dùng AI</span><div class="ray"><i class="v-lam" style="--c:var(--xanh)"></i><i class="v-sua" style="--c:var(--hong)"></i><i class="v-tk tk"></i></div></div>
-          <p class="chu-giai"><span><i style="--c:var(--cam)"></i>Cách cũ</span><span><i style="--c:var(--xanh)"></i>AI làm</span><span><i style="--c:var(--hong)"></i>Kiểm&nbsp;tra, sửa</span><span class="tk"><i></i>Tiết kiệm</span></p>
+          <p class="chu-giai"><span><i style="--c:var(--cam)"></i>Cách cũ</span><span><i style="--c:var(--xanh)"></i>AI làm</span><span><i style="--c:var(--hong)"></i>Kiểm&nbsp;tra, sửa</span><span class="tk"><i></i>Tiết&nbsp;kiệm</span></p>
         </div>
         <div class="doc-kq" aria-live="polite">
           <p class="moi-lan"></p>
@@ -544,7 +616,7 @@
         <p class="cong-thuc-mt"></p>
         <p class="gia-tri"></p>
         <p class="moc-mt" hidden></p>
-        <p class="nhac-cl">Giờ tiết kiệm mới là một nửa. Ghi kèm ít nhất một chỉ&nbsp;số <b>chất&nbsp;lượng</b>: đạt ngay lần đầu, số lỗi, số lần phải sửa.</p>
+        <p class="nhac-cl">Giờ tiết&nbsp;kiệm mới là một nửa. Ghi kèm ít nhất một chỉ&nbsp;số <b>chất&nbsp;lượng</b>: đạt ngay lần đầu, số lỗi, số lần phải sửa.</p>
       </div>
     </div>
   </div>
@@ -557,7 +629,7 @@
       <svg viewBox="0 0 400 190" aria-hidden="true" focusable="false"><path d="M200 30V176" stroke="#121016" stroke-width="6" stroke-linecap="round"/><rect x="150" y="174" width="100" height="14" rx="7" fill="#121016"/><path d="M100 34H300" stroke="#121016" stroke-width="6" stroke-linecap="round"/><path d="M100 34L58 112M100 34L142 112M300 34L258 112M300 34L342 112" stroke="#121016" stroke-width="2.5"/><path d="M48 112H152Q142 142 100 142Q58 142 48 112Z" fill="#86E39A" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><path d="M248 112H352Q342 142 300 142Q258 142 248 112Z" fill="#F2935C" stroke="#121016" stroke-width="3" stroke-linejoin="round"/><circle cx="200" cy="30" r="11" fill="#F07A95" stroke="#121016" stroke-width="3"/></svg>
       <div class="dia">
         <h3>Thu được</h3>
-        <span class="giay-to" style="--r:-2deg">Giờ tiết kiệm × chi phí giờ công</span>
+        <span class="giay-to" style="--r:-2deg">Giờ tiết&nbsp;kiệm × chi phí giờ công</span>
         <span class="giay-to" style="--r:2deg">Giá trị khó quy đổi</span>
       </div>
       <div class="dia">
@@ -576,7 +648,7 @@
       <div class="the" data-hien>
         <h3>Giá trị khó quy đổi</h3>
         <p>Khách nhận báo giá trong ngày thay vì sau <span class="lien">2–3</span> ngày, nên dễ chốt hợp đồng hơn. <span class="gia-dinh">ví dụ giả định</span></p>
-        <p>Giá trị này khó quy ra tiền, nhưng thường <mark>lớn hơn cả</mark> thời&nbsp;gian tiết kiệm.</p>
+        <p>Giá trị này khó quy ra tiền, nhưng thường <mark>lớn hơn cả</mark> thời&nbsp;gian tiết&nbsp;kiệm.</p>
       </div>
     </div>
   </div>
@@ -585,7 +657,7 @@
 <!-- XEN -->
 <section class="xen">
   <div class="khung">
-    <p class="cau-xen" data-hien>Giờ tiết kiệm được<br>dùng vào <span class="chu-sap" aria-hidden="true"><span>đ</span><span>â</span><span>u</span></span><span class="an-di">đâu</span>?</p>
+    <p class="cau-xen" data-hien>Giờ tiết&nbsp;kiệm được<br>dùng vào <span class="chu-sap" aria-hidden="true"><span>đ</span><span>â</span><span>u</span></span><span class="an-di">đâu</span>?</p>
     <p class="dan">Ghi lại cả điều này.</p>
     <div class="dong-nhan"><span class="dan-nhan">Làm thêm được việc gì</span><span class="dan-nhan vang">Chăm sóc thêm khách hàng nào</span><span class="dan-nhan xanh">Nâng chất&nbsp;lượng ở đâu</span></div>
   </div>
@@ -686,6 +758,7 @@
     </div>
     <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
     <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>E5 · Đo hiệu&nbsp;quả</span></div>
+    <p class="tham-khao">Một số ý tham khảo từ <a href="https://nhatanh.ai/">nhatanh.ai</a> (Nhật&nbsp;Anh&nbsp;AI), đã viết lại cho bối cảnh LtL.</p>
   </div>
 </footer>
 
