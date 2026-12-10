@@ -60,6 +60,18 @@
 .nhanh p { margin: 0; display: grid; gap: 2px; padding: 8px 12px; border-radius: 14px; background: var(--hong-nhat); font: 600 15px/1.4 var(--font); }
 .nhanh b { font: 800 14px/1.3 var(--font); }
 .bang-tai { grid-column: 1 / -1; height: 24px; border-radius: 99px; background: radial-gradient(circle, var(--giay) 0 4px, transparent 5px) 0 50% / 30px 24px repeat-x, var(--muc); }
+.day-chuyen figcaption { grid-column: 1 / -1; margin: 0; font: 500 14px/1.45 var(--mono); color: var(--muc-2); }
+/* hình động [data-dong]: một vòng chạy của luồng. Trạm sáng khi tới lượt (từ nhịp --n, trong --h nhịp); dữ liệu ra ở mỗi trạm hiện theo nhịp; băng tải chạy khi .dang-chay */
+.day-chuyen .tram { --act: calc(var(--da) - clamp(0, var(--b) - var(--n) - var(--h) + 1, 1)); background: color-mix(in srgb, var(--c) calc(var(--act) * 35%), #fff); box-shadow: calc(var(--act) * 6px) calc(var(--act) * 6px) 0 var(--muc); transform: translateY(calc(var(--act) * -4px)); transition: background .35s, box-shadow .35s, transform .35s var(--ease); }
+.day-chuyen .du-lieu, .day-chuyen .thu-muc .giay-to { opacity: var(--da); transform: translateY(calc((1 - var(--da)) * -10px)); transition: opacity .35s, transform .4s var(--ease); }
+.day-chuyen .thu-muc .giay-to:nth-child(2) { transition-delay: .12s; }
+.day-chuyen .thu-muc .giay-to:nth-child(3) { transition-delay: .24s; }
+.day-chuyen .thu-muc .giay-to:nth-child(4) { transition-delay: .36s; }
+.day-chuyen .nhanh p:first-child { background: color-mix(in srgb, var(--la) calc(var(--da) * 100%), var(--hong-nhat)); transition: background .35s; }
+.day-chuyen > .mui { color: color-mix(in srgb, var(--hong-chu) calc(25% + var(--da) * 75%), transparent); transition: color .3s; }
+.dang-chay .bang-tai { animation: bang-chay .7s linear infinite; }
+@keyframes bang-chay { to { background-position: 30px 50%; } }
+#chon-viec .xep { margin-top: clamp(32px, 4vw, 56px); }
 
 /* có Líp, luồng biết đọc */
 #them-lip .truoc-sau > * { gap: 16px; }
@@ -281,35 +293,38 @@
       <li><div class="ms" data-ms="vuong" data-mau="tia"></div><b>Dữ&nbsp;liệu</b><span>Thông&nbsp;tin vào, ra ở mỗi bước</span></li>
       <li><div class="ms" data-ms="co" data-mau="la"></div><b>Kết&nbsp;nối <small>integration</small></b><span>Cách các phần mềm trao đổi với nhau</span></li>
     </ul>
-    <figure class="day-chuyen">
-      <div class="tram" style="--c:var(--vang)" data-hien>
+    <figure class="day-chuyen" data-dong data-buoc="7" data-nhip="700" data-nghi="2" style="--b:7">
+      <div class="tram" style="--c:var(--vang);--n:1;--h:1">
         <span class="loai">Kích hoạt</span>
         <p>Có dòng mới trong bảng “Danh&nbsp;sách dự&nbsp;án”</p>
-        <span class="du-lieu">Tên dự&nbsp;án · giá&nbsp;trị · người phụ&nbsp;trách</span>
+        <span class="du-lieu" style="--n:1">Dự&nbsp;án mới · 620&nbsp;triệu · người phụ&nbsp;trách</span>
         <span class="app">Google Sheets</span>
       </div>
-      <span class="mui" aria-hidden="true"></span>
-      <div class="tram" style="--c:var(--xanh)" data-hien>
+      <span class="mui" aria-hidden="true" style="--n:2"></span>
+      <div class="tram" style="--c:var(--xanh);--n:2;--h:2">
         <span class="loai">Hành động</span>
         <p>Tạo thư&nbsp;mục dự&nbsp;án theo cấu&nbsp;trúc&nbsp;chuẩn</p>
-        <div class="thu-muc"><span class="giay-to">01_HoSo</span><span class="giay-to">02_BaoGia</span><span class="giay-to">03_HopDong</span><span class="giay-to">04_BanGiao</span></div>
-        <span class="du-lieu">Link thư&nbsp;mục</span>
+        <div class="thu-muc" style="--n:2"><span class="giay-to">01_HoSo</span><span class="giay-to">02_BaoGia</span><span class="giay-to">03_HopDong</span><span class="giay-to">04_BanGiao</span></div>
+        <span class="du-lieu" style="--n:3">Link thư&nbsp;mục</span>
         <span class="app">Google Drive</span>
       </div>
-      <span class="mui" aria-hidden="true"></span>
-      <div class="tram" style="--c:var(--xanh)" data-hien>
+      <span class="mui" aria-hidden="true" style="--n:4"></span>
+      <div class="tram" style="--c:var(--xanh);--n:4;--h:1">
         <span class="loai">Hành động</span>
         <p>Ghi link thư&nbsp;mục vào&nbsp;bảng</p>
+        <span class="du-lieu" style="--n:4">Dòng mới đã có link</span>
         <span class="app">Google Sheets</span>
       </div>
-      <span class="mui" aria-hidden="true"></span>
-      <div class="tram" style="--c:var(--cam)" data-hien>
+      <span class="mui" aria-hidden="true" style="--n:5"></span>
+      <div class="tram" style="--c:var(--cam);--n:5;--h:2">
         <span class="loai">Điều kiện</span>
         <p>Giá&nbsp;trị dự&nbsp;án trên 500&nbsp;triệu?</p>
-        <div class="nhanh"><p><b>Có</b>Email báo BOD và người phụ&nbsp;trách</p><p><b>Không</b>Email báo người phụ&nbsp;trách</p></div>
+        <div class="nhanh"><p style="--n:5"><b>Có</b>Email báo BOD và người phụ&nbsp;trách</p><p><b>Không</b>Email báo người phụ&nbsp;trách</p></div>
+        <span class="du-lieu" style="--n:6">Email đã gửi</span>
         <span class="app">Gmail</span>
       </div>
       <div class="bang-tai" aria-hidden="true"></div>
+      <figcaption>Có dòng mới là luồng tự chạy hết các trạm, lần nào cũng đúng thứ tự đã vẽ. 620&nbsp;triệu là số minh&nbsp;hoạ: trên 500&nbsp;triệu nên đi nhánh “Có”.</figcaption>
     </figure>
   </div>
 </section>
@@ -447,6 +462,22 @@
           <li><span><b>Cần phán đoán phức tạp</b> hoặc quan hệ con&nbsp;người.</span></li>
         </ul>
       </div>
+    </div>
+    <div class="xep hoi-nhanh" data-xep>
+      <p class="hoi-cau">Thử xếp: kéo từng việc vào ô, hoặc bấm việc rồi bấm ô.</p>
+      <div class="xep-kho">
+        <button type="button" data-vao="nen" data-giai="Lặp lại hằng tuần, quy tắc rõ: đúng loại việc nên tự&nbsp;động&nbsp;hoá.">Nhắc nộp báo&nbsp;cáo tuần</button>
+        <button type="button" data-vao="khong" data-giai="Mỗi năm một lần: làm luồng tự&nbsp;động tốn công hơn làm&nbsp;tay.">Lên kế&nbsp;hoạch tiệc tất&nbsp;niên</button>
+        <button type="button" data-vao="nen" data-giai="Ngày nào cũng có, file đến cùng một dạng, làm tay dễ lưu nhầm: nên tự&nbsp;động.">Lưu file khách gửi vào&nbsp;Drive</button>
+        <button type="button" data-vao="khong" data-giai="Cần phán đoán phức tạp và quan hệ con&nbsp;người: để người&nbsp;làm.">Thương lượng giá với&nbsp;khách</button>
+        <button type="button" data-vao="nen" data-giai="Tháng nào cũng làm, các bước giống nhau: nên tự&nbsp;động.">Tổng hợp chấm&nbsp;công cuối&nbsp;tháng</button>
+        <button type="button" data-vao="khong" data-giai="Quy&nbsp;trình còn thay đổi liên tục: luồng vừa làm xong đã phải sửa. Chuẩn&nbsp;hoá trước&nbsp;đã.">Báo&nbsp;cáo theo mẫu đang&nbsp;đổi</button>
+      </div>
+      <div class="xep-thung">
+        <div class="o-thung" style="--c:#E9F7C9"><button type="button" data-thung="nen">Nên tự&nbsp;động&nbsp;hoá</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:var(--hong-nhat)"><button type="button" data-thung="khong">Không nên</button><div class="trong-thung"></div></div>
+      </div>
+      <div class="xep-chan"><p class="phan-hoi"></p><button type="button" class="nut-phu" data-xep-lai>Làm lại</button></div>
     </div>
     <h3 class="tieu-vua uoc-tieu">Ước&nbsp;lượng nhanh</h3>
     <div class="uoc" data-hien>
@@ -717,6 +748,7 @@
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>

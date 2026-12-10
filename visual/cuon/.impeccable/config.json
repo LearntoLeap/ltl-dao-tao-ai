@@ -332,6 +332,42 @@
         ],
         "createdAt": "2026-12-09T17:16:51.244Z",
         "reason": "Claude: grid-paper background is the settled LtL scroll style from the user's chosen inspiration (ID Studio poster); comes from shared ltl-cuon.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "m3-2-dung-claude-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-10T18:16:42.000Z",
+        "reason": "Claude: Claude verified in 1440/390 screenshots: colour bands inset content via .khung; .hoi-nhanh/.xep use clamp() padding 18-28px; static check misreads both (same as other pages)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "m3-2-dung-claude-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-10T18:16:42.000Z",
+        "reason": "Claude: Static misread: h1 .khong-lo and h2 .tieu-de use large clamp() sizes (same as other pages)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "m3-2-dung-claude-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-10T18:16:42.000Z",
+        "reason": "Claude: Squared-paper background is the settled LtL page style (same as other pages)"
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "4px 4px 0 0 #121016",
+        "files": [
+          "m3-2-dung-claude-hieu-qua.html"
+        ],
+        "createdAt": "2026-12-10T18:16:42.000Z",
+        "reason": "Claude: Stacked-paper icon: hard sticker shadow is part of the LtL sticker style"
       }
     ]
   }

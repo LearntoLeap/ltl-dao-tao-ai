@@ -88,7 +88,14 @@
 .chu-giai span { color: var(--muc-2); }
 .anh-ra { margin: 0; display: grid; gap: 10px; justify-items: center; }
 .anh-ra svg { width: min(100%, 330px); height: auto; }
-.anh-ra figcaption { font: 500 13px var(--mono); color: var(--muc-2); }
+.anh-ra figcaption { font: 500 13px/1.4 var(--mono); color: var(--muc-2); text-align: center; max-width: 330px; }
+/* so hai mô tả: bản đủ 8 phần tô dần từng phần; khi xem bản sơ sài, chú giải gạch 6 phần còn thiếu */
+.thieu { margin: 0; font-weight: 700; color: var(--hong-chu); }
+.so-mo-ta [data-dong] .phan { box-shadow: inset 0 -.5em color-mix(in srgb, var(--c) calc(var(--da) * 100%), transparent); transition: box-shadow .35s; }
+.so-mo-ta:has([data-chon="truoc"][aria-selected="true"]) .chu-giai li:nth-child(n+3) { color: var(--muc-2); }
+.so-mo-ta:has([data-chon="truoc"][aria-selected="true"]) .chu-giai li:nth-child(n+3)::before { background: none; }
+.so-mo-ta:has([data-chon="truoc"][aria-selected="true"]) .chu-giai li:nth-child(n+3) b { text-decoration: line-through 2px; }
+.so-mo-ta:has([data-chon="truoc"][aria-selected="true"]) .ti-le li.dang-chon i { background: #fff; }
 .ti-le { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 18px; }
 .ti-le li { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 14px; line-height: 1.3; max-width: 120px; }
 .ti-le i { display: block; height: 60px; aspect-ratio: var(--r); background: #fff; border: 2.5px solid var(--muc); border-radius: 8px; }
@@ -167,8 +174,10 @@ a.dan-nhan:hover { background: var(--vang); }
 .o-bieu svg { width: 100%; height: 100%; overflow: visible; }
 .luat p { margin: 0; font-size: 17px; line-height: 1.45; }
 .luat p b { display: block; font-size: 19px; }
-.minh-bach { margin: 0; display: grid; gap: 14px; justify-items: start; }
-.minh-bach svg { width: 100%; max-width: 340px; height: auto; border-radius: 22px; }
+/* xếp loại trên nền tối: khung trắng nên chữ màu mực; ô xếp thành dải ngang */
+.nen-toi .hoi-nhanh { color: var(--muc); }
+#nguoi-that .xep-thung { grid-template-columns: 1fr; }
+#nguoi-that .o-thung { min-height: 96px; }
 
 /* hai cách làm video: cùng một cảnh, hai cách */
 .hai-cach { margin-top: clamp(36px, 4vw, 56px); }
@@ -529,11 +538,21 @@ a.dan-nhan:hover { background: var(--vang); }
       <h2 class="tieu-de">Tám phần của một mô&nbsp;tả</h2>
       <p class="ke-chuyen" data-chu>Mô&nbsp;tả cho công&nbsp;cụ tạo&nbsp;ảnh cũng là giao&nbsp;việc. Ví&nbsp;dụ: ảnh&nbsp;nền cho poster buổi chia&nbsp;sẻ nội&nbsp;bộ.</p>
     </div>
+    <div class="so-mo-ta" data-tab>
+    <div class="tab-nut" aria-label="So hai bản mô tả">
+      <button data-chon="truoc" aria-selected="true">Mô tả sơ&nbsp;sài</button>
+      <button data-chon="sau">Mô tả đủ 8&nbsp;phần</button>
+    </div>
     <div class="hai dau">
       <div class="cot">
-        <div class="the mo-ta-mau" data-hien>
-          <p class="mono">Mô tả gửi công&nbsp;cụ tạo ảnh</p>
-          <p class="cau-mo-ta"><span class="phan" style="--c:var(--tia)">Ảnh chụp chân thực, kiểu ảnh báo chí:</span> <span class="phan" style="--c:var(--vang)">một nhóm 4 đồng&nbsp;nghiệp</span> <span class="phan" style="--c:#FFC9A6">đang cùng xem bản kế&nbsp;hoạch trên laptop,</span> <span class="phan" style="--c:var(--la)">trong phòng họp hiện đại, nhiều ánh sáng tự nhiên.</span> <span class="phan" style="--c:#B7C4FA">Góc ngang tầm mắt, hơi chếch.</span> <span class="phan" style="--c:var(--chanh)">Ánh sáng ấm, tông tím và trắng.</span> <span class="phan" style="--c:#F7B5C6">Chừa khoảng trống phía trên để đặt tiêu đề.</span> <span class="phan" style="--c:#D9CBF5">Tỉ lệ 4:5.</span></p>
+        <div class="the mo-ta-mau" data-o="truoc" id="mo-ta-truoc">
+          <p class="mono">Mô tả gửi công&nbsp;cụ tạo ảnh · 2/8 phần</p>
+          <p class="cau-mo-ta">Ảnh <span class="phan" style="--c:var(--vang)">nhóm đồng&nbsp;nghiệp</span> <span class="phan" style="--c:#FFC9A6">đang&nbsp;họp.</span></p>
+          <p class="thieu">Thiếu 6 phần: phong&nbsp;cách, bối&nbsp;cảnh, khung hình… AI tự&nbsp;đoán&nbsp;hết.</p>
+        </div>
+        <div class="the mo-ta-mau" data-o="sau" id="mo-ta-sau" hidden data-dong data-buoc="8" data-nhip="450" data-nghi="6" style="--b:8">
+          <p class="mono">Mô tả gửi công&nbsp;cụ tạo ảnh · <span data-dem>8</span>/8 phần</p>
+          <p class="cau-mo-ta"><span class="phan" style="--c:var(--tia);--n:1">Ảnh chụp chân thực, kiểu ảnh báo chí:</span> <span class="phan" style="--c:var(--vang);--n:2">một nhóm 4&nbsp;đồng&nbsp;nghiệp</span> <span class="phan" style="--c:#FFC9A6;--n:3">đang cùng xem bản kế&nbsp;hoạch trên laptop,</span> <span class="phan" style="--c:var(--la);--n:4">trong phòng họp hiện đại, nhiều ánh sáng tự nhiên.</span> <span class="phan" style="--c:#B7C4FA;--n:5">Góc ngang tầm mắt, hơi chếch.</span> <span class="phan" style="--c:var(--chanh);--n:6">Ánh sáng ấm, tông tím và trắng.</span> <span class="phan" style="--c:#F7B5C6;--n:7">Chừa khoảng trống phía trên để đặt tiêu đề.</span> <span class="phan" style="--c:#D9CBF5;--n:8">Tỉ&nbsp;lệ&nbsp;4:5.</span></p>
         </div>
         <ul class="chu-giai">
           <li style="--c:var(--vang)"><b>Chủ thể</b><span>Ai, cái gì?</span></li>
@@ -547,7 +566,24 @@ a.dan-nhan:hover { background: var(--vang); }
         </ul>
       </div>
       <div class="cot">
-        <figure class="anh-ra" data-hien>
+        <figure class="anh-ra" data-o="truoc" id="anh-truoc">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Ảnh minh hoạ kết quả của mô tả sơ sài: khung vuông, bốn người chiếm kín ảnh, màu xám nhạt, không còn chỗ đặt tiêu đề">
+            <defs><clipPath id="khung-11"><rect width="200" height="200" rx="14"/></clipPath></defs>
+            <g clip-path="url(#khung-11)">
+              <rect width="200" height="200" fill="#D9DCE3"/>
+              <g stroke="#121016" stroke-width="2.5" stroke-linejoin="round">
+                <rect x="-4" y="82" width="58" height="130" rx="22" fill="#9AA5C0"/><circle cx="25" cy="54" r="27" fill="#9AA5C0"/>
+                <rect x="46" y="66" width="58" height="140" rx="22" fill="#B9AE9F"/><circle cx="75" cy="38" r="27" fill="#B9AE9F"/>
+                <rect x="96" y="72" width="58" height="140" rx="22" fill="#A4B3A8"/><circle cx="125" cy="44" r="27" fill="#A4B3A8"/>
+                <rect x="146" y="86" width="58" height="130" rx="22" fill="#C3AAAA"/><circle cx="175" cy="58" r="27" fill="#C3AAAA"/>
+              </g>
+              <g fill="#121016"><rect x="18" y="48" width="4" height="9" rx="2"/><rect x="28" y="48" width="4" height="9" rx="2"/><rect x="68" y="32" width="4" height="9" rx="2"/><rect x="78" y="32" width="4" height="9" rx="2"/><rect x="118" y="38" width="4" height="9" rx="2"/><rect x="128" y="38" width="4" height="9" rx="2"/><rect x="168" y="52" width="4" height="9" rx="2"/><rect x="178" y="52" width="4" height="9" rx="2"/></g>
+            </g>
+            <rect x="1.25" y="1.25" width="197.5" height="197.5" rx="14" fill="none" stroke="#121016" stroke-width="2.5"/>
+          </svg>
+          <figcaption>Kết&nbsp;quả minh hoạ · AI tự chọn khung vuông, kín hình, không chừa chỗ tiêu&nbsp;đề</figcaption>
+        </figure>
+        <figure class="anh-ra" data-o="sau" id="anh-sau" hidden>
           <svg viewBox="0 0 200 250" role="img" aria-label="Ảnh minh hoạ kết quả: bốn đồng nghiệp quanh một laptop trong phòng họp sáng, phía trên chừa trống để đặt tiêu đề">
             <defs><clipPath id="khung-45"><rect width="200" height="250" rx="14"/></clipPath></defs>
             <g clip-path="url(#khung-45)">
@@ -578,6 +614,7 @@ a.dan-nhan:hover { background: var(--vang); }
           <li><i style="--r:9/16"></i><b>9:16</b>Video dọc</li>
         </ul>
       </div>
+    </div>
     </div>
     <div class="them-video">
       <h3 class="tieu-vua">Làm video: thêm vào mô tả</h3>
@@ -818,15 +855,26 @@ a.dan-nhan:hover { background: var(--vang); }
         <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-nguoi"/></svg></span><p><b>Hình&nbsp;ảnh người thật</b>Cần người trong ảnh đồng ý trước khi dùng hoặc chỉnh sửa bằng AI. Với học sinh: phụ huynh và nhà trường đồng ý.</p></li>
         <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-mic"/></svg></span><p><b>Giọng&nbsp;nói người thật</b>Chỉ nhân bản giọng khi có sự đồng ý của chính người đó.</p></li>
         <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#do-mat-na"/></svg></span><p><b><span lang="en">Deepfake</span></b>Không tạo nội&nbsp;dung giả mạo người thật: giả lời nói, giả hành động.</p></li>
+        <li data-hien><span class="o-bieu" aria-hidden="true"><svg viewBox="-2 -2 64 64"><use href="#phong-xong" x="-2" y="-2" width="64" height="64" style="color:#F5BDF2"/></svg></span><p><b>Minh bạch</b>Ảnh dễ bị hiểu lầm là ảnh thật, như phối cảnh căn phòng “đã lắp đặt xong”: ghi rõ là ảnh minh hoạ hoặc phối&nbsp;cảnh.</p></li>
       </ul>
     </div>
-    <div class="cot">
-      <h3 class="tieu-vua">Minh bạch</h3>
-      <figure class="minh-bach" data-hien>
-        <svg viewBox="-2 -2 64 64" role="img" aria-label="Ảnh phối cảnh một căn phòng đã bố trí bàn và cây xanh"><use href="#phong-xong" x="-2" y="-2" width="64" height="64" style="color:#F5BDF2"/></svg>
-        <figcaption class="dan-nhan vang">Ảnh phối cảnh minh&nbsp;hoạ</figcaption>
-      </figure>
-      <p>Ảnh dễ bị hiểu lầm là ảnh thật, như phối cảnh căn phòng “đã lắp đặt xong”: ghi rõ là ảnh minh hoạ hoặc phối cảnh.</p>
+    <div class="xep hoi-nhanh" data-xep>
+      <p class="hoi-cau">Thử xếp: kéo từng việc vào ô, hoặc bấm việc rồi bấm&nbsp;ô.</p>
+      <div class="xep-kho">
+        <button type="button" data-vao="xin" data-giai="Người trong ảnh phải đồng&nbsp;ý trước khi dùng hoặc chỉnh bằng&nbsp;AI.">Sửa ảnh đồng&nbsp;nghiệp bằng AI</button>
+        <button type="button" data-vao="khong" data-giai="Deepfake: không giả lời&nbsp;nói, hành động của người&nbsp;thật.">Video giả lời một người&nbsp;thật</button>
+        <button type="button" data-vao="kiem" data-giai="Mỗi công&nbsp;cụ có quy định riêng cho dùng thương&nbsp;mại: kiểm&nbsp;tra trước khi làm quảng&nbsp;cáo.">Ảnh AI làm quảng&nbsp;cáo</button>
+        <button type="button" data-vao="xin" data-giai="Chỉ nhân bản giọng khi chính người đó đồng&nbsp;ý.">Nhân bản giọng đồng&nbsp;nghiệp</button>
+        <button type="button" data-vao="khong" data-giai="Không yêu cầu AI bắt chước tác&nbsp;phẩm, nhân&nbsp;vật, thương&nbsp;hiệu của người khác.">Nhái nhân&nbsp;vật hoạt&nbsp;hình nổi&nbsp;tiếng</button>
+        <button type="button" data-vao="kiem" data-giai="Được dùng, nhưng ghi rõ là ảnh minh&nbsp;hoạ hoặc phối&nbsp;cảnh.">Ảnh phối&nbsp;cảnh trông như&nbsp;thật</button>
+        <button type="button" data-vao="khong" data-giai="Sản&nbsp;phẩm thật dùng ảnh chụp thật; AI dễ vẽ sai chi&nbsp;tiết.">Ảnh AI tả sản&nbsp;phẩm thật</button>
+      </div>
+      <div class="xep-thung">
+        <div class="o-thung" style="--c:var(--tia-nhat)"><button type="button" data-thung="xin">Xin đồng&nbsp;ý trước</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:#FFF6B8"><button type="button" data-thung="kiem">Kiểm&nbsp;tra, ghi&nbsp;rõ</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:var(--hong-nhat)"><button type="button" data-thung="khong">Không làm</button><div class="trong-thung"></div></div>
+      </div>
+      <div class="xep-chan"><p class="phan-hoi"></p><button type="button" class="nut-phu" data-xep-lai>Làm lại</button></div>
     </div>
   </div>
 </section>
@@ -871,6 +919,7 @@ a.dan-nhan:hover { background: var(--vang); }
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>

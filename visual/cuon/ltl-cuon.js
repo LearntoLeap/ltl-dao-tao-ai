@@ -215,7 +215,7 @@
       if (dung) {
         $('.trong-thung', o.parentElement).append(t); t.disabled = true; t.classList.add('da-xep');
         const con = the.filter(k => !k.disabled).length;
-        if (bao) bao.textContent = con ? `Đúng: “${t.textContent.trim()}” → ${o.dataset.ten || o.textContent.trim()}. Còn ${con} thẻ.` : 'Xong! Bạn xếp đúng hết.';
+        if (bao) bao.textContent = con ? `Đúng: “${t.textContent.trim()}” → ${o.dataset.ten || o.textContent.trim()}. Còn ${con}\u00a0thẻ.` : 'Xong! Bạn xếp đúng hết.';
       } else {
         t.classList.remove('lac'); void t.offsetWidth; t.classList.add('lac');
         if (bao) bao.textContent = `Chưa đúng: ${t.dataset.giai || 'thử ô còn lại.'}`;

@@ -27,6 +27,14 @@
 .dong-ho svg { width: min(100%, 200px); }
 .dong-ho figcaption { font: 800 clamp(16px, 1.5vw, 20px)/1.3 var(--font); }
 .mui-so { font: 900 clamp(26px, 2.6vw, 38px) var(--font); color: var(--hong-chu); }
+/* hai đồng hồ chạy (hình động [data-dong]): kim quét, phần màu đầy dần: cách cũ, rồi AI làm, rồi kiểm tra, sửa. Khung tĩnh = khung cuối */
+.dong-ho .q-cu { stroke-dasharray: calc(var(--da) * 70) 100; }
+.dong-ho .q-ai { stroke-dasharray: calc(var(--da) * 26) 100; }
+.dong-ho .q-sua { stroke-dasharray: 0 26 calc(var(--da) * 16) 100; }
+.dong-ho circle[class^="q-"] { transition: stroke-dasharray .8s linear; }
+.dong-ho .kim { transform-origin: 60px 78px; transition: rotate .8s linear; }
+.dong-ho .kim-cu { rotate: calc((var(--da) - 1) * 252deg); }
+.dong-ho .kim-moi { --d2: clamp(0, var(--b, 99) - 1, 1); --d3: clamp(0, var(--b, 99) - 2, 1); rotate: calc((var(--d2) * 26 + var(--d3) * 16 - 42) * 3.6deg); }
 
 /* bốn lý do: truyện 4 khung */
 .truyen.bon-khung { --so: 4; }
@@ -61,6 +69,7 @@
 .tach-ms { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
 .tach-ms .ms { --co: clamp(84px, 9vw, 124px); }
 .ca-hai { margin-top: clamp(32px, 4vw, 56px); }
+.xep-chi-so { margin-top: clamp(28px, 3.5vw, 44px); }
 
 /* bốn nhóm chỉ số (thẻ chọn) */
 .o-nhom { background: #fff; border: 2.5px solid var(--muc); border-radius: 30px; padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; }
@@ -302,15 +311,15 @@
       <p class="ke-chuyen" data-chu>So kết&nbsp;quả công việc trước và sau khi dùng AI, bằng số liệu, để biết AI giúp thật đến đâu.</p>
       <div class="dong-nhan"><span class="dan-nhan">Trước và sau</span><span class="dan-nhan vang">Bằng số liệu</span><span class="dan-nhan vien">Không bằng cảm giác</span></div>
     </div>
-    <div class="minh-hoa" data-hien>
+    <div class="minh-hoa" data-hien data-dong data-buoc="3" data-nhip="900" data-nghi="4" style="--b:3">
       <div class="dong-ho-doi">
         <figure class="dong-ho">
-          <svg viewBox="0 0 120 136" aria-hidden="true" focusable="false"><rect x="48" y="2" width="24" height="12" rx="5" fill="#121016"/><path d="M60 14V24M97 33l8-8" stroke="#121016" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="78" r="54" fill="#fff" stroke="#121016" stroke-width="3"/><circle cx="60" cy="78" r="22" fill="none" stroke="#F2935C" stroke-width="44" pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 60 78)"/><path d="M60 78L22 90" stroke="#121016" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="78" r="5" fill="#121016"/></svg>
+          <svg viewBox="0 0 120 136" aria-hidden="true" focusable="false"><rect x="48" y="2" width="24" height="12" rx="5" fill="#121016"/><path d="M60 14V24M97 33l8-8" stroke="#121016" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="78" r="54" fill="#fff" stroke="#121016" stroke-width="3"/><circle cx="60" cy="78" r="22" fill="none" stroke="#F2935C" stroke-width="44" pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 60 78)" class="q-cu" style="--n:1"/><path class="kim kim-cu" style="--n:1" d="M60 78L22 90" stroke="#121016" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="78" r="5" fill="#121016"/></svg>
           <figcaption>Trước khi dùng&nbsp;AI</figcaption>
         </figure>
         <span class="mui-so" aria-hidden="true">→</span>
         <figure class="dong-ho">
-          <svg viewBox="0 0 120 136" aria-hidden="true" focusable="false"><rect x="48" y="2" width="24" height="12" rx="5" fill="#121016"/><path d="M60 14V24M97 33l8-8" stroke="#121016" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="78" r="54" fill="#fff" stroke="#121016" stroke-width="3"/><circle cx="60" cy="78" r="22" fill="none" stroke="#7B93F5" stroke-width="44" pathLength="100" stroke-dasharray="26 100" transform="rotate(-90 60 78)"/><circle cx="60" cy="78" r="22" fill="none" stroke="#F07A95" stroke-width="44" pathLength="100" stroke-dasharray="0 26 16 58" transform="rotate(-90 60 78)"/><path d="M60 78L79 113" stroke="#121016" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="78" r="5" fill="#121016"/></svg>
+          <svg viewBox="0 0 120 136" aria-hidden="true" focusable="false"><rect x="48" y="2" width="24" height="12" rx="5" fill="#121016"/><path d="M60 14V24M97 33l8-8" stroke="#121016" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="78" r="54" fill="#fff" stroke="#121016" stroke-width="3"/><circle cx="60" cy="78" r="22" fill="none" stroke="#7B93F5" stroke-width="44" pathLength="100" stroke-dasharray="26 100" transform="rotate(-90 60 78)" class="q-ai" style="--n:2"/><circle cx="60" cy="78" r="22" fill="none" stroke="#F07A95" stroke-width="44" pathLength="100" stroke-dasharray="0 26 16 58" transform="rotate(-90 60 78)" class="q-sua" style="--n:3"/><path class="kim kim-moi" d="M60 78L79 113" stroke="#121016" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="78" r="5" fill="#121016"/></svg>
           <figcaption>Sau khi dùng&nbsp;AI</figcaption>
         </figure>
       </div>
@@ -421,6 +430,22 @@
         </div>
         <div class="ms troi" data-ms="lip" data-mood="vui"></div>
       </div>
+    </div>
+    <div class="xep hoi-nhanh xep-chi-so" data-xep>
+      <p class="hoi-cau">Thử xếp: kéo từng chỉ&nbsp;số vào ô, hoặc bấm chỉ&nbsp;số rồi bấm ô.</p>
+      <div class="xep-kho">
+        <button type="button" data-vao="hd" data-giai="Đếm người dùng chỉ cho biết mọi người có đang dùng, chưa cho biết dùng có hiệu&nbsp;quả không.">Số người dùng AI hằng tuần</button>
+        <button type="button" data-vao="kq" data-giai="Giờ tiết&nbsp;kiệm là kết&nbsp;quả đạt được: cho biết dùng có hiệu&nbsp;quả không.">Thời&nbsp;gian tiết&nbsp;kiệm</button>
+        <button type="button" data-vao="hd" data-giai="Chuyển việc sang AI là việc làm, báo trước kết&nbsp;quả; chưa nói AI giúp được bao nhiêu.">Số việc đã chuyển sang dùng AI</button>
+        <button type="button" data-vao="kq" data-giai="Lỗi giảm là kết&nbsp;quả: chất&nbsp;lượng tốt lên nhờ dùng AI.">Tỷ lệ lỗi giảm</button>
+        <button type="button" data-vao="hd" data-giai="Có skill là đã áp&nbsp;dụng. Skill giúp được bao nhiêu thì phải đo bằng chỉ&nbsp;số kết&nbsp;quả.">Số quy&nbsp;trình đã có skill</button>
+        <button type="button" data-vao="kq" data-giai="Đạt ngay lần đầu đo chất&nbsp;lượng của kết&nbsp;quả, không phải mức độ dùng.">Tỷ lệ đạt ngay lần đầu</button>
+      </div>
+      <div class="xep-thung">
+        <div class="o-thung" style="--c:#fff"><button type="button" data-thung="hd" data-ten="Chỉ số hoạt động">Hoạt động: có đang&nbsp;dùng không?</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:var(--tia-nhat)"><button type="button" data-thung="kq" data-ten="Chỉ số kết quả">Kết&nbsp;quả: dùng có hiệu&nbsp;quả không?</button><div class="trong-thung"></div></div>
+      </div>
+      <div class="xep-chan"><p class="phan-hoi"></p><button type="button" class="nut-phu" data-xep-lai>Làm lại</button></div>
     </div>
     <p class="phat-bieu ca-hai" data-hien>Cần <mark>cả hai</mark>.</p>
   </div>
@@ -746,6 +771,7 @@
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>

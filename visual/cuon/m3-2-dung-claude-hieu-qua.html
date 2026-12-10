@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3-2 · Dùng Claude hiệu&nbsp;quả · Đào tạo AI cơ bản · Learn to Leap</title>
+<link rel="icon" href="../assets/logo-ltl-gon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ltl-cuon.css">
+<style>
+/* ===== phần riêng của M3-2 ===== */
+/* lưới 2 cột đảo: trên máy tính hình bên trái, trên điện thoại chữ vẫn đứng trước */
+@media (min-width: 821px) { .dao > :first-child { order: 2; } }
+
+/* chương 1 · bình xăng chung, hai giới hạn */
+.hai-gioi-han { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hai-gioi-han .the { padding: 18px 20px; border-radius: 24px; gap: 6px; }
+.hai-gioi-han h3 { font-size: clamp(18px, 1.5vw, 21px); }
+.hai-gioi-han p { font-size: 16px; line-height: 1.45; }
+.binh-chung > div { display: grid; gap: 14px; }
+.be { border: 2.5px solid var(--muc); border-radius: 22px; background: var(--giay); padding: 12px 16px 16px; display: grid; gap: 10px; }
+.be-ten { margin: 0; font: 500 13px/1.3 var(--mono); color: var(--muc-2); }
+.dong-ho { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 12px; align-items: center; }
+.dong-ho b { font: 800 15px/1.25 var(--font); }
+.ong-xang { display: block; height: 28px; border: 2.5px solid var(--muc); border-radius: 99px; background: #fff; padding: 3px; }
+.ong-xang i { display: block; height: 100%; width: calc(var(--con) * 100%); border-radius: 99px; background: var(--c); transition: width .5s var(--ease); }
+.nguoi-dung { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+/* người đang rút lượt: nhịp i và i+4 (8 nhịp, 4 người) */
+.nguoi-dung > div { --on: max(clamp(0, min(var(--b) - var(--i) + 1, var(--i) + 1 - var(--b)), 1), clamp(0, min(var(--b) - var(--i) - 3, var(--i) + 5 - var(--b)), 1));
+  display: grid; justify-items: center; align-content: start; gap: 6px; }
+.binh-chung:not(.dang-chay) .nguoi-dung > div { --on: 0; }
+.nguoi-dung .ong { width: 10px; height: 26px; margin-top: -16px; border-radius: 0 0 5px 5px; background: rgb(240 122 149 / calc(.22 + .78 * var(--on))); transition: background .25s; }
+.nguoi-dung .ms { --co: clamp(48px, 4.6vw, 64px); translate: 0 calc(var(--on) * -6px); transition: translate .3s var(--ease); }
+.kenh { font: 700 14px/1.25 var(--font); text-align: center; padding: 3px 9px; border-radius: 99px; background: rgb(255 233 77 / var(--on)); transition: background .25s; }
+.het-khung { justify-self: start; margin: 4px 0 0; rotate: -2deg; font: 900 clamp(15px, 1.3vw, 18px)/1.3 var(--font); text-transform: uppercase; color: var(--hong-chu); border: 3px solid var(--hong-chu); border-radius: 10px; padding: 5px 12px;
+  opacity: var(--da); scale: calc(1.25 - .25 * var(--da)); transition: opacity .3s, scale .4s var(--ease); }
+.nen-tia .nho { margin: 0; }
+
+/* chương 2 · token có đồng xu */
+.xu-token .nhan-hang { margin: 6px 0 4px; font: 500 13px/1.3 var(--mono); color: var(--muc-2); }
+.xu-token .nhan-hang b { color: var(--muc); font-weight: 500; background: var(--vang); padding: 0 5px; border-radius: 4px; }
+.xu-token .nhan-hang.ra b { background: var(--tia); }
+.hang-xu { row-gap: 42px; margin: 6px 0 36px; }
+.hang-xu span::after { content: ""; top: calc(100% + 7px); right: auto; left: 50%; min-width: 0; width: 20px; height: 20px; padding: 0; border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #FFF6BF 0 16%, #F5C518 20% 58%, #D9A300 62%); box-shadow: 0 0 0 2px var(--muc);
+  scale: 1; translate: -50% calc((1 - var(--da)) * -18px); transition: opacity .2s, translate .45s cubic-bezier(.3, 1.7, .5, 1); }
+.hang-xu.ra span { background: rgb(245 189 242 / var(--da)); }
+.xu-token .token-dem { margin-top: 0; }
+
+/* chương 3 · gói context phình theo số tin nhắn */
+.goi-ctx { container-type: inline-size; }
+.goi-ve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px); gap: 16px; align-items: end; }
+.chong-ctx { position: relative; overflow: hidden; list-style: none; margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 6px; border: 2.5px solid var(--muc); border-radius: 20px; background: var(--giay); }
+.chong-ctx li { position: relative; padding: 5px 12px; border: 2px solid var(--muc); border-radius: 10px; background: var(--c, #fff); font: 700 14px/1.3 var(--font); }
+.chong-ctx li[style*="--n:"] { opacity: var(--da); scale: 1 calc(.3 + .7 * var(--da)); transform-origin: 50% 100%; transition: opacity .3s, scale .4s var(--ease); }
+.chong-ctx .cham { border: 0; background: none; padding: 0 12px; line-height: 1.1; }
+/* vệt quét: Claude đọc lại cả gói từ dưới (cũ nhất) lên trên */
+.chong-ctx::after { content: ""; position: absolute; left: 0; right: 0; bottom: -44px; height: 44px; background: linear-gradient(transparent, rgb(108 67 177 / .26), transparent); opacity: 0; pointer-events: none; }
+.goi-ctx.dang-chay .chong-ctx::after { animation: quet 1.3s linear infinite; }
+@keyframes quet { from { bottom: -44px; opacity: 1; } to { bottom: 100%; opacity: 1; } }
+.noi-doc { display: grid; gap: 12px; justify-items: center; }
+.noi-doc .loi { font-size: 15px; opacity: var(--da); translate: 0 calc((1 - var(--da)) * 10px); transition: opacity .35s, translate .4s var(--ease); }
+.noi-doc .ms { --co: 110px; }
+@container (max-width: 520px) {
+  .goi-ve { grid-template-columns: minmax(0, 1fr); }
+  .noi-doc { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; }
+  .noi-doc .ms { order: -1; --co: 72px; }
+}
+
+/* chương 3 · một hồ sơ, hai cách đưa */
+.hai-lan > div { display: grid; gap: 16px; }
+.dem-lan { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 18px/1.3 var(--font); }
+#token .noi { flex-wrap: nowrap; } #token .noi > .loi { min-width: 0; }
+.dem-lan .ms { --co: 44px; }
+.dem-lan [data-dem] { font-family: var(--mono); }
+.lan { display: grid; gap: 8px; }
+.lan-dau { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0; }
+.lan-dau b { font: 800 17px/1.3 var(--font); }
+.lan-dau small { font: 500 13px/1.3 var(--mono); color: var(--muc-2); }
+.ray { height: 38px; border: 2.5px solid var(--muc); border-radius: 99px; background: #fff; padding: 4px; }
+.ray i { display: block; height: 100%; width: calc(var(--b) / 20 * var(--toi)); border-radius: 99px;
+  background: radial-gradient(circle 10px, #F5C518 0 7px, #B98A00 7.5px 9px, transparent 9.5px) 2px 50% / 24px 100% repeat-x, #FFF3B0; transition: width .26s linear; }
+.tong { margin: 0; font: 900 clamp(18px, 1.7vw, 22px)/1.25 var(--font); opacity: var(--da); transition: opacity .3s; }
+.it-hon { justify-self: start; margin: 0; padding: 8px 16px; border-radius: 99px; background: var(--muc); color: var(--giay); font: 800 16px/1.3 var(--font); opacity: var(--da); transition: opacity .3s; }
+/* thanh kéo */
+.keo-thu { border: 2.5px solid var(--muc); border-radius: 28px; background: #fff; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 14px; }
+.keo-thu .tieu-vua { margin: 0; }
+.o-keo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; }
+.o-keo label { font-weight: 700; }
+.o-keo output { font: 500 15px var(--mono); }
+.o-keo .keo { grid-column: 1 / -1; }
+.chon-nhanh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chon-nhanh > span { font: 500 13px var(--mono); color: var(--muc-2); }
+.chon-nhanh .nut-phu[aria-pressed="true"] { background: var(--muc); color: var(--giay); }
+.kq-keo { background: var(--vang); border-radius: 20px; padding: 14px 18px; display: grid; gap: 6px; }
+.kq-keo p { margin: 0; font-weight: 600; }
+.kq-keo output { font: 900 clamp(22px, 2.5vw, 34px)/1.2 var(--font); letter-spacing: -.02em; }
+.cot-xu { height: 22px; border: 2px solid var(--muc); border-radius: 99px; background: #fff; padding: 3px; }
+.cot-xu i { display: block; height: 100%; width: 40%; min-width: 4px; border-radius: 99px; background: var(--hong); transition: width .2s; }
+.keo-thu .nho { margin: 0; }
+
+/* chương 4 · năm chỗ rò lượt */
+.ro-ri { container-type: inline-size; max-width: 980px; }
+.ro-ve { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.binh-cot { display: grid; justify-items: center; gap: 8px; padding: 0 44px 0 8px; }
+.be-nhan { margin: 0; font: 500 13px var(--mono); color: var(--muc-2); }
+.binh-ro { position: relative; width: clamp(110px, 11vw, 140px); height: 240px; border: 2.5px solid var(--muc); border-radius: 30px 30px 22px 22px; background: #fff; }
+.binh-ro .xang { position: absolute; left: 5px; right: 5px; bottom: 5px; height: calc(90% - var(--b) * 12%); border-radius: 10px 10px 17px 17px; background: var(--cam); transition: height .6s var(--ease); }
+.binh-ro .lo { position: absolute; right: -15px; top: var(--y); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 800 14px/1 var(--font); font-style: normal;
+  opacity: var(--da); scale: calc(.4 + .6 * var(--da)); transition: opacity .3s, scale .4s var(--ease); }
+.binh-ro .lo::after { content: ""; position: absolute; left: 32px; top: 6px; width: 11px; height: 15px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--cam); border: 2px solid var(--muc); }
+.ro-ri.dang-chay .lo::after { animation: giot 1s ease-in infinite; animation-delay: calc(var(--n) * -.23s); }
+@keyframes giot { from { translate: 0 -4px; opacity: 0; } 20% { opacity: 1; } to { translate: 0 44px; opacity: 0; } }
+.ds-ro { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ds-ro li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: center; font: 700 clamp(16px, 1.5vw, 19px)/1.3 var(--font);
+  opacity: var(--da); translate: calc((1 - var(--da)) * 14px) 0; transition: opacity .35s, translate .4s var(--ease); }
+.ds-ro b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--muc); color: var(--giay); font: 800 14px/1 var(--font); }
+@container (max-width: 560px) { .ro-ve { grid-template-columns: minmax(0, 1fr); } }
+
+/* chương 5 · làm bằng tay */
+.lam-hang + .lam-hang { margin-top: clamp(40px, 5vw, 72px); }
+.lam-hang .tieu-vua { margin: 0; }
+.lam-hang .cot > p { margin: 0; }
+.lenh { margin: 4px 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--tia-nhat); font: 500 14px/1.55 var(--mono); }
+details.mo-dap p:last-child { margin-bottom: 0; }
+/* thực tập sinh đọc trước */
+.doc-truoc, .chia-viec { container-type: inline-size; }
+.hai-o { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.o-chat { border: 2.5px solid var(--muc); border-radius: 18px; background: var(--giay); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.o-ten { margin: 0; padding: 6px 12px; background: var(--muc); color: var(--giay); font: 500 13px/1.3 var(--mono); }
+.o-chat.chinh .o-ten { background: var(--tim); }
+.o-than { padding: 12px; display: grid; gap: 10px; align-content: start; justify-items: start; min-height: 190px; }
+.doc-truoc [style*="--n:"] { opacity: var(--da); translate: 0 calc((1 - var(--da)) * 10px); transition: opacity .35s, translate .4s var(--ease); }
+.tep-day { display: grid; padding: 8px 12px; margin: 0 8px 8px 0; background: #fff; border: 2px solid var(--muc); border-radius: 8px; font: 700 14px/1.3 var(--font);
+  box-shadow: 4px 4px 0 -2px #fff, 4px 4px 0 0 var(--muc), 8px 8px 0 -2px #fff, 8px 8px 0 0 var(--muc); }
+.tep-day small { font: 500 13px var(--mono); color: var(--muc-2); }
+.ai-doc { display: flex; align-items: center; gap: 8px; font: 700 14px/1.3 var(--font); }
+.ai-doc .ms { --co: 40px; }
+.ghi { display: grid; gap: 3px; background: #fff; border: 2px solid var(--muc); border-radius: 10px; padding: 7px 10px; font: 600 13px/1.4 var(--font); }
+.ghi i { font: 500 13px/1.3 var(--mono); font-style: normal; white-space: nowrap; background: var(--vang); border-radius: 4px; padding: 0 4px; }
+.ghi b { font: 800 14px/1.3 var(--font); }
+.mui-chep { align-self: center; justify-self: center; width: 40px; }
+@container (max-width: 520px) { .hai-o { grid-template-columns: minmax(0, 1fr); } .o-than { min-height: 0; } .mui-chep { rotate: 90deg; } }
+/* trưởng phòng đi photo: chia việc cho mô hình nhỏ */
+.hai-ban { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ban-lv { border: 2.5px solid var(--muc); border-radius: 18px; padding: 12px; background: var(--tia-nhat); display: grid; gap: 10px; align-content: start; }
+.ban-lv.nhe { background: #F3F8D0; }
+.ai-lam { display: flex; align-items: center; gap: 10px; }
+.ai-lam .ms { --co: 50px; }
+.ai-lam p { margin: 0; display: grid; font: 800 16px/1.25 var(--font); }
+.ai-lam small { font: 500 13px/1.3 var(--mono); color: var(--muc-2); }
+.viec-ds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.viec-ds li { padding: 5px 10px; border: 2px solid var(--muc); border-radius: 10px; background: #fff; font: 700 14px/1.3 var(--font); transition: opacity .35s, translate .4s var(--ease), background .3s, border-color .3s; }
+.viec-ds .di { opacity: calc(1 - .55 * var(--da)); border-style: dashed; border-color: rgb(18 16 22 / calc(1 - .5 * var(--da))); background: rgb(255 255 255 / calc(1 - var(--da))); }
+.viec-ds .den { opacity: var(--da); translate: calc((1 - var(--da)) * -24px) 0; }
+.viec-ds .giu { background: rgb(255 233 77 / var(--da)); }
+@container (max-width: 440px) { .hai-ban { grid-template-columns: minmax(0, 1fr); } }
+
+/* cách 3 · chọn mức suy nghĩ bằng 3 câu hỏi */
+.so-muc { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.so-muc li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 16px; line-height: 1.4; }
+.vach-nho { display: flex; gap: 3px; align-items: end; height: 26px; }
+.vach-nho i { flex: 1; border-radius: 3px; background: var(--muc); }
+.vach-nho i:nth-child(1) { height: 30%; } .vach-nho i:nth-child(2) { height: 55%; } .vach-nho i:nth-child(3) { height: 80%; } .vach-nho i:nth-child(4) { height: 100%; }
+.vach-nho i:nth-child(n + 2) { background: #fff; box-shadow: inset 0 0 0 2px var(--muc); }
+.vach-nho.cao i:nth-child(n + 2) { background: var(--muc); box-shadow: none; }
+.ba-cau { display: grid; gap: 14px; }
+.ba-cau .hoi-cau { margin: 0; }
+.mau-viec { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mau-viec > span { font: 500 13px var(--mono); color: var(--muc-2); }
+.mau-viec button { min-height: 44px; border: 2px dashed var(--muc); background: #fff; border-radius: 14px; padding: 6px 12px; font: 700 15px/1.3 var(--font); cursor: pointer; text-align: left; }
+.mau-viec button[aria-pressed="true"] { border-style: solid; background: var(--vang); }
+.cau-ds { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: cau; }
+.cau-ds li { counter-increment: cau; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; padding: 12px 0; border-top: 2px solid #E4E0EA; }
+.cau-ds p { margin: 0; font-weight: 700; line-height: 1.4; }
+.cau-ds p::before { content: counter(cau) ". "; }
+.co-khong { display: inline-flex; background: #fff; border-radius: 99px; padding: 4px; box-shadow: 0 0 0 2px var(--muc); justify-self: start; }
+.co-khong button { min-height: 40px; min-width: 68px; border: 0; background: none; border-radius: 99px; padding: 6px 14px; font: 700 15px var(--font); cursor: pointer; }
+.co-khong button[aria-pressed="true"] { background: var(--muc); color: var(--giay); }
+.vach-muc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.vach-muc span { text-align: center; padding: 8px 4px; border-radius: 12px; border: 2px solid var(--muc); background: #fff; font: 700 14px/1.25 var(--font); transition: background .25s, translate .25s var(--ease); }
+.vach-muc span.muc-nay { background: var(--vang); translate: 0 -4px; }
+.ba-cau .phan-hoi { margin: 10px 0 0; }
+@media (max-width: 560px) { .cau-ds li { grid-template-columns: minmax(0, 1fr); } .vach-muc { grid-template-columns: 1fr 1fr; } }
+
+/* chương 7 · bảy thói quen */
+.bay-tq { list-style: none; margin: 0 0 clamp(28px, 3.4vw, 44px); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: tq; }
+.bay-tq li { counter-increment: tq; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 4px 14px; align-content: start; background: #fff; border: 2.5px solid var(--muc); border-radius: 22px; padding: 16px 18px; }
+.bay-tq li::before { content: counter(tq); grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c, var(--vang)); border: 2.5px solid var(--muc); font: 900 20px/1 var(--font); }
+.bay-tq li:last-child { grid-column: span 2; }
+.bay-tq b { font: 800 17px/1.3 var(--font); }
+.bay-tq span { font-size: 15px; line-height: 1.45; color: var(--muc-2); }
+
+/* chương 8 · cả phòng dùng chung */
+.ung { border: 2.5px solid var(--muc); border-radius: 18px; overflow: hidden; background: #fff; }
+.ung-dau { margin: 0; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--muc); color: var(--giay); font: 500 13px/1.3 var(--mono); }
+.ung-dau .ms { --co: 30px; }
+.ung-than { padding: 10px 14px 14px; display: grid; gap: 8px; }
+.ung-nhan { margin: 4px 0 0; font: 500 13px var(--mono); color: var(--muc-2); }
+.tep-chung, .ds-hoi { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tep-chung li { padding: 6px 10px; border-radius: 10px; background: var(--tia-nhat); font: 700 14px/1.3 var(--font); }
+.ds-hoi li { padding: 7px 10px; border-radius: 10px; border: 2px solid var(--muc); font: 600 15px/1.3 var(--font); opacity: var(--da); translate: 0 calc((1 - var(--da)) * -10px); transition: opacity .35s, translate .4s var(--ease); }
+.ds-hoi b { background: var(--vang); padding: 0 6px; border-radius: 6px; font-weight: 800; }
+.nhom-chat { margin-top: 14px; border: 2.5px solid var(--muc); border-radius: 18px; overflow: hidden; background: #fff; opacity: var(--da); translate: 0 calc((1 - var(--da)) * 12px); transition: opacity .35s, translate .4s var(--ease); }
+.nhom-chat .o-ten { background: var(--xanh); color: var(--muc); }
+.bong-nhom { margin: 12px 14px 14px; padding: 9px 13px; border-radius: 4px 16px 16px 16px; background: #F1EEF6; font: 600 15px/1.4 var(--font); }
+.bong-nhom b { display: block; font: 500 13px var(--mono); color: var(--muc-2); }
+.luat-phong { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.luat-phong li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; line-height: 1.45; }
+.luat-phong li::before { content: ""; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--c); border: 2.5px solid var(--muc); }
+.luat-phong b { display: block; }
+
+.luoi-lat > .noi { justify-content: center; }
+
+@media (max-width: 1000px) {
+  .bay-tq { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .hai-gioi-han { grid-template-columns: minmax(0, 1fr); }
+  .bay-tq { grid-template-columns: minmax(0, 1fr); }
+  .bay-tq li:last-child { grid-column: auto; }
+  .dong-ho { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<header class="dau-trang">
+  <div class="khung">
+    <a href="index.html" aria-label="Learn to Leap, về trang khoá học"><img src="../assets/logo-ltl.png" alt="Learn to Leap"></a>
+    <nav aria-label="Các chương">
+      <a href="#binh-xang">Hạn&nbsp;mức</a>
+      <a href="#context">Context</a>
+      <a href="#lam-tay">Làm thủ&nbsp;công</a>
+      <a href="#mang-ve">Mang về</a>
+    </nav>
+    <span class="phai">M3-2 · Dùng Claude hiệu&nbsp;quả</span>
+  </div>
+  <div class="tien-trinh" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- MỞ ĐẦU -->
+<section class="mo-dau">
+  <div class="khung hai">
+    <div>
+      <p class="chuong"><b>M3-2</b> Bài chuyên sâu của M3</p>
+      <h1 class="khong-lo"><span aria-hidden="true">Không&nbsp;lo<br>hết&nbsp;lượt&nbsp;<span class="chen"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></span></span><span class="an-di">Dùng Claude hiệu&nbsp;quả, không lo hết lượt</span></h1>
+      <p class="tom">Claude tính lượt dùng thế nào, chỗ nào hay làm tốn lượt vô ích, và 7 thói quen để làm được nhiều việc hơn với cùng một tài&nbsp;khoản.</p>
+      <a class="nut" href="#binh-xang">Bắt đầu <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="san-khau">
+      <p class="loi" data-hien><small>Líp</small>Mỗi chữ mình đọc hay viết đều tính vào lượt chung của cả phòng đấy!</p>
+      <div class="ms lon troi" data-ms="lip" data-vay></div>
+      <div class="ban-be" aria-hidden="true">
+        <div class="ms troi" data-ms="tron" data-mau="vang"></div><div class="ms troi" data-ms="vuong" data-mau="la"></div>
+        <div class="ms troi" data-ms="co" data-mau="cam" data-mood="vui"></div><div class="ms troi" data-ms="hoa" data-mau="xanh"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHƯƠNG 1 · BÌNH XĂNG CHUNG -->
+<section class="nen-tia" id="binh-xang">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 1</b> Hạn&nbsp;mức</p>
+      <h2 class="tieu-de">Cả phòng một bình&nbsp;xăng</h2>
+      <p class="dan" style="margin:0">Gói trả phí không cho dùng vô hạn. Ở LtL mỗi phòng một tài&nbsp;khoản: một người lãng&nbsp;phí, cả phòng hết lượt.</p>
+      <div class="hai-gioi-han">
+        <div class="the"><h3>Theo khung vài&nbsp;giờ</h3><p>Khoảng 5 giờ, tính từ tin&nbsp;nhắn đầu tiên. Chạm giới hạn: chờ hết khung.</p></div>
+        <div class="the"><h3>Theo tuần</h3><p>Tổng lượt trong 7 ngày. Chạm giới hạn: chờ sang tuần mới.</p></div>
+      </div>
+      <p class="nho">Xem lượt đã dùng: Cài đặt → Usage (tên mục có thể đổi theo phiên bản).</p>
+    </div>
+    <figure class="hinh-dong binh-chung" data-dong data-buoc="8" data-nhip="650" data-nghi="4" style="--b:8" role="img" aria-label="Minh hoạ: bốn người trong phòng lần lượt rút lượt từ cùng một tài khoản, qua Chat, Cowork và Claude Code. Mỗi lần dùng làm cả hai đồng hồ cùng tụt: khung vài giờ tụt nhanh và cạn trước, giới hạn tuần tụt chậm hơn. Khung giờ cạn thì cả phòng phải chờ.">
+      <div aria-hidden="true">
+        <div class="be">
+          <p class="be-ten">Một tài&nbsp;khoản · cả phòng</p>
+          <div class="dong-ho" style="--c:var(--hong)"><b>Khung vài giờ</b><span class="ong-xang"><i style="--con:calc(1 - var(--b) / 8)"></i></span></div>
+          <div class="dong-ho" style="--c:var(--xanh)"><b>Theo tuần</b><span class="ong-xang"><i style="--con:calc(1 - var(--b) * .04)"></i></span></div>
+        </div>
+        <div class="nguoi-dung">
+          <div style="--i:1"><span class="ong"></span><div class="ms" data-ms="tron" data-mau="vang"></div><span class="kenh">Chat</span></div>
+          <div style="--i:2"><span class="ong"></span><div class="ms" data-ms="vuong" data-mau="la"></div><span class="kenh">Cowork</span></div>
+          <div style="--i:3"><span class="ong"></span><div class="ms" data-ms="co" data-mau="cam"></div><span class="kenh">Claude <wbr>Code</span></div>
+          <div style="--i:4"><span class="ong"></span><div class="ms" data-ms="hoa" data-mau="xanh"></div><span class="kenh">Chat</span></div>
+        </div>
+        <p class="het-khung" style="--n:8">Khung giờ cạn: cả phòng&nbsp;chờ</p>
+      </div>
+      <figcaption>Hai giới hạn chạy song song, dùng chung cho Chat, Cowork, Claude&nbsp;Code và mọi mô&nbsp;hình. (Tốc độ tụt là minh hoạ.)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CHƯƠNG 2 · TOKEN CÓ ĐỒNG XU -->
+<section id="token">
+  <div class="khung hai dao">
+    <div class="cot">
+      <p class="chuong"><b>Chương 2</b> Token</p>
+      <h2 class="tieu-de">Chữ nào cũng tốn&nbsp;xu</h2>
+      <p class="dan" style="margin:0">Lượt dùng tính bằng token, mảnh chữ AI đọc và viết (xem M1). Phần đọc vào và phần viết ra <mark>đều được tính</mark>.</p>
+      <div class="dong-nhan">
+        <span class="dan-nhan vang"><b>Đầu vào:</b> Claude đọc</span><span class="dan-nhan tia"><b>Đầu ra:</b> Claude viết</span>
+        <span class="dan-nhan vien">Tiếng Việt có dấu thường tốn token hơn tiếng&nbsp;Anh</span>
+      </div>
+      <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo" aria-hidden="true"></div><p class="loi"><small>Líp</small>Việc càng dài, càng phức tạp, càng nhanh hết xu trong khung giờ.</p></div>
+    </div>
+    <figure class="hinh-dong xu-token" data-dong data-buoc="14" data-nhip="360" data-nghi="6" style="--b:14" role="img" aria-label="Minh hoạ: câu Tóm tắt báo cáo thành 3 ý được chia thành 8 token Claude đọc vào; câu trả lời Đây là 3 ý chính gồm 6 token Claude viết ra. Mỗi token có một đồng xu rơi xuống, tổng cộng 14 xu.">
+      <p class="nhan-hang" aria-hidden="true">Bạn gửi · Claude <b>đọc vào</b></p>
+      <p class="token-hang hang-xu" aria-hidden="true"><span style="--n:1">Tóm</span><span style="--n:2">tắt</span><span style="--n:3">báo</span><span style="--n:4">cáo</span><span style="--n:5">th</span><span style="--n:6">ành</span><span style="--n:7">3</span><span style="--n:8">ý</span></p>
+      <p class="nhan-hang ra" aria-hidden="true">Claude <b>viết ra</b></p>
+      <p class="token-hang hang-xu ra" aria-hidden="true"><span style="--n:9">Đây</span><span style="--n:10">là</span><span style="--n:11">3</span><span style="--n:12">ý</span><span style="--n:13">chính</span><span style="--n:14">:</span></p>
+      <div class="token-dem" aria-hidden="true"><span class="ms" data-ms="lip" data-dang="dau"></span><b>Xu đã tính: <span data-dem>14</span></b></div>
+      <figcaption>Mỗi mảnh chữ Claude đọc hay viết đều trả một đồng xu nhỏ. Hết xu trong khung giờ thì phải chờ. (Minh hoạ; cách chia token thật tuỳ mô&nbsp;hình.)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CHƯƠNG 3 · CONTEXT -->
+<section class="nen-hong" id="context">
+  <div class="khung hai">
+    <div class="cot">
+      <p class="chuong"><b>Chương 3</b> Context</p>
+      <h2 class="tieu-de">Mỗi tin, đọc lại cả&nbsp;gói</h2>
+      <p class="ke-chuyen" data-chu>Claude không tự nhớ gì giữa các lần nhắn. Mỗi tin&nbsp;nhắn mới, Claude đọc lại cả gói context từ đầu rồi mới trả lời.</p>
+      <p class="dan" style="margin:0">Câu trả lời chỉ vài trăm chữ, nhưng phần phải đọc lại có thể gấp hàng chục, hàng trăm lần.</p>
+    </div>
+    <figure class="hinh-dong goi-ctx" data-dong data-buoc="7" data-nhip="700" data-nghi="4" style="--b:7" role="img" aria-label="Minh hoạ: gói context gồm hướng dẫn cố định, tên và mô tả skill, kết nối đang bật, tài liệu đính kèm, rồi chồng thêm từng tin nhắn. Đến tin nhắn thứ 50, Líp đọc lại cả 49 tin trước cùng mọi tài liệu rồi mới trả lời.">
+      <div class="goi-ve" aria-hidden="true">
+        <ul class="chong-ctx">
+          <li style="--n:7;--c:var(--hong)">Tin 50 · vừa gửi</li>
+          <li style="--n:6">Tin 49</li>
+          <li class="cham" style="--n:5">⋮</li>
+          <li style="--n:4;--c:var(--tia-nhat)">Tin 4</li>
+          <li style="--n:3">Tin 3</li>
+          <li style="--n:2;--c:var(--tia-nhat)">Tin 2</li>
+          <li style="--n:1">Tin 1</li>
+          <li style="--c:var(--cam)">Tài&nbsp;liệu đính kèm</li>
+          <li style="--c:#B7C4FA">Skill, kết nối đang bật</li>
+          <li style="--c:var(--vang)">Hướng dẫn cố định</li>
+        </ul>
+        <div class="noi-doc">
+          <p class="loi" style="--n:7"><small>Líp · tin thứ 50</small>Mình đọc lại cả 49 tin trước và mọi tài&nbsp;liệu, rồi mới trả lời.</p>
+          <div class="ms" data-ms="lip" data-mood="lo"></div>
+        </div>
+      </div>
+      <figcaption>Gói context: hướng dẫn cố định, skill và kết nối đang bật, tài&nbsp;liệu, và toàn bộ hội&nbsp;thoại. Hội&nbsp;thoại càng dài, gói càng to.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- MỘT HỒ SƠ, HAI CÁCH ĐƯA + THANH KÉO -->
+<section class="nen-vang" id="ho-so">
+  <div class="khung">
+    <div class="dau-canh">
+      <h2 class="tieu-de">Một hồ sơ, hai cách&nbsp;đưa</h2>
+      <p class="dan">Ví dụ minh hoạ, số liệu giả định: hồ sơ mời thầu 120 trang, hỏi qua lại 20 lần trong cùng một hội&nbsp;thoại.</p>
+    </div>
+    <div class="hai dau">
+      <figure class="hinh-dong hai-lan" data-dong data-buoc="20" data-nhip="260" data-nghi="8" style="--b:20" role="img" aria-label="Minh hoạ, số liệu giả định: hỏi 20 lần trong cùng hội thoại. Đính kèm cả hồ sơ 120 trang, khoảng 100.000 token, thì phải đọc lại khoảng 2.000.000 token. Chỉ đưa bản trích 8 trang, khoảng 7.000 token, thì khoảng 140.000 token, ít hơn khoảng 14 lần.">
+        <div aria-hidden="true">
+          <p class="dem-lan"><span class="ms" data-ms="lip" data-dang="dau"></span><b>Lần hỏi: <span data-dem>20</span>/20</b></p>
+          <div class="lan">
+            <p class="lan-dau"><b>Đính kèm cả hồ sơ</b><small>120 trang · ~100.000 token</small></p>
+            <div class="ray"><i style="--toi:100%"></i></div>
+            <p class="tong" style="--n:20">≈ 2.000.000 token đọc lại</p>
+          </div>
+          <div class="lan">
+            <p class="lan-dau"><b>Chỉ đưa bản trích</b><small>8 trang · ~7.000 token</small></p>
+            <div class="ray"><i style="--toi:7%"></i></div>
+            <p class="tong" style="--n:20">≈ 140.000 token đọc lại</p>
+          </div>
+          <p class="it-hon" style="--n:20">Ít hơn khoảng 14 lần</p>
+        </div>
+        <figcaption>Bản trích làm ở một hội&nbsp;thoại riêng. Thực tế hệ thống có cơ chế giảm chi phí phần đọc lại nên số thật thấp hơn; nguyên&nbsp;tắc không đổi.</figcaption>
+      </figure>
+      <div class="keo-thu">
+        <h3 class="tieu-vua">Kéo thử</h3>
+        <div class="o-keo">
+          <label for="so-lan">Số lần hỏi</label><output id="ra-so-lan" for="so-lan">20 lần</output>
+          <input type="range" class="keo" id="so-lan" min="1" max="50" value="20">
+        </div>
+        <div class="o-keo">
+          <label for="do-dai">Tài&nbsp;liệu đính kèm</label><output id="ra-do-dai" for="do-dai">100.000 token</output>
+          <input type="range" class="keo" id="do-dai" min="1000" max="100000" step="1000" value="100000">
+        </div>
+        <div class="chon-nhanh"><span>Chọn nhanh:</span><button type="button" class="nut-phu" data-token="100000" aria-pressed="true">Cả hồ sơ</button><button type="button" class="nut-phu" data-token="7000" aria-pressed="false">Bản trích</button></div>
+        <div class="kq-keo">
+          <p id="ct-keo">20 lần × 100.000 token</p>
+          <output id="kq-doc-lai" for="so-lan do-dai" aria-live="polite">≈ 2.000.000 token</output>
+          <div class="cot-xu" aria-hidden="true"><i></i></div>
+        </div>
+        <p class="nho">Chỉ tính phần tài&nbsp;liệu bị đọc lại, chưa tính hội&nbsp;thoại và câu trả lời. Số giả định để minh hoạ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XEN -->
+<section class="xen">
+  <div class="khung">
+    <p class="cau-xen" data-hien>Tốn nhất là phần<br><span class="chu-sap" aria-hidden="true"><span>đ</span><span>ọ</span><span>c</span> <span>l</span><span>ạ</span><span>i</span></span><span class="an-di">đọc lại</span>.</p>
+    <p class="dan">Không phải phần Claude viết ra. Hội&nbsp;thoại càng dài, tài&nbsp;liệu càng nặng thì càng tốn lượt.</p>
+  </div>
+</section>
+
+<!-- CHƯƠNG 4 · NĂM CHỖ RÒ LƯỢT -->
+<section class="nen-tia" id="ro-ri">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 4</b> Chỗ tốn lượt</p>
+      <h2 class="tieu-de">Năm chỗ rò&nbsp;lượt</h2>
+      <p class="dan">Ba thứ quyết định một việc tốn nhiều hay ít:</p>
+      <div class="dong-nhan"><span class="dan-nhan vang">Lượng context</span><span class="dan-nhan xanh">Mô&nbsp;hình</span><span class="dan-nhan">Mức suy&nbsp;nghĩ</span></div>
+    </div>
+    <figure class="hinh-dong ro-ri" data-dong data-buoc="5" data-nhip="900" data-nghi="3" style="--b:5" role="img" aria-label="Minh hoạ: bình lượt của phòng bị thủng năm lỗ: một hội thoại ôm nhiều việc không liên quan, tài liệu dài bị đọc lại ở mọi tin, mô hình quá lớn cho việc nhỏ, suy nghĩ quá kỹ cho việc đơn giản, giao việc chung chung phải làm lại. Càng nhiều lỗ, bình càng cạn nhanh.">
+      <div class="ro-ve" aria-hidden="true">
+        <div class="binh-cot">
+          <p class="be-nhan">Lượt của phòng</p>
+          <div class="binh-ro"><span class="xang"></span>
+            <i class="lo" style="--n:1;--y:12%">1</i><i class="lo" style="--n:2;--y:29%">2</i><i class="lo" style="--n:3;--y:46%">3</i><i class="lo" style="--n:4;--y:63%">4</i><i class="lo" style="--n:5;--y:80%">5</i>
+          </div>
+        </div>
+        <ol class="ds-ro">
+          <li style="--n:1"><b>1</b><span>Một hội&nbsp;thoại ôm nhiều việc không liên quan</span></li>
+          <li style="--n:2"><b>2</b><span>Tài&nbsp;liệu dài bị đọc lại ở mọi tin, dù chỉ cần vài đoạn</span></li>
+          <li style="--n:3"><b>3</b><span>Mô&nbsp;hình quá lớn cho việc nhỏ</span></li>
+          <li style="--n:4"><b>4</b><span>Suy&nbsp;nghĩ quá kỹ cho việc đơn giản</span></li>
+          <li style="--n:5"><b>5</b><span>Giao&nbsp;việc chung chung: Claude đoán, làm sai, phải làm lại</span></li>
+        </ol>
+      </div>
+      <figcaption>Năm thói quen làm tốn lượt vô ích. Các phần sau là cách bịt từng chỗ.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CHƯƠNG 5 · LÀM BẰNG TAY -->
+<section id="lam-tay">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 5</b> Làm thủ công</p>
+      <h2 class="tieu-de">Ba cách làm thủ&nbsp;công</h2>
+      <p class="dan">Người dùng Claude&nbsp;Code có thể cài tiện ích tự&nbsp;động&nbsp;hoá các việc này. Trong Chat, mình làm được tương tự bằng tay.</p>
+    </div>
+    <div class="hai dau lam-hang">
+      <div class="cot">
+        <h3 class="tieu-vua">1 · Nhờ “thực&nbsp;tập&nbsp;sinh” đọc&nbsp;trước</h3>
+        <p>Thay vì tự đọc cả tài&nbsp;liệu dài, nhờ người đọc trước rồi đưa lại một trang ghi chú: ý nào quan trọng, nằm ở trang nào.</p>
+        <p>Mở <b>hội&nbsp;thoại riêng</b>, chọn <b>mô&nbsp;hình nhỏ</b> (ví dụ Haiku), nhờ trích đúng phần cần, rồi chép sang hội&nbsp;thoại chính.</p>
+        <details class="mo-dap">
+          <summary>Xem lời nhắn mẫu</summary>
+          <p class="lenh">“Đọc tài&nbsp;liệu đính kèm. Chỉ trích ra những phần liên quan đến [yêu cầu kỹ thuật và tiêu chí chấm điểm]. Giữ nguyên câu chữ gốc, ghi số trang cho mỗi đoạn. Không tóm tắt phần khác.”</p>
+          <p>Cần xem kỹ đoạn nào thì mở lại tài&nbsp;liệu gốc theo số trang.</p>
+        </details>
+      </div>
+      <figure class="hinh-dong doc-truoc" data-dong data-buoc="4" data-nhip="1000" data-nghi="3" style="--b:4" role="img" aria-label="Minh hoạ: tài liệu dài 120 trang được đưa vào một hội thoại riêng dùng Haiku. Haiku trích ra một trang ghi chú kèm số trang. Chỉ trang ghi chú được chép sang hội thoại chính, nên tài liệu dài không bị đọc đi đọc lại ở đó.">
+        <div class="hai-o" aria-hidden="true">
+          <div class="o-chat">
+            <p class="o-ten">Hội&nbsp;thoại riêng · Haiku</p>
+            <div class="o-than">
+              <p class="tep-day" style="--n:1">Tài&nbsp;liệu dài<small>120 trang</small></p>
+              <p class="ai-doc" style="--n:2"><span class="ms" data-ms="lip" data-dang="dau" data-mau="chanh"></span>Trích đúng phần cần</p>
+              <p class="ghi" style="--n:2"><b>Ghi chú 1 trang</b><span>Yêu cầu kỹ thuật <i>tr.&nbsp;34–38</i></span><span>Tiêu chí chấm điểm <i>tr.&nbsp;61</i></span></p>
+            </div>
+          </div>
+          <svg class="mui-chep" style="--n:3" viewBox="0 0 44 20"><path d="M2 10h36M30 3l8 7-8 7" fill="none" stroke="#121016" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="o-chat chinh">
+            <p class="o-ten">Hội&nbsp;thoại chính</p>
+            <div class="o-than">
+              <p class="ghi" style="--n:3"><b>Ghi chú 1 trang</b><span>Yêu cầu kỹ thuật <i>tr.&nbsp;34–38</i></span><span>Tiêu chí chấm điểm <i>tr.&nbsp;61</i></span></p>
+              <p class="ai-doc" style="--n:4"><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span>Gọn nhẹ, đọc lại&nbsp;nhanh</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>Tài&nbsp;liệu dài không nằm lại trong hội&nbsp;thoại chính nên không bị đọc đi đọc lại. (Số trang là minh hoạ.)</figcaption>
+      </figure>
+    </div>
+
+    <div class="hai dau dao lam-hang">
+      <div class="cot">
+        <h3 class="tieu-vua">2 · Trưởng phòng đi&nbsp;photo?</h3>
+        <p>Việc lớn giao cho Cowork hoặc Claude&nbsp;Code thường được chia cho các <b>agent phụ</b>. Mặc định, agent phụ dùng cùng mô&nbsp;hình với hội&nbsp;thoại chính, thường là mô&nbsp;hình mạnh.</p>
+        <p>Như việc gì cũng giao trưởng phòng, kể cả đi photo: việc vẫn xong, nhưng tốn hơn nhiều.</p>
+        <details class="mo-dap">
+          <summary>Xem lời nhắn mẫu</summary>
+          <p class="lenh">“Chia việc này cho các agent phụ. Phần đọc và trích thông&nbsp;tin từ 5 biên bản họp dùng Haiku; phần tổng hợp và nhận xét dùng mô&nbsp;hình chính.”</p>
+          <p>Muốn vậy, mình cần hiểu việc đủ rõ để biết phần nào đơn giản.</p>
+        </details>
+      </div>
+      <figure class="hinh-dong chia-viec" data-dong data-buoc="6" data-nhip="800" data-nghi="4" style="--b:6" role="img" aria-label="Minh hoạ: lúc đầu cả sáu phần việc đều nằm ở mô hình chính, như trưởng phòng ôm hết. Năm phần đọc biên bản họp lần lượt chuyển sang Haiku; mô hình chính chỉ giữ phần tổng hợp và nhận xét.">
+        <div class="hai-ban" aria-hidden="true">
+          <div class="ban-lv">
+            <div class="ai-lam"><div class="ms" data-ms="lip" data-dang="dau"></div><p>Mô&nbsp;hình chính<small>“trưởng phòng”</small></p></div>
+            <ul class="viec-ds">
+              <li class="giu" style="--n:6">Tổng hợp, nhận xét</li>
+              <li class="di" style="--n:1">Đọc biên bản 1</li><li class="di" style="--n:2">Đọc biên bản 2</li><li class="di" style="--n:3">Đọc biên bản 3</li><li class="di" style="--n:4">Đọc biên bản 4</li><li class="di" style="--n:5">Đọc biên bản 5</li>
+            </ul>
+          </div>
+          <div class="ban-lv nhe">
+            <div class="ai-lam"><div class="ms" data-ms="lip" data-dang="dau" data-mau="chanh"></div><p>Haiku<small>việc đọc, trích</small></p></div>
+            <ul class="viec-ds">
+              <li class="den" style="--n:1">Đọc biên bản 1</li><li class="den" style="--n:2">Đọc biên bản 2</li><li class="den" style="--n:3">Đọc biên bản 3</li><li class="den" style="--n:4">Đọc biên bản 4</li><li class="den" style="--n:5">Đọc biên bản 5</li>
+            </ul>
+          </div>
+        </div>
+        <figcaption>Nói rõ phần nào dùng mô&nbsp;hình nào: việc đọc, trích giao mô&nbsp;hình nhỏ; mô&nbsp;hình chính giữ phần cần phán đoán.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CÁCH 3 · MỨC SUY NGHĨ -->
+<section class="nen-hong" id="muc-nghi">
+  <div class="khung hai dau">
+    <div class="cot">
+      <p class="chuong"><b>Cách 3</b> Mức suy&nbsp;nghĩ</p>
+      <h2 class="tieu-de">Chọn mức suy&nbsp;nghĩ</h2>
+      <ul class="so-muc">
+        <li><span class="vach-nho cao" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Mức cao:</b> Claude làm lâu hơn, tự quyết nhiều hơn, tự kiểm nhiều lần hơn.</span></li>
+        <li><span class="vach-nho" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Mức thấp:</b> gặp chỗ chưa rõ, Claude thường hỏi lại.</span></li>
+      </ul>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="ngac" aria-hidden="true"></div><p class="loi"><small>Líp</small>Cao hơn không phải lúc nào cũng tốt hơn. Việc đơn giản mà để mức cao nhất thì chỉ tốn thêm lượt, thời&nbsp;gian, còn hay thêm chi tiết thừa.</p></div>
+    </div>
+    <div class="hoi-nhanh ba-cau">
+      <p class="hoi-cau">Trả lời 3 câu cho việc bạn sắp giao</p>
+      <div class="mau-viec"><span>Hoặc thử ví dụ:</span>
+        <button type="button" data-mau="1,0,0" aria-pressed="false">Email cảm ơn khách sau buổi demo</button>
+        <button type="button" data-mau="0,1,0" aria-pressed="false">Kiểm&nbsp;tra bảng dự toán trước khi gửi</button>
+        <button type="button" data-mau="0,0,1" aria-pressed="false">Soạn trọn bộ hồ sơ năng lực từ 10 tài&nbsp;liệu</button>
+      </div>
+      <ol class="cau-ds">
+        <li><p id="cau-1">Việc này đơn giản, hoặc mình sẽ trao đổi qua lại nhiều lần?</p><div class="co-khong" role="group" aria-labelledby="cau-1" data-cau="0"><button type="button" data-c="1" aria-pressed="false">Có</button><button type="button" data-c="0" aria-pressed="false">Không</button></div></li>
+        <li><p id="cau-2">Nếu Claude sai mà mình không phát hiện, có mất tiền, mất khách, hay dẫn đến quyết định sai quan trọng?</p><div class="co-khong" role="group" aria-labelledby="cau-2" data-cau="1"><button type="button" data-c="1" aria-pressed="false">Có</button><button type="button" data-c="0" aria-pressed="false">Không</button></div></li>
+        <li><p id="cau-3">Việc dài, khó, quan trọng, muốn giao rồi đi làm&nbsp;việc khác?</p><div class="co-khong" role="group" aria-labelledby="cau-3" data-cau="2"><button type="button" data-c="1" aria-pressed="false">Có</button><button type="button" data-c="0" aria-pressed="false">Không</button></div></li>
+      </ol>
+      <div class="ket-muc">
+        <div class="vach-muc" aria-hidden="true"><span data-muc="thap">Thấp</span><span data-muc="tb">Trung bình</span><span data-muc="cao">Cao</span><span data-muc="rat">Rất cao</span></div>
+        <p class="phan-hoi" role="status" aria-live="polite">Trả lời đủ 3 câu để xem mức nên chọn. Nhiều câu “có” thì lấy mức cao&nbsp;nhất.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHƯƠNG 6 · CHỌN MÔ HÌNH -->
+<section id="chon-mo-hinh">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 6</b> Chọn mô&nbsp;hình</p>
+      <h2 class="tieu-de">Việc nào, mô&nbsp;hình nào</h2>
+      <p class="dan">Rất nhiều việc hằng ngày, Sonnet làm tốt không kém mô&nbsp;hình mạnh nhất. Để dành mô&nbsp;hình mạnh nhất cho việc khó và việc lập kế&nbsp;hoạch.</p>
+    </div>
+    <div class="xep hoi-nhanh" data-xep>
+      <p class="hoi-cau">Kéo từng việc vào mô&nbsp;hình hợp nhất, hoặc bấm việc rồi bấm ô.</p>
+      <div class="xep-kho">
+        <button type="button" data-vao="nho" data-giai="Đọc rồi trích đúng phần cần là việc đơn giản: hội thoại riêng với mô hình nhỏ như Haiku.">Trích vài ý từ tài&nbsp;liệu dài</button>
+        <button type="button" data-vao="manh" data-giai="Lập kế hoạch là việc nên để dành cho mô hình mạnh nhất.">Lập kế&nbsp;hoạch dự án cả năm</button>
+        <button type="button" data-vao="vua" data-giai="Việc hằng ngày: Sonnet làm tốt không kém mô hình mạnh nhất.">Soạn báo&nbsp;cáo tuần từ ghi chú</button>
+        <button type="button" data-vao="nho" data-giai="Phần đọc, trích thông tin từ biên bản giao Haiku; mô hình chính lo tổng hợp.">Đọc, trích ý từ 5 biên bản họp</button>
+        <button type="button" data-vao="manh" data-giai="Sai là mất tiền, mất khách: dùng mô hình mạnh, mức suy nghĩ cao.">Kiểm bảng dự toán trước khi gửi</button>
+        <button type="button" data-vao="vua" data-giai="Việc hằng ngày, không quá khó: Sonnet là đủ.">Viết bài giới thiệu khoá học</button>
+      </div>
+      <div class="xep-thung">
+        <div class="o-thung" style="--c:#F3F8D0"><button type="button" data-thung="nho">Haiku · nhỏ, nhanh</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:#DDE4FC"><button type="button" data-thung="vua">Sonnet · cân bằng</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:var(--hong-nhat)"><button type="button" data-thung="manh">Mô&nbsp;hình mạnh nhất</button><div class="trong-thung"></div></div>
+      </div>
+      <div class="xep-chan"><p class="phan-hoi"></p><button type="button" class="nut-phu" data-xep-lai>Làm lại</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHƯƠNG 7 · BẢY THÓI QUEN -->
+<section class="nen-vang" id="thoi-quen">
+  <div class="khung">
+    <div class="dau-canh">
+      <p class="chuong"><b>Chương 7</b> Thói quen</p>
+      <h2 class="tieu-de">Bảy thói quen giữ&nbsp;lượt</h2>
+    </div>
+    <ol class="bay-tq">
+      <li data-hien style="--c:var(--xanh)"><b>Chọn đúng mô&nbsp;hình cho đúng việc</b><span>Mô&nbsp;hình mạnh nhất để dành cho việc khó, việc lập kế&nbsp;hoạch (M3, mục 5.3).</span></li>
+      <li data-hien style="--c:var(--la)"><b>Mỗi việc một hội&nbsp;thoại</b><span>Đang dài mà việc chưa xong: bàn&nbsp;giao sang hội&nbsp;thoại mới bằng lời nhắn 4 phần (M4).</span></li>
+      <li data-hien style="--c:var(--vang)"><b>Nói rõ muốn gì ngay từ đầu</b><span>File nào, sai ở đâu, sửa thế nào, sửa xong trông ra sao.</span></li>
+      <li data-hien style="--c:var(--tia)"><b>Việc lớn: để Claude phỏng&nbsp;vấn trước</b><span>Hỏi từng câu kèm gợi ý, rồi viết bản mô tả yêu cầu để bạn duyệt (M4).</span></li>
+      <li data-hien style="--c:var(--cam)"><b>Giữ hướng dẫn cố định thật gọn</b><span>Chỉ quy tắc chính; chi tiết từng loại việc đưa vào skill. Tắt kết nối không dùng.</span></li>
+      <li data-hien style="--c:var(--chanh)"><b>Câu hỏi phụ hỏi ở chỗ khác</b><span>Để phần hỏi đáp phụ không bị đọc lại trong mọi tin sau của hội&nbsp;thoại chính.</span></li>
+      <li data-hien style="--c:var(--hong)"><b>Xem mình đang tốn lượt ở đâu</b><span>Thỉnh thoảng xem Usage, và nhìn lại các hội&nbsp;thoại dài nhất của mình.</span></li>
+    </ol>
+    <div class="hai dau">
+      <div class="hoi-nhanh" data-hoi>
+        <p class="hoi-cau">Báo&nbsp;cáo có chỗ sai. Nhắn câu nào để khỏi sửa đi sửa lại?</p>
+        <div class="hoi-chon">
+          <button type="button" data-giai="Claude phải tự đoán file nào, sai ở đâu; dễ sửa sai hướng rồi phải làm lại.">“Sửa giúp file báo&nbsp;cáo.”</button>
+          <button type="button" data-giai="Chung chung: Claude phải tự tìm thêm, tốn lượt mà chưa chắc trúng chỗ cần sửa.">“Kiểm&nbsp;tra lại toàn bộ báo&nbsp;cáo giúp mình.”</button>
+          <button type="button" data-dung data-giai="Đủ bốn ý: file nào, sai ở đâu, sửa thế nào, sửa xong trông ra sao. Làm đúng một lần là tiết kiệm nhất.">“File Báo&nbsp;cáo quý, bảng 2 cộng sai cột Tổng. Sửa công thức, giữ nguyên định dạng.”</button>
+        </div>
+        <p class="phan-hoi"></p>
+      </div>
+      <div class="hoi-nhanh" data-hoi>
+        <p class="hoi-cau">Đang làm dở báo&nbsp;cáo, bạn muốn hỏi một khái niệm chưa biết. Hỏi ở đâu?</p>
+        <div class="hoi-chon">
+          <button type="button" data-giai="Câu hỏi phụ sẽ bị đọc lại trong mọi tin nhắn sau của hội thoại báo cáo.">Hỏi luôn trong hội&nbsp;thoại báo&nbsp;cáo</button>
+          <button type="button" data-dung data-giai="Phần hỏi đáp phụ nằm riêng, hội thoại chính vẫn gọn.">Mở một hội&nbsp;thoại khác để hỏi</button>
+          <button type="button" data-giai="Tài liệu đính kèm bị đọc lại ở mọi tin nhắn sau, càng tốn hơn.">Đính kèm thêm tài&nbsp;liệu giải thích vào hội&nbsp;thoại báo&nbsp;cáo</button>
+        </div>
+        <p class="phan-hoi"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHƯƠNG 8 · CẢ PHÒNG DÙNG CHUNG -->
+<section id="ca-phong">
+  <div class="khung hai dao">
+    <div class="cot">
+      <p class="chuong"><b>Chương 8</b> Cả phòng</p>
+      <h2 class="tieu-de">Cả phòng dùng&nbsp;chung</h2>
+      <ul class="luat-phong">
+        <li style="--c:var(--vang)"><span><b>Không để một hội&nbsp;thoại “ôm” cả phòng.</b>Mỗi người, mỗi việc một hội&nbsp;thoại; tên hội&nbsp;thoại bắt đầu bằng tên mình.</span></li>
+        <li style="--c:var(--xanh)"><span><b>Việc nặng thì báo trước.</b>Đọc nhiều tài&nbsp;liệu, làm hồ sơ lớn, agent chạy lâu: báo trong nhóm, tránh lúc cả phòng đang cần dùng.</span></li>
+        <li style="--c:var(--tia)"><span><b>Đồ dùng chung để trong Project.</b>Lời nhắn mẫu, bản trích tài&nbsp;liệu hay dùng: không để mỗi người tự đính kèm lại tài&nbsp;liệu gốc.</span></li>
+      </ul>
+    </div>
+    <figure class="hinh-dong so-phong" data-dong data-buoc="4" data-nhip="900" data-nghi="4" style="--b:4" role="img" aria-label="Minh hoạ: tài khoản chung của phòng có Project chứa lời nhắn mẫu và bản trích thông tư dùng chung. Mỗi người một hội thoại, tên bắt đầu bằng tên mình: Lan, Minh, Hà. Minh báo trước trong nhóm chat của phòng trước khi chạy việc nặng.">
+      <div aria-hidden="true">
+        <div class="ung">
+          <p class="ung-dau"><span class="ms" data-ms="lip" data-dang="dau"></span>Claude · tài&nbsp;khoản chung của phòng</p>
+          <div class="ung-than">
+            <p class="ung-nhan">Project của phòng</p>
+            <ul class="tep-chung"><li>Lời nhắn mẫu</li><li>Bản trích các thông tư hay dùng</li></ul>
+            <p class="ung-nhan">Hội&nbsp;thoại</p>
+            <ul class="ds-hoi"><li style="--n:1"><b>Lan</b> · Báo&nbsp;cáo quý</li><li style="--n:2"><b>Minh</b> · Tổng hợp tài&nbsp;liệu dự án</li><li style="--n:3"><b>Hà</b> · Kế&nbsp;hoạch tháng</li></ul>
+          </div>
+        </div>
+        <div class="nhom-chat" style="--n:4">
+          <p class="o-ten">Nhóm chat của phòng</p>
+          <p class="bong-nhom"><b>Minh</b>Chiều nay mình chạy việc nặng, đọc nhiều tài&nbsp;liệu. Báo trước cả nhà nhé!</p>
+        </div>
+      </div>
+      <figcaption>Mỗi người một hội&nbsp;thoại có tên mình; đồ dùng chung nằm sẵn trong Project. (Tên người là minh hoạ.)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- HIỂU LẦM -->
+<section class="nen-tia" id="hieu-lam">
+  <div class="khung">
+    <h2 class="tieu-de">Năm hiểu lầm</h2>
+    <div class="luoi-lat">
+      <button class="lat" aria-pressed="false" style="--c:var(--tia)"><span class="trong"><span class="mat-truoc"><q>Câu trả lời ngắn thì tốn ít.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Phần tốn nhiều nhất thường là phần Claude phải đọc lại, không phải phần viết ra.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--vang)"><span class="trong"><span class="mat-truoc"><q>Cứ dùng mô&nbsp;hình mạnh nhất, mức suy&nbsp;nghĩ cao nhất cho chắc.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Với việc đơn giản, kết&nbsp;quả gần như không khác, chỉ tốn thêm lượt và thời&nbsp;gian.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--chanh)"><span class="trong"><span class="mat-truoc"><q>Giữ một hội&nbsp;thoại dài để Claude nhớ hết.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Càng dài càng dễ quên, dễ lẫn, càng tốn. Bối cảnh cần giữ thì để trong Project, file context hoặc lời nhắn bàn&nbsp;giao.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--xanh)"><span class="trong"><span class="mat-truoc"><q>Đính kèm cả tài&nbsp;liệu cho chắc.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Chỉ đưa phần cần. Tài&nbsp;liệu đính kèm bị đọc lại ở mọi tin&nbsp;nhắn sau.</span></span></button>
+      <button class="lat" aria-pressed="false" style="--c:var(--cam)"><span class="trong"><span class="mat-truoc"><q>Hết lượt là do gói quá nhỏ.</q><span class="goi">Lật xem →</span></span><span class="mat-sau">Thường là do thói quen dùng. Sửa thói quen trước khi tính chuyện nâng gói.</span></span></button>
+      <div class="noi"><div class="ms" data-ms="lip" data-mood="ngac" aria-hidden="true"></div><p class="loi"><small>Líp</small>Bấm từng thẻ để lật xem sự thật nhé.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ý MANG VỀ -->
+<section class="y-chinh" id="mang-ve">
+  <div class="khung">
+    <p class="chuong"><b>Chương 9</b> Mang về</p>
+    <h2 class="tieu-de">Năm ý mang về</h2>
+    <ol>
+      <li data-hien><div class="ms" data-ms="tron" data-mau="vang"></div>Lượt dùng tính bằng token, cả phần đọc vào lẫn phần viết ra. Hai giới hạn, khung vài giờ và theo tuần, dùng chung cho mọi nơi và cả phòng.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="lo"></div>Mỗi tin&nbsp;nhắn, Claude đọc lại toàn bộ context: hướng dẫn, skill và kết nối, tài&nbsp;liệu, cả hội&nbsp;thoại.</li>
+      <li data-hien><div class="ms" data-ms="banh" data-mau="xanh"></div>Ba thứ quyết định độ tốn: lượng context, mô&nbsp;hình, mức suy&nbsp;nghĩ.</li>
+      <li data-hien><div class="ms" data-ms="vuong" data-mau="la"></div>Mỗi việc một hội&nbsp;thoại; chỉ đưa phần tài&nbsp;liệu cần; chọn mô&nbsp;hình và mức suy&nbsp;nghĩ theo việc.</li>
+      <li data-hien><div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>Nói rõ từ đầu, việc lớn thì để Claude phỏng&nbsp;vấn trước: làm đúng một lần là cách tiết&nbsp;kiệm nhất.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div class="dong-nhan"><span class="dan-nhan">Hết M3-2 rồi!</span><span class="dan-nhan chanh">Tiếp theo: M4 · Dùng AI hiệu&nbsp;quả</span><span class="dan-nhan vien">Làm đúng một lần</span></div>
+    <div class="cum-khoi" aria-hidden="true">
+      <div class="khoi" data-hinh="banh" data-mau="#B7C4FA" style="--w:clamp(110px,14vw,200px)"></div>
+      <div class="khoi" data-hinh="co" data-mau="tia" style="--w:clamp(96px,12vw,170px);--y:10%"></div>
+      <div class="ms" data-ms="tron" data-mau="vang" style="--co:clamp(90px,11vw,160px)"></div>
+      <div class="ms" data-ms="lip" data-mood="vui" style="--co:clamp(130px,15vw,220px);--y:2%"></div>
+      <div class="khoi" data-hinh="hoa" data-mau="cam" style="--w:clamp(100px,13vw,180px)"></div>
+      <div class="khoi" data-hinh="banh" data-mau="chanh" style="--w:clamp(96px,12vw,170px);--y:14%"></div>
+      <div class="ms" data-ms="vuong" data-mau="la" style="--co:clamp(80px,9vw,130px)"></div>
+    </div>
+    <div class="hang">
+      <div>
+        <p>Tiếp theo, M4: đưa tài&nbsp;liệu cho AI, dùng skill và giao&nbsp;việc cho ra kết&nbsp;quả.</p>
+        <a class="nut" href="m4-dung-ai-hieu-qua.html">Sang M4 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Khoá AI cơ bản</h2>
+        <ul>
+          <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
+          <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
+          <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html" aria-current="page">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
+          <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
+          <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
+          <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tieu-chan">Mở rộng</h2>
+        <ul><li><a href="e2-tu-dong-hoa.html">E2 · Tự&nbsp;động&nbsp;hoá</a></li><li><a href="e3-noi-dung-da-phuong-tien.html">E3 · Nội&nbsp;dung đa&nbsp;phương&nbsp;tiện</a></li><li><a href="e5-do-hieu-qua.html">E5 · Đo hiệu&nbsp;quả</a></li><li><a href="e7-tu-cap-nhat-ai.html">E7 · Tự cập&nbsp;nhật AI</a></li></ul>
+      </div>
+    </div>
+    <p class="chu-thuong-hieu" aria-hidden="true">Learn to Leap</p>
+    <div class="cuoi"><span>Learn to Leap · Đào tạo AI cơ bản · Nội&nbsp;bộ</span><span>M3-2 · Dùng Claude hiệu&nbsp;quả</span></div>
+    <p class="tham-khao">Một số ý tham khảo từ <a href="https://nhatanh.ai/claude-usage/">nhatanh.ai</a> (Nhật&nbsp;Anh&nbsp;AI) và <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">Anthropic Help Center</a>, đã viết lại cho bối cảnh LtL.</p>
+  </div>
+</footer>
+
+<script src="ltl-cuon.js"></script>
+<script>
+/* M3-2: kéo thử – số lần hỏi × độ dài tài liệu = lượng token tài liệu bị đọc lại (số giả định theo ví dụ hồ sơ) */
+(() => {
+  const $ = id => document.getElementById(id);
+  const so = $('so-lan'), dd = $('do-dai'), kq = $('kq-doc-lai'), ct = $('ct-keo'), cot = document.querySelector('.cot-xu i');
+  const nhanh = [...document.querySelectorAll('.chon-nhanh button')];
+  const f = n => n.toLocaleString('vi-VN');
+  const tinh = () => {
+    const n = +so.value, t = +dd.value, tong = n * t;
+    $('ra-so-lan').textContent = `${n} lần`; so.setAttribute('aria-valuetext', `${n} lần hỏi`);
+    $('ra-do-dai').textContent = `${f(t)} token`; dd.setAttribute('aria-valuetext', `${f(t)} token`);
+    ct.textContent = `${n} lần × ${f(t)} token`;
+    kq.textContent = `≈ ${f(tong)} token`;
+    cot.style.width = (tong / (+so.max * +dd.max) * 100) + '%';
+    nhanh.forEach(b => b.setAttribute('aria-pressed', +b.dataset.token === t));
+  };
+  so.addEventListener('input', tinh); dd.addEventListener('input', tinh);
+  nhanh.forEach(b => b.addEventListener('click', () => { dd.value = b.dataset.token; tinh(); }));
+  tinh();
+})();
+
+/* M3-2: chọn mức suy nghĩ bằng 3 câu hỏi. Nhiều câu "có" thì lấy mức cao nhất: rất cao > cao > thấp; không câu nào "có" thì trung bình */
+(() => {
+  const goc = document.querySelector('.ba-cau');
+  const tl = [null, null, null];
+  const nhom = [...goc.querySelectorAll('.co-khong')], mau = [...goc.querySelectorAll('.mau-viec button')];
+  const vach = [...goc.querySelectorAll('.vach-muc span')], bao = goc.querySelector('.ket-muc .phan-hoi');
+  const MUC = {
+    thap: 'Nên chọn: mức thấp. Việc đơn giản hoặc hỏi qua lại nhiều lần; chỗ nào chưa rõ, Claude sẽ hỏi lại.',
+    tb: 'Nên chọn: mức trung bình. Cả ba câu đều “không”.',
+    cao: 'Nên chọn: mức cao. Sai mà không phát hiện thì mất tiền, mất khách: để Claude tự kiểm kỹ hơn.',
+    rat: 'Nên chọn: mức rất cao. Việc dài, khó, quan trọng, giao rồi đi làm việc khác.',
+  };
+  const ve = () => {
+    nhom.forEach((g, i) => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', tl[i] === +b.dataset.c)));
+    const con = tl.filter(x => x === null).length;
+    if (con) { vach.forEach(v => v.classList.remove('muc-nay')); bao.textContent = `Còn ${con} câu nữa.`; return; }
+    const k = tl[2] ? 'rat' : tl[1] ? 'cao' : tl[0] ? 'thap' : 'tb';
+    vach.forEach(v => v.classList.toggle('muc-nay', v.dataset.muc === k));
+    bao.textContent = MUC[k];
+  };
+  goc.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.mau) { b.dataset.mau.split(',').forEach((x, i) => { tl[i] = +x; }); mau.forEach(m => m.setAttribute('aria-pressed', m === b)); }
+    else if (b.dataset.c) { tl[+b.closest('.co-khong').dataset.cau] = +b.dataset.c; mau.forEach(m => m.setAttribute('aria-pressed', 'false')); }
+    else return;
+    ve();
+  });
+})();
+</script>
+</body>
+</html>

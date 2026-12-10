@@ -76,14 +76,23 @@
 .hai-duong svg { width: 100%; height: auto; }
 .ga { list-style: none; margin: -6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; font: 700 14px/1.3 var(--font); }
 .hai-dau { display: flex; justify-content: space-between; gap: 12px; margin: -6px 0 0; font: 700 14px/1.3 var(--font); }
-.tau { transform: translateX(310px); transition: transform 1.1s var(--ease); }
-.bat-ngo .tau { transform: translateX(94px); }
+/* hình động [data-dong] trên .hai-duong: --qk = 1 từ nhịp k. Tàu đỗ từng ga (nhịp 0, 2, 4, 6); taxi: nhịp 1 lên kế hoạch (đường hồng nét đứt), rồi chạy để lại vết tím.
+   Có chuyện bất ngờ (.bat-ngo): tàu dừng trước vật chắn; taxi tới góc thì rẽ sang đường khác. Về nhịp 0 thì nhảy về đầu, không trượt chéo (--tg = 0s). */
+.hai-duong { --q1: clamp(0, var(--b), 1); --q2: clamp(0, var(--b) - 1, 1); --q3: clamp(0, var(--b) - 2, 1); --q4: clamp(0, var(--b) - 3, 1); --q5: clamp(0, var(--b) - 4, 1); --q6: clamp(0, var(--b) - 5, 1); --tg: calc(var(--q1) * .6s); }
+.tau { transform: translateX(calc(10px + 100px * (var(--q2) + var(--q4) + var(--q6)))); transition: transform var(--tg) var(--ease); }
+.bat-ngo .tau { transform: translateX(calc(10px + 84px * var(--q2))); }
+.tram-ga circle { fill: rgb(255 233 77 / var(--da)); transition: fill .3s; }
+.ga li { border-radius: 10px; padding: 4px 2px; background: rgb(255 233 77 / var(--da)); transition: background .3s; }
+.bat-ngo .tram-ga circle:nth-child(n+3), .bat-ngo .ga li:nth-child(n+3) { --da: 0; }
 .chan-duong { opacity: 0; transition: opacity .4s; }
 .bat-ngo .chan-duong { opacity: 1; }
-.duong-a { transition: opacity .5s; }
-.bat-ngo .duong-a { opacity: .22; }
-.duong-b { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease) .2s; }
-.bat-ngo .duong-b { stroke-dashoffset: 0; }
+.duong-a { stroke-dasharray: .02 .04; opacity: calc(var(--q1) * .5); transition: opacity .4s; }
+.vet, .duong-b { stroke-dasharray: 1 1; transition: stroke-dashoffset var(--tg) var(--ease), opacity .3s; }
+.vet { stroke-dashoffset: calc(1 - (160 * var(--q2) + 80 * var(--q3) + 128 * var(--q4)) / 368); }
+.taxi { transform: translate(calc(40px + 160px * var(--q2) + 128px * var(--q4)), calc(105px - 80px * var(--q3))); transition: transform var(--tg) var(--ease); }
+.duong-b, .bat-ngo .vet { opacity: 0; }
+.bat-ngo .duong-b { opacity: 1; stroke-dashoffset: calc(1 - (160 * var(--q2) + 80 * var(--q3) + 80 * var(--q4) + 48 * var(--q5)) / 368); }
+.bat-ngo .taxi { transform: translate(calc(40px + 160px * var(--q2) + 80px * var(--q3) + 48px * var(--q5)), calc(105px - 80px * var(--q4))); }
 .khi-bn { display: none !important; }
 .bat-ngo .khi-bn { display: inline-block !important; }
 .bat-ngo .binh { display: none !important; }
@@ -100,15 +109,15 @@
 .van-ban .cho { justify-self: start; font: 800 13px var(--font); background: var(--vang); border-radius: 99px; padding: 4px 10px; box-shadow: inset 0 0 0 2px var(--muc); }
 .rui-ro { margin-top: clamp(28px, 3.4vw, 44px); align-items: center; }
 
-/* lỗi cộng dồn: 69 hạt, độ đậm = khả năng mọi bước tới đó đều đúng */
+/* lỗi cộng dồn: 69 hạt, độ đậm (--o) = khả năng mọi bước tới đó đều đúng; hình động: hạt sáng dần theo nhịp (--n), số bên phải đếm theo */
 .cong-don { align-items: end; }
 .chuoi-hat { margin: 0; display: grid; gap: 14px; }
 .hat { display: grid; grid-template-columns: repeat(23, 1fr); gap: clamp(4px, .7vw, 10px); }
-.hat i { aspect-ratio: 1; border-radius: 50%; background: var(--la); }
+.hat i { aspect-ratio: 1; border-radius: 50%; background: rgb(134 227 154 / calc(var(--o) * var(--da, 1))); box-shadow: inset 0 0 0 2px rgb(134 227 154 / .35); scale: calc(.6 + .4 * var(--da, 1)); transition: background .3s, scale .3s var(--ease); transition-delay: calc(var(--k, 0) * 35ms); }
 .chuoi-hat figcaption { display: flex; justify-content: space-between; gap: 12px; font: 500 13px var(--mono); color: #CFC8DE; }
 .so-lon { display: grid; gap: 8px; }
 .so-lon p { margin: 0; }
-.so-lon .so { font: 900 clamp(72px, 10vw, 150px)/1 var(--font); letter-spacing: -.04em; color: var(--vang); }
+.so-lon .so { font: 900 clamp(72px, 10vw, 150px)/1 var(--font); letter-spacing: -.04em; color: var(--vang); font-variant-numeric: tabular-nums; }
 .so-lon .mono { font-size: 15px; color: #CFC8DE; }
 .ket-don { margin-top: clamp(32px, 4vw, 56px); }
 .ket-don .dan { margin: 0; }
@@ -179,8 +188,6 @@
 .chon li:last-child { border-bottom: 2.5px solid var(--muc); }
 .chon p { margin: 0; font: 600 clamp(18px, 1.5vw, 21px)/1.4 var(--font); }
 .chon .dan-nhan { justify-self: start; }
-.ke-ben { display: grid; justify-items: center; gap: 16px; }
-.ke-ben .ms { --co: clamp(150px, 16vw, 230px); }
 
 @media (min-width: 1001px) { #hieu-lam .luoi-lat { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 1000px) {
@@ -214,8 +221,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .thang [data-o] > * { animation: none; }
-  .duong-b { stroke-dasharray: none; }
-  .duong-b { opacity: 0; } .bat-ngo .duong-b { opacity: 1; }
 }
 </style>
 </head>
@@ -453,7 +458,7 @@
       <button class="nut" id="bat-ngo" aria-pressed="false">Thả một chuyện bất ngờ</button>
       <p class="nho">Chặn cả hai đường bằng một tình huống ngoài dự tính.</p>
     </div>
-    <div class="hai-duong">
+    <div class="hai-duong" data-dong data-buoc="6" data-nhip="700" data-nghi="3" style="--b:6">
       <div class="minh-hoa" data-hien>
         <h3>Workflow · tàu hoả</h3>
         <svg viewBox="0 0 400 124" aria-hidden="true" focusable="false">
@@ -461,11 +466,11 @@
           <rect x="10" y="90" width="380" height="24" fill="url(#ta-ve)"/>
           <path d="M8 96H392M8 108H392" stroke="#121016" stroke-width="4" stroke-linecap="round"/>
           <path d="M50 38V96M150 38V96M250 38V96M350 38V96" stroke="#121016" stroke-width="3"/>
-          <g fill="#fff" stroke="#121016" stroke-width="3"><circle cx="50" cy="28" r="10"/><circle cx="150" cy="28" r="10"/><circle cx="250" cy="28" r="10"/><circle cx="350" cy="28" r="10"/></g>
+          <g class="tram-ga" fill="#fff" stroke="#121016" stroke-width="3"><circle cx="50" cy="28" r="10" style="--n:0"/><circle cx="150" cy="28" r="10" style="--n:2"/><circle cx="250" cy="28" r="10" style="--n:4"/><circle cx="350" cy="28" r="10" style="--n:6"/></g>
           <g class="chan-duong"><circle cx="200" cy="66" r="19" fill="#F07A95" stroke="#121016" stroke-width="3"/><path d="M192 58l16 16M208 58l-16 16" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g>
           <g class="tau"><rect x="0" y="52" width="80" height="38" rx="14" fill="#6C43B1"/><rect x="11" y="61" width="16" height="13" rx="4" fill="#EDE6FA"/><rect x="33" y="61" width="16" height="13" rx="4" fill="#EDE6FA"/><rect x="56" y="61" width="15" height="13" rx="4" fill="#FFE94D"/><circle cx="18" cy="92" r="7" fill="#121016"/><circle cx="62" cy="92" r="7" fill="#121016"/></g>
         </svg>
-        <ol class="ga"><li>Có file mới</li><li>Líp tóm tắt</li><li>Điền mẫu</li><li>Báo bạn</li></ol>
+        <ol class="ga"><li style="--n:0">Có file mới</li><li style="--n:2">Líp tóm tắt</li><li style="--n:4">Điền mẫu</li><li style="--n:6">Báo bạn</li></ol>
         <div class="dong-nhan" aria-live="polite"><span class="dan-nhan binh">Đúng ga, đúng giờ, lần nào cũng vậy</span><span class="dan-nhan hong khi-bn">Ngoài kịch bản: dừng hoặc báo lỗi</span></div>
         <dl class="so-sanh">
           <dt>Bạn đưa</dt><dd>Kịch bản, người vẽ sẵn từng bước</dd>
@@ -478,12 +483,13 @@
         <svg viewBox="0 0 400 124" aria-hidden="true" focusable="false">
           <defs><pattern id="pho" width="40" height="40" x="0" y="25" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#121016" stroke-opacity=".14" stroke-width="2"/></pattern></defs>
           <rect width="400" height="124" fill="url(#pho)"/>
-          <path class="duong-a" d="M40 105H200V25H318" fill="none" stroke="#F07A95" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path class="duong-b" d="M40 105H280V25H318" pathLength="1" fill="none" stroke="#6C43B1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="duong-a" d="M40 105H200V25H328" pathLength="1" fill="none" stroke="#F07A95" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="vet" d="M40 105H200V25H328" pathLength="1" fill="none" stroke="#6C43B1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="duong-b" d="M40 105H280V25H328" pathLength="1" fill="none" stroke="#6C43B1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
           <g class="chan-duong"><circle cx="200" cy="65" r="19" fill="#F07A95" stroke="#121016" stroke-width="3"/><path d="M192 57l16 16M208 57l-16 16" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g>
           <circle cx="40" cy="105" r="11" fill="#121016"/>
           <path d="M366 46V8" stroke="#121016" stroke-width="4" stroke-linecap="round"/><path d="M368 8h26l-7 9 7 9h-26z" fill="#FFE94D" stroke="#121016" stroke-width="3" stroke-linejoin="round"/>
-          <g transform="translate(328 25)"><rect x="-22" y="-15" width="44" height="26" rx="9" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="-12" y="-9" width="24" height="10" rx="4" fill="#24183D"/><circle cx="-11" cy="12" r="5" fill="#121016"/><circle cx="11" cy="12" r="5" fill="#121016"/></g>
+          <g class="taxi"><rect x="-22" y="-15" width="44" height="26" rx="9" fill="#FFE94D" stroke="#121016" stroke-width="3"/><rect x="-12" y="-9" width="24" height="10" rx="4" fill="#24183D"/><circle cx="-11" cy="12" r="5" fill="#121016"/><circle cx="11" cy="12" r="5" fill="#121016"/></g>
         </svg>
         <p class="hai-dau"><span>Bạn: chỉ đặt&nbsp;đích</span><span>Đích: báo&nbsp;cáo xong</span></p>
         <div class="dong-nhan" aria-live="polite"><span class="dan-nhan binh">Mỗi lần có thể đi một đường khác</span><span class="dan-nhan tia khi-bn">Líp tự tìm đường khác</span></div>
@@ -549,16 +555,17 @@
       <h2 class="tieu-de">Lỗi cộng dồn</h2>
       <p class="dan">Mỗi bước Líp làm đúng 99%. Một việc có 69 bước nối tiếp, bước sau dựa trên bước trước.</p>
     </div>
-    <div class="hai trai-rong cong-don">
+    <div class="hai trai-rong cong-don" data-dong data-buoc="10" data-nhip="450" data-nghi="5" style="--b:10">
       <figure class="chuoi-hat" data-hien>
-        <div class="hat" role="img" aria-label="69 hạt, mỗi hạt là một bước. Hạt nhạt dần theo khả năng mọi bước tới đó đều đúng: từ 99% ở bước 1 còn khoảng 50% ở bước 69."></div>
+        <div class="hat" role="img" aria-label="69 hạt, mỗi hạt là một bước. Các hạt sáng lần lượt và nhạt dần theo khả năng mọi bước tới đó đều đúng: từ 99% ở bước 1 còn khoảng 50% ở bước 69."></div>
         <figcaption><span>Bước 1 · 99%</span><span>Bước 69 · ≈&nbsp;50%</span></figcaption>
       </figure>
-      <div class="so-lon" data-hien>
+      <div class="so-lon" data-hien aria-hidden="true">
         <p class="so">≈&nbsp;50%</p>
         <p class="dan">khả năng cả 69 bước đều đúng</p>
         <p class="mono">0,99 mũ 69 ≈ 0,50</p>
       </div>
+      <p class="an-di">Khoảng 50% khả năng cả 69 bước đều đúng: 0,99 mũ 69 ≈ 0,50.</p>
     </div>
     <div class="hai ket-don">
       <div class="noi" data-hien><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi"><small>Líp</small>Từng bước mình rất đáng&nbsp;tin. Cả chuỗi dài thì không.</p></div>
@@ -722,9 +729,17 @@
         <li data-hien><p>Việc lặp lại thường xuyên, các bước giống nhau mọi lần?</p><span class="dan-nhan cam">Workflow tự động</span></li>
         <li data-hien><p>Việc nhiều bước, mỗi lần mỗi khác, bạn chỉ muốn đặt mục tiêu?</p><span class="dan-nhan tia">AI agent</span></li>
       </ol>
-      <div class="ke-ben">
-        <p class="loi" data-hien><small>Líp</small>Việc mới hay việc quan trọng thì bắt đầu ở bậc thấp: chatbot, trợ&nbsp;lý. Quen rồi mới giao mình nhiều hơn.</p>
-        <div class="ms troi" data-ms="lip" data-mood="vui"></div>
+      <div class="cot">
+        <div class="noi" data-hien><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Líp</small>Việc mới hay việc quan trọng thì bắt đầu ở bậc thấp: chatbot, trợ&nbsp;lý. Quen rồi mới giao mình nhiều hơn.</p></div>
+        <div class="hoi-nhanh" data-hoi>
+          <p class="hoi-cau">Chiều thứ Sáu nào cũng gom số&nbsp;liệu, tóm tắt theo một mẫu, gửi email. Giao loại nào?</p>
+          <div class="hoi-chon">
+            <button type="button" data-giai="Làm được, nhưng tuần nào bạn cũng phải tự dẫn dắt từng lượt. Việc lặp lại, các bước giống nhau thì nên tự&nbsp;động&nbsp;hoá.">Chatbot</button>
+            <button type="button" data-dung data-giai="Việc lặp lại, các bước giống nhau mọi lần: vẽ&nbsp;đường một lần, workflow tự chạy mỗi tuần.">Workflow tự&nbsp;động</button>
+            <button type="button" data-giai="Agent mạnh nhưng kém ổn định hơn, mỗi lần có thể làm khác. Việc lặp lại, quy tắc rõ thì workflow hợp hơn.">AI agent</button>
+          </div>
+          <p class="phan-hoi"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -783,6 +798,7 @@
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html" aria-current="page">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
@@ -810,8 +826,24 @@
     phan.classList.toggle('bat-ngo', bat);
   });
 })();
-/* M2: lỗi cộng dồn – hạt thứ n đậm bằng 0,99 mũ n (khả năng n bước đầu đều đúng) */
-document.querySelector('.hat').innerHTML = Array.from({ length: 69 }, (_, i) => `<i style="opacity:${(.99 ** (i + 1)).toFixed(3)}"></i>`).join('');
+/* M2: lỗi cộng dồn – hạt thứ i đậm bằng 0,99 mũ i (khả năng i bước đầu đều đúng).
+   Hình động: ở nhịp b đã đi tới bước DEN[b]; hạt sáng theo nhịp (--n), số bên phải đếm theo --b do ltl-cuon.js đặt. */
+(() => {
+  const DEN = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 69];
+  const cd = document.querySelector('.cong-don'), so = cd.querySelector('.so-lon .so'), dan = cd.querySelector('.so-lon .dan'), mu = cd.querySelector('.so-lon .mono');
+  cd.querySelector('.hat').innerHTML = Array.from({ length: 69 }, (_, i) => {
+    const n = DEN.findIndex(d => d > i);
+    return `<i style="--n:${n};--k:${n ? i - DEN[n - 1] : 0};--o:${(.99 ** (i + 1)).toFixed(3)}"></i>`;
+  }).join('');
+  const chu = n => {
+    const p = .99 ** n, xap = n > 1 ? '≈' : '=';
+    return [(n > 1 ? '≈ ' : '') + Math.round(p * 100) + '%', n > 1 ? `khả năng cả ${n} bước đều đúng` : 'khả năng bước 1 đúng', `0,99 mũ ${n} ${xap} ${p.toFixed(2).replace('.', ',')}`];
+  };
+  console.assert(chu(69).join('|') === '≈ 50%|khả năng cả 69 bước đều đúng|0,99 mũ 69 ≈ 0,50' && chu(1)[0] === '99%', 'M2: số lỗi cộng dồn sai');
+  new MutationObserver(() => {
+    [so.textContent, dan.textContent, mu.textContent] = chu(DEN[Math.min(10, +cd.style.getPropertyValue('--b') || 0)]);
+  }).observe(cd, { attributes: true, attributeFilter: ['style'] });
+})();
 </script>
 </body>
 </html>

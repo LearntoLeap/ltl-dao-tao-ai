@@ -34,6 +34,32 @@
 .cua-so.mini .thanh { padding: 8px 12px; }
 .cua-so.mini p { margin: 0; padding: 10px 14px 0; font: 600 15px var(--font); }
 .cua-so.mini .so-to { font: 900 36px/1 var(--font); padding: 6px 14px 14px; letter-spacing: -.02em; }
+/* vòng vibe coding (hình động): mô tả → Líp dựng → chạy thử → báo lỗi → Líp sửa → chạy lại, lặp */
+.vong-lam.hinh-dong { background: none; border: 0; border-radius: 0; padding: 0; overflow: visible; margin: 0 0 30px; }
+.vong-lam .phep { margin-bottom: 0; }
+.nhip-vong { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 6px; font: 700 15px/1.3 var(--font); }
+.nhip-vong li { --qua: clamp(0, var(--b, 99) - var(--n), 1); --dang: calc(var(--da) - var(--qua)); display: inline-flex; align-items: center; gap: 6px; }
+.nhip-vong li + li::before { content: "→"; font-weight: 900; color: var(--hong-chu); }
+.nhip-vong span { padding: 5px 13px; border-radius: 99px; border: 2.5px solid var(--muc); background: color-mix(in srgb, var(--la) calc(var(--da) * 100%), #fff); box-shadow: calc(var(--dang) * 3px) calc(var(--dang) * 3px) 0 var(--muc); translate: 0 calc(var(--dang) * -3px); transition: background .3s, box-shadow .3s, translate .3s var(--ease); }
+.vong-lam .ve-o.hai-loi { flex-direction: column; align-items: stretch; gap: 10px; }
+.vong-lam .loi, .vong-lam .lan-chay { opacity: var(--da); translate: 0 calc((1 - var(--da)) * 10px); transition: opacity .35s, translate .4s var(--ease); }
+.vong-lam .ma > span { display: block; }
+.vong-lam .ma .them { opacity: var(--da); background: rgb(240 122 149 / .3); border-radius: 4px; transition: opacity .35s; }
+.vong-lam .ma .them i { color: var(--vang); }
+.vong-lam .cua-so.mini { max-width: 250px; }
+.vong-lam .cua-so.mini .chay-tu { padding: 10px 14px 2px; font-size: 14px; opacity: var(--da); transition: opacity .35s; }
+.lan-chay { display: flex; align-items: center; gap: 10px; padding: 6px 14px; }
+.lan-chay:last-child { padding-bottom: 14px; }
+.lan-chay .nhan-ban { white-space: nowrap; font: 500 13px var(--mono); padding: 3px 9px; border-radius: 99px; background: var(--tia-nhat); }
+.vong-lam .cua-so.mini .so-to { font-size: 26px; padding: 0; margin-left: auto; }
+.vong-lam .khoanh { font-size: inherit; padding: 1px 8px 3px; border-color: rgb(200 50 42 / var(--da)); transition: border-color .35s; }
+.lan-chay .dau-tich { width: 30px; height: 30px; flex: none; }
+.lan-chay .dau-tich.sai { background: var(--hong); opacity: var(--da); transition: opacity .35s; }
+@media (max-width: 620px) {
+  .vong-lam .phep .o { padding: 16px; gap: 10px; }
+  .vong-lam .ve-o .loi { font-size: 15px; padding: 9px 14px; }
+  .vong-lam .ve-o .ms { --co: 60px; }
+}
 
 /* đội thợ: truyện 3 khung */
 .truyen .tranh { grid-template-rows: 1fr auto; }
@@ -53,6 +79,33 @@
 .tach .nho-tach { font: 500 13px var(--mono); margin: 0 0 6px; }
 .tach h3 { margin-bottom: 12px; }
 .tach .noi-dung p { margin: 0; }
+.hai-cc { margin-top: clamp(36px, 4.5vw, 64px); }
+/* hai công cụ agentic coding: thẻ đôi */
+.doi-cc { align-items: start; }
+.ten-cc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ten-cc b { font: 900 clamp(22px, 2.2vw, 30px)/1.25 var(--font); letter-spacing: -.02em; text-transform: uppercase; }
+.hang-lam { font: 500 13px var(--mono); padding: 3px 10px; border-radius: 99px; background: var(--giay); box-shadow: inset 0 0 0 1.5px var(--muc); }
+.diem-cc { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.thong-so { margin: 0; display: grid; border-top: 2px solid var(--muc); }
+.thong-so > div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1.5px solid #E4E0EA; font-size: 16px; line-height: 1.4; }
+.thong-so dt { font: 500 13px/1.7 var(--mono); color: var(--muc-2); }
+.thong-so dd { margin: 0; font-weight: 600; }
+.goi-y-ltl .loi { max-width: none; flex: 1 1 18em; }
+@media (max-width: 820px) { .doi-cc > .cot { display: contents; } .goi-y-ltl, .ca-hai-cc { order: 1; } }  /* điện thoại: gợi ý LtL sau cả hai thẻ */
+@media (max-width: 480px) { .thong-so > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.goi-y-ltl .ms { --co: 96px; }
+.ca-hai-cc { margin: 0; font-weight: 700; }
+/* nhiều agent song song (hình động): mỗi làn một việc, thanh đầy sau --k nhịp, xong thì hiện loại báo cáo */
+.lan-agent.hinh-dong { background: var(--giay); border-radius: 20px; padding: 14px 16px; }
+.lan-agent ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lan-agent li { --xong: clamp(0, var(--b, 99) / var(--k), 1); display: grid; grid-template-columns: 36px minmax(0, 1fr) 5.6em; align-items: center; gap: 10px; }
+.lan-agent li .ms { --co: 36px; }
+.viec { display: grid; gap: 5px; font: 700 14px/1.3 var(--font); }
+.thanh-lan { display: block; height: 10px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 2px var(--muc); overflow: hidden; }
+.thanh-lan::after { content: ""; display: block; height: 100%; width: calc(var(--xong) * 100%); background: var(--tim); border-radius: inherit; transition: width .7s linear; }
+.bao-cao { justify-self: start; font: 500 13px var(--mono); padding: 3px 9px; border-radius: 99px; background: var(--la); border: 2px solid var(--muc); white-space: nowrap; opacity: var(--da); scale: calc(.6 + .4 * var(--da)); transition: opacity .3s, scale .35s var(--ease); }
+.lan-agent figcaption { margin-top: 10px; font-size: 13px; }
+@media (max-width: 400px) { .lan-agent li { grid-template-columns: 28px minmax(0, 1fr); row-gap: 6px; } .lan-agent li .ms { --co: 28px; } .bao-cao { grid-column: 2; } }
 
 /* làm thử */
 .buoc-nut { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 8px; }
@@ -195,6 +248,7 @@
 .bien-bao .dan-nhan { font-size: 15px; }
 .bien-bao .dong-nhan { gap: 18px 10px; }
 .bien-bao .loi { box-shadow: none; }
+.hoi-an-toan { margin-top: clamp(28px, 3.5vw, 44px); }
 
 /* hiểu lầm: 4 thẻ */
 .luoi-lat.bon-the { grid-template-columns: repeat(4, 1fr); }
@@ -204,8 +258,9 @@
   .truyen.bon-khung { grid-template-columns: 1fr 1fr; }
   .co-ai { grid-template-columns: 1fr 1fr; } .co-ai > :first-child { grid-column: 1 / -1; }
   .luoi-lat.bon-the { grid-template-columns: 1fr 1fr; }
-  .phep { grid-template-columns: 1fr; } .phep .dau-nhan { justify-self: center; line-height: 1; }
+  .phep { grid-template-columns: minmax(0, 1fr); } .phep .dau-nhan { justify-self: center; line-height: 1; }
   .phep .o { grid-template-rows: none; grid-template-columns: 1.4fr 1fr; align-items: center; } .phep .ve-o { min-height: 0; }
+  .vong-lam .dau-nhan { rotate: 90deg; line-height: 1.3; }
   .vong-doi { grid-template-columns: 1fr; gap: 22px; }
   .vong-doi li { grid-template-columns: 84px 1fr; column-gap: 18px; } .vong-doi svg { grid-row: span 3; margin: 0; }
   .vong-doi li + li::before { content: "↓"; left: 32px; top: -24px; }
@@ -220,7 +275,7 @@
 @media (max-width: 620px) {
   .bac.cao, .truyen.bon-khung, .luoi-lat.bon-the, .co-ai { grid-template-columns: 1fr; }
   .phong-l { grid-template-columns: 1fr; }
-  .phep .o { grid-template-columns: 1fr; }
+  .phep .o { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
   .o-ngay { grid-template-columns: 1fr; }
@@ -275,33 +330,41 @@
       <h2 class="tieu-de">Vibe&nbsp;coding là gì</h2>
       <p class="ke-chuyen" data-chu>Bạn mô tả bằng lời điều mình muốn. Líp viết toàn bộ code. Bạn chạy thử và phản hồi, không cần đọc hay viết code.</p>
     </div>
-    <div class="phep">
-      <div class="o" data-hien>
-        <div class="ve-o"><p class="loi"><small>Bạn</small>Mình cần trang đếm ngày nghỉ&nbsp;phép: chọn hai ngày, ra số ngày nghỉ.</p></div>
-        <b>Bạn mô tả bằng lời</b>
-      </div>
-      <span class="dau-nhan" aria-hidden="true">+</span>
-      <div class="o" data-hien>
-        <div class="ve-o" aria-hidden="true">
-          <div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>
-          <pre class="ma">let so = 0;
-for (d of ngay)
-  if (!<i>cuoiTuan</i>(d))
-    so++;</pre>
-        </div>
-        <b>Líp viết toàn bộ code</b>
-      </div>
-      <span class="dau-nhan" aria-hidden="true">=</span>
-      <div class="o" data-hien>
-        <div class="ve-o">
-          <div class="cua-so mini" role="img" aria-label="Công cụ chạy được: thứ Sáu đến thứ Hai, 2 ngày">
-            <div class="thanh"><i></i><i></i><i></i></div>
-            <div><p>Thứ Sáu → Thứ Hai</p><p class="so-to">2 ngày</p></div>
+    <figure class="hinh-dong vong-lam" data-dong data-buoc="6" data-nhip="800" data-nghi="3" style="--b:6" role="img" aria-label="Minh hoạ vòng vibe coding: bạn mô tả trang đếm ngày nghỉ phép, Líp dựng bản 1, bạn chạy thử thấy thứ Sáu đến thứ Hai ra 4 ngày, báo lỗi, Líp sửa code thành bản 2, chạy lại ra 2 ngày, đúng.">
+      <ol class="nhip-vong" aria-hidden="true">
+        <li style="--n:1"><span>Mô tả</span></li><li style="--n:2"><span>Líp dựng</span></li><li style="--n:3"><span>Chạy thử</span></li><li style="--n:4"><span>Báo lỗi</span></li><li style="--n:5"><span>Líp sửa</span></li><li style="--n:6"><span>Chạy lại</span></li>
+      </ol>
+      <div class="phep" aria-hidden="true">
+        <div class="o">
+          <div class="ve-o hai-loi">
+            <p class="loi" style="--n:1"><small>Bạn</small>Mình cần trang đếm ngày nghỉ&nbsp;phép: chọn hai ngày, ra số ngày nghỉ.</p>
+            <p class="loi" style="--n:4"><small>Bạn</small>Thứ Sáu đến thứ Hai mà ra 4&nbsp;ngày. Đừng tính thứ Bảy, Chủ&nbsp;nhật.</p>
           </div>
+          <b>Bạn mô tả, báo lỗi bằng lời</b>
         </div>
-        <b>Bạn chạy thử, phản hồi</b>
+        <span class="dau-nhan">→</span>
+        <div class="o">
+          <div class="ve-o">
+            <div class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></div>
+            <pre class="ma"><span>let so = 0;</span><span>for (d of ngay)</span><span class="them" style="--n:5">  if (!<i>cuoiTuan</i>(d))</span><span>    so++;</span></pre>
+          </div>
+          <b>Líp viết, sửa toàn bộ code</b>
+        </div>
+        <span class="dau-nhan">→</span>
+        <div class="o">
+          <div class="ve-o">
+            <div class="cua-so mini">
+              <div class="thanh"><i></i><i></i><i></i></div>
+              <p class="chay-tu" style="--n:3">Thứ Sáu → Thứ Hai</p>
+              <div class="lan-chay" style="--n:3"><span class="nhan-ban">Bản 1</span><p class="so-to"><span class="khoanh" style="--n:4">4&nbsp;ngày</span></p><span class="dau-tich sai" style="--n:4"><svg viewBox="0 0 20 20" focusable="false"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round"/></svg></span></div>
+              <div class="lan-chay" style="--n:6"><span class="nhan-ban">Bản 2</span><p class="so-to">2&nbsp;ngày</p><span class="dau-tich"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#121016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div>
+          </div>
+          <b>Bạn chạy thử, xem&nbsp;đúng&nbsp;chưa</b>
+        </div>
       </div>
-    </div>
+      <figcaption>Chưa đúng thì báo lỗi, Líp sửa, bạn chạy lại. Lặp đến khi dùng&nbsp;được.</figcaption>
+    </figure>
     <div class="dong-nhan">
       <span class="dan-nhan">Tên do Andrej Karpathy đặt, 2/2025</span>
       <span class="dan-nhan vang">“Gần như quên rằng code tồn tại”</span>
@@ -389,6 +452,50 @@ for (d of ngay)
       </div>
     </div>
     <p class="dan" style="margin:22px 0 0">Đó là điểm cốt lõi của vibe&nbsp;coding. Ranh giới giữa các cách làm không cứng nhắc.</p>
+    <div class="hai-cc">
+      <h3 class="tieu-vua">Hai công&nbsp;cụ agentic&nbsp;coding tiêu&nbsp;biểu</h3>
+      <div class="hai doi-cc">
+        <div class="cot">
+          <article class="the cc" data-hien>
+            <p class="ten-cc"><b>Claude&nbsp;Code</b><span class="hang-lam">Anthropic</span></p>
+            <p>Agent lập trình làm&nbsp;việc trực tiếp với file trên máy.</p>
+            <ul class="diem-cc">
+              <li>Cùng tài&nbsp;khoản Claude công ty đang&nbsp;dùng.</li>
+              <li>Dùng được skill, kết nối của Claude.</li>
+            </ul>
+            <dl class="thong-so">
+              <div><dt>Dùng ở đâu</dt><dd>Ứng&nbsp;dụng Claude trên máy tính (thẻ Code), cửa sổ dòng lệnh, VS&nbsp;Code</dd></div>
+              <div><dt>Mô&nbsp;hình AI</dt><dd>Các mô&nbsp;hình Claude</dd></div>
+              <div><dt>Chi phí</dt><dd>Tính vào gói Claude đang&nbsp;dùng</dd></div>
+            </dl>
+          </article>
+          <div class="noi goi-y-ltl" data-hien><div class="ms" data-ms="lip" data-mood="vui"></div><p class="loi"><small>Gợi ý cho LtL</small>Claude&nbsp;Code là lựa&nbsp;chọn chính, vì công ty đã có tài&nbsp;khoản Claude. Antigravity để R&amp;D thử khi làm công&nbsp;cụ web, muốn agent tự chạy thử trên trình duyệt, hoặc muốn so kết&nbsp;quả với Claude&nbsp;Code.</p></div>
+          <p class="ca-hai-cc"><mark>Mô tả rõ, kiểm&nbsp;tra kỹ</mark>: áp dụng cho cả hai công&nbsp;cụ.</p>
+        </div>
+        <article class="the cc" data-hien>
+          <p class="ten-cc"><b>Google Antigravity</b><span class="hang-lam">Google</span></p>
+          <p>Môi trường phát triển “lấy agent làm trung tâm”: trình soạn code, trình duyệt và bảng điều phối agent trong&nbsp;một.</p>
+          <figure class="hinh-dong lan-agent" data-dong data-buoc="6" data-nhip="700" data-nghi="4" style="--b:6" role="img" aria-label="Minh hoạ: ba agent chạy song song, mỗi agent một việc: dựng trang sự kiện, làm form đăng ký, chạy thử trên trình duyệt. Xong việc, mỗi agent báo cáo bằng bản kế hoạch, ảnh chụp hoặc video quay màn hình.">
+            <ol aria-hidden="true">
+              <li style="--k:4"><span class="ms" data-ms="lip" data-dang="dau" data-mau="xanh"></span><span class="viec">Dựng trang sự&nbsp;kiện<i class="thanh-lan"></i></span><span class="bao-cao" style="--n:4">Kế&nbsp;hoạch</span></li>
+              <li style="--k:6"><span class="ms" data-ms="lip" data-dang="dau" data-mau="cam"></span><span class="viec">Làm form đăng&nbsp;ký<i class="thanh-lan"></i></span><span class="bao-cao" style="--n:6">Ảnh chụp</span></li>
+              <li style="--k:5"><span class="ms" data-ms="lip" data-dang="dau" data-mau="la"></span><span class="viec">Chạy thử trên trình&nbsp;duyệt<i class="thanh-lan"></i></span><span class="bao-cao" style="--n:5">Video</span></li>
+            </ol>
+            <figcaption>Ba agent, ba việc, chạy cùng lúc. Việc trong hình là minh&nbsp;hoạ.</figcaption>
+          </figure>
+          <ol class="diem-cc">
+            <li><b>Nhiều agent song song</b>, mỗi agent một việc.</li>
+            <li><b>Agent tự mở trình duyệt</b> chạy thử trang web vừa làm.</li>
+            <li><b>Báo&nbsp;cáo bằng</b> bản kế&nbsp;hoạch, danh sách việc, ảnh chụp, video quay màn hình: xem nhanh, góp ý ngay trên&nbsp;đó.</li>
+          </ol>
+          <dl class="thong-so">
+            <div><dt>Dùng ở đâu</dt><dd>Ứng&nbsp;dụng riêng, tải về máy</dd></div>
+            <div><dt>Mô&nbsp;hình AI</dt><dd>Chủ yếu Gemini; có thêm một số mô&nbsp;hình khác, danh sách thay đổi theo thời&nbsp;gian</dd></div>
+            <div><dt>Chi phí</dt><dd>Có bản miễn phí, hạn&nbsp;mức thấp; dùng nhiều thì theo gói Google&nbsp;AI</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -728,6 +835,16 @@ for (d of ngay)
         <div class="noi nho-lai"><div class="ms" data-ms="lip" data-mood="lo"></div><p class="loi">Thấy một dấu hiệu nào ở trên, chuyển cho người chuyên&nbsp;môn nhé.</p></div>
       </div>
     </div>
+    <div class="hoi-nhanh hoi-an-toan" data-hoi>
+      <p class="hoi-cau">Công&nbsp;cụ theo dõi công nợ bạn tự làm chạy đúng với số liệu mẫu. Giờ bạn muốn nhập danh sách khách hàng thật và gửi link cho cả phòng. Làm&nbsp;gì?</p>
+      <div class="hoi-chon">
+        <button type="button" data-giai="Chạy đúng phép tính chưa có nghĩa là an&nbsp;toàn. Lỗ hổng làm lộ dữ&nbsp;liệu không hiện ra khi dùng&nbsp;thử.">Nhập luôn, thử thấy đúng rồi</button>
+        <button type="button" data-giai="Không bao giờ dán mật&nbsp;khẩu, mã truy&nbsp;cập (key) của dịch&nbsp;vụ vào khung&nbsp;chat.">Dán key vào chat cho Líp nối dữ&nbsp;liệu</button>
+        <button type="button" data-giai="Cần đăng nhập, phân quyền cho nhiều người là dấu hiệu phải chuyển người chuyên&nbsp;môn, không tự vá bằng một ô mật&nbsp;khẩu.">Nhờ Líp thêm ô mật&nbsp;khẩu là đủ</button>
+        <button type="button" data-dung data-giai="Dữ&nbsp;liệu khách hàng là dữ&nbsp;liệu nhạy cảm, lại nhiều người dùng: hai dấu hiệu cần R&amp;D kiểm&nbsp;tra trước khi đưa vào.">Chuyển R&amp;D kiểm&nbsp;tra trước</button>
+      </div>
+      <p class="phan-hoi"></p>
+    </div>
   </div>
 </section>
 
@@ -784,6 +901,7 @@ for (d of ngay)
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html" aria-current="page">M5 · Vibe&nbsp;coding</a></li>

@@ -15,8 +15,14 @@
 .cau-chot { font: 800 clamp(22px, 2.4vw, 34px)/1.3 var(--font); letter-spacing: -.02em; max-width: 36ch; margin: 36px 0 0; }
 .ma { font: 500 13px var(--mono); overflow-wrap: anywhere; }
 
-/* mở đầu: kệ sổ tay nhỏ */
-.ke-nho { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; }
+/* mở đầu: kệ sổ tay nhỏ, hình động [data-dong]: việc mới đến, Líp lướt mô tả từng sổ, chỉ sổ khớp được mở */
+.ke-nho { --xong: clamp(0, var(--b, 6) - 5, 1); display: grid; justify-items: center; gap: 10px; }
+.hang-so { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; padding-top: 18px; }
+.ke-nho .so-nho { --toi: calc(var(--da, 1) - clamp(0, var(--b, 9) - var(--n, 0), 1)); opacity: calc(1 - .5 * var(--xong)); translate: 0 calc(var(--toi) * -8px);
+  box-shadow: 0 0 0 calc(var(--toi) * 4px) var(--tim); transition: opacity .4s, translate .35s var(--ease), box-shadow .25s, rotate .4s var(--ease), scale .4s var(--ease); }
+.ke-nho .so-nho.khop-so { opacity: 1; translate: 0 calc(var(--toi) * -8px - var(--xong) * 16px); rotate: calc(var(--r) * (1 - var(--xong))); scale: calc(1 + .1 * var(--xong)); }
+.viec-moi { margin: 0; background: #fff; border-radius: 18px 18px 18px 4px; padding: 7px 14px; box-shadow: 0 0 0 2px var(--muc); font: 700 15px/1.3 var(--font); opacity: var(--da, 1); translate: 0 calc((1 - var(--da, 1)) * -8px); transition: opacity .35s, translate .35s var(--ease); }
+.mo-so { margin: 0; font: 600 13px/1.35 var(--mono); color: var(--hong-chu); opacity: var(--da, 1); transition: opacity .35s; }
 .so-nho { position: relative; display: grid; align-content: end; width: clamp(66px, 19vw, 78px); aspect-ratio: 78 / 100; padding: 8px 8px 10px 18px; border: 2.5px solid var(--muc); border-radius: 5px 14px 14px 5px; background: var(--c); font: 800 13px/1.2 var(--font); rotate: var(--r, 0deg); }
 .so-nho::before { content: ""; position: absolute; left: 7px; top: 7px; bottom: 7px; border-left: 2.5px dotted var(--muc); }
 
@@ -84,6 +90,8 @@
 .duong-tim span { font-size: 15px; line-height: 1.45; }
 .duong-tim .tin-cay { justify-self: start; font: 700 13px/1.35 var(--font); background: var(--c); border-radius: 99px; padding: 3px 11px; margin-top: 4px; }
 .cach-tim { margin-top: 26px; }
+.xep-tin { margin-top: clamp(32px, 4vw, 56px); } .xep-tin .o-thung { min-height: 110px; }
+.xep-tin .hoi-cau { margin: 0; } .xep-tin .nho { margin: -10px 0 0; }
 .phieu { background: #fff; border: 2.5px solid var(--muc); border-radius: 26px; padding: 26px; display: grid; gap: 14px; }
 .phieu h3 { font: 900 clamp(20px, 2vw, 26px)/1.2 var(--font); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
 .phieu > p { margin: 0; font-size: 16px; color: var(--muc-2); }
@@ -92,11 +100,11 @@
 .phieu li::before { content: ""; width: 22px; height: 22px; border: 2.5px solid var(--muc); border-radius: 7px; margin-top: 1px; }
 .phieu li b { display: block; font-weight: 800; }
 
-.hoi-nhanh { margin-top: 26px; gap: 12px; }
-.hoi-nhanh .tieu-vua { margin: 0; }
-.hoi-nhanh > p:not(.nho) { margin: 0; font-size: 16px; line-height: 1.45; }
-.hoi-nhanh .nho { margin: 0; }
-.hoi-nhanh .khung-chat { padding: 16px; }
+.hoi-claude { margin-top: 26px; gap: 12px; }
+.hoi-claude .tieu-vua { margin: 0; }
+.hoi-claude > p:not(.nho) { margin: 0; font-size: 16px; line-height: 1.45; }
+.hoi-claude .nho { margin: 0; }
+.hoi-claude .khung-chat { padding: 16px; }
 .dan-link { display: inline-block; font: 500 13px/1.4 var(--mono); background: #fff; border: 2px dashed var(--muc-2); border-radius: 10px; padding: 3px 9px; }
 
 /* 5 · skill nền tảng: bìa sổ */
@@ -268,11 +276,16 @@
     <div class="san-khau">
       <p class="loi" data-hien><small>Líp</small>Gặp đúng việc, mình mới mở đúng sổ&nbsp;tay.</p>
       <div class="ms lon troi" data-ms="lip" data-vay></div>
-      <div class="ke-nho" aria-hidden="true">
-        <span class="so-nho" style="--c:var(--vang);--r:-4deg">Báo<br>cáo</span>
-        <span class="so-nho" style="--c:var(--hong);--r:2deg">Poster</span>
-        <span class="so-nho" style="--c:var(--xanh);--r:-1deg">Slide</span>
-        <span class="so-nho" style="--c:var(--la);--r:3deg">Bảng tính</span>
+      <!-- hình động (trang trí, lời thoại của Líp nói ý): việc mới đến, Líp lướt mô tả từng sổ, chỉ sổ Poster khớp nên được mở; khung tĩnh = khung cuối -->
+      <div class="ke-nho" aria-hidden="true" data-dong data-buoc="6" data-nhip="550" data-nghi="6" style="--b:6">
+        <p class="viec-moi" style="--n:1">Việc mới: thiết&nbsp;kế poster</p>
+        <div class="hang-so">
+          <span class="so-nho" style="--c:var(--vang);--r:-4deg;--n:2">Báo<br>cáo</span>
+          <span class="so-nho khop-so" style="--c:var(--hong);--r:2deg;--n:3">Poster</span>
+          <span class="so-nho" style="--c:var(--xanh);--r:-1deg;--n:4">Slide</span>
+          <span class="so-nho" style="--c:var(--la);--r:3deg;--n:5">Bảng tính</span>
+        </div>
+        <p class="mo-so" style="--n:6">Khớp mô tả: chỉ mở sổ&nbsp;Poster</p>
       </div>
     </div>
   </div>
@@ -432,7 +445,7 @@
             <li><span><b>Thử nghiệm</b>Chạy thử với dữ&nbsp;liệu mẫu, không phải dữ&nbsp;liệu thật của công ty.</span></li>
           </ul>
         </div>
-        <div class="cot hoi-nhanh">
+        <div class="cot hoi-claude">
           <h3 class="tieu-vua">Cách nhanh nhất: hỏi&nbsp;Claude</h3>
           <p>Trước khi cài skill, plugin hay kết nối lấy trên mạng, dán link cho Claude và&nbsp;hỏi.</p>
           <div class="khung-chat">
@@ -448,6 +461,23 @@
           <p class="nho">Trang, file lạ có thể giấu lệnh cho AI. Xem lại <a href="m2-cac-loai-ai.html#lenh-giau">M2 · Lệnh&nbsp;giấu</a>.</p>
         </div>
       </div>
+    </div>
+    <div class="xep hoi-nhanh xep-tin" data-xep>
+      <p class="hoi-cau">Thử xếp: skill này tin được đến&nbsp;đâu?</p>
+      <p class="nho">Kéo thẻ vào ô, hoặc bấm thẻ rồi bấm&nbsp;ô.</p>
+      <div class="xep-kho">
+        <button type="button" data-vao="cao" data-giai="Skill nội&nbsp;bộ LtL tin cậy cao nhất: đúng quy&nbsp;trình công&nbsp;ty.">Skill nội&nbsp;bộ LtL</button>
+        <button type="button" data-vao="kiem" data-giai="Kho cộng&nbsp;đồng: tin cậy trung bình, phải tự kiểm&nbsp;tra trước khi&nbsp;dùng.">Bộ skill cá nhân chia&nbsp;sẻ</button>
+        <button type="button" data-vao="cao" data-giai="Được Anthropic đưa vào danh mục trong Claude: tin cậy&nbsp;cao.">Plugin trong danh mục&nbsp;Claude</button>
+        <button type="button" data-vao="kiem" data-giai="Nhiều người dùng chưa phải là an toàn: vẫn đọc SKILL.md, kiểm script trước khi&nbsp;dùng.">Skill cộng&nbsp;đồng nhiều người&nbsp;dùng</button>
+        <button type="button" data-vao="cao" data-giai="Kho chính thức của Anthropic: tin cậy cao, chỉ cần chú ý giấy phép từng&nbsp;skill.">Skill mẫu kho <span class="ma">anthropics/skills</span></button>
+        <button type="button" data-vao="kiem" data-giai="Trang tổng hợp không chính thức chỉ để tìm, không để tin: vẫn phải kiểm skill&nbsp;gốc.">Skill đứng đầu trang xếp&nbsp;hạng</button>
+      </div>
+      <div class="xep-thung">
+        <div class="o-thung" style="--c:#E3F7E8"><button type="button" data-thung="cao">Tin cậy cao</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:var(--hong-nhat)"><button type="button" data-thung="kiem">Phải tự kiểm trước khi&nbsp;dùng</button><div class="trong-thung"></div></div>
+      </div>
+      <div class="xep-chan"><p class="phan-hoi"></p><button type="button" class="nut-phu" data-xep-lai>Làm lại</button></div>
     </div>
   </div>
 </section>
@@ -900,6 +930,7 @@
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html" aria-current="page">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>

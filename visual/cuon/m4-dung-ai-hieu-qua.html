@@ -201,6 +201,8 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .phim kbd { font: 800 15px var(--font); background: #fff; border: 2px solid var(--muc); border-radius: 8px; padding: 3px 10px; box-shadow: 0 3px 0 var(--muc); }
 
 /* 4.3 · bàn giao sang hội thoại mới */
+.ban-giao-dau { margin-bottom: clamp(28px, 3.5vw, 48px); }
+.ban-giao-dau .dan { margin: 0; }
 .chuyen-giao { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
 .chuyen-giao > .mui { font: 900 30px var(--font); }
 .ht { background: #fff; border: 2.5px solid var(--muc); border-radius: 24px; overflow: hidden; display: grid; align-content: start; }
@@ -214,8 +216,14 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .to-ban-giao .tieu-vua { margin: 0; }
 .to-ban-giao .so-tron li { font-size: 16px; }
 
-/* 4.3 · thang 4 nấc tự kiểm */
+/* 4.3 · thang 4 nấc tự kiểm: hình động [data-dong], nấc chưa tới lượt phủ lớp trắng, Líp đứng ở nấc đang sáng */
 .thang .cau { font: 500 14px/1.5 var(--mono); }
+.thang > * { --toi: calc(var(--da, 1) - clamp(0, var(--b, 9) - var(--n, 0), 1));
+  box-shadow: inset 0 0 0 999px rgb(255 255 255 / calc(.7 * (1 - var(--da, 1))));
+  transition: box-shadow .45s; }
+.thang > * > :not(.nac-dau) { opacity: calc(.5 + .5 * var(--da, 1)); transition: opacity .45s; }
+.nac-dau { display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin: 0; }
+.thang .nac-dau .ms { --co: 56px; justify-self: auto; opacity: var(--toi); scale: calc(.5 + .5 * var(--toi)); transition: opacity .3s, scale .45s var(--ease); }
 
 /* 4.3 · vòng phản hồi */
 .vong-lap { position: relative; width: min(100%, 460px); aspect-ratio: 1; margin-inline: auto; }
@@ -225,13 +233,6 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 .vong-lap li:nth-child(1) { grid-area: 1 / 2; } .vong-lap li:nth-child(2) { grid-area: 2 / 3; }
 .vong-lap li:nth-child(3) { grid-area: 3 / 2; } .vong-lap li:nth-child(4) { grid-area: 2 / 1; }
 .vong-lap > .ms { position: absolute; left: 50%; top: 50%; translate: -50% -50%; --co: 30%; }
-.cap { display: grid; grid-template-columns: 1fr auto 1.5fr; gap: 10px; align-items: center; }
-.cap p { margin: 0; border-radius: 18px; padding: 10px 14px; font-weight: 600; font-size: 16px; line-height: 1.4; }
-.cap small { display: block; font: 500 13px var(--mono); color: var(--muc-2); margin-bottom: 2px; }
-.cap .kem { background: #fff; box-shadow: inset 0 0 0 2px var(--muc); }
-.cap .tot { background: var(--la); }
-.cap .tot small { color: var(--muc); }
-.cap .mui { font: 900 22px var(--font); }
 
 /* 4.3 · kiểm duyệt */
 .muc-kiem { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -266,8 +267,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
   .chuyen-giao > .mui { rotate: 90deg; justify-self: center; line-height: 1.3; }
 }
 @media (max-width: 600px) {
-  .cap { grid-template-columns: 1fr; } .cap .mui { rotate: 90deg; justify-self: center; line-height: 1.3; }
-  .cap-dia, .du-an-trong, .muc-kiem { grid-template-columns: 1fr; }
+  .cap-dia, .du-an-trong, .muc-kiem { grid-template-columns: minmax(0, 1fr); }
   .o-drive, .o-nho { grid-template-columns: 1fr; justify-items: center; }
 }
 @media (max-width: 480px) {
@@ -786,8 +786,15 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
     <div class="cot">
       <h2 class="tieu-de">Phản hồi cụ thể</h2>
       <p class="dan">Bản đầu hiếm khi hoàn hảo. Sửa qua lại là cách dùng AI bình thường.</p>
-      <div class="cap" data-hien><p class="kem"><small>Chung chung</small>“Viết lại hay hơn.”</p><span class="mui" aria-hidden="true">→</span><p class="tot"><small>Cụ thể</small>“Đoạn 2 quá dài, rút còn 3 câu, giữ nguyên số liệu.”</p></div>
-      <div class="cap" data-hien><p class="kem"><small>Chung chung</small>“Chưa đúng ý.”</p><span class="mui" aria-hidden="true">→</span><p class="tot"><small>Cụ thể</small>“Giọng văn quá quảng cáo. Viết như chuyên gia tư&nbsp;vấn, bỏ từ ‘tuyệt vời’, ‘đột phá’.”</p></div>
+      <div class="hoi-nhanh" data-hoi data-hien>
+        <p class="hoi-cau">Bản nháp Líp gửi: đoạn 2 quá dài, giọng như quảng&nbsp;cáo. Bạn&nbsp;nhắn&nbsp;gì?</p>
+        <div class="hoi-chon">
+          <button type="button" data-giai="Chung chung: Líp không biết “hay hơn” là thế&nbsp;nào, nên dễ sửa lung&nbsp;tung.">“Viết lại hay hơn.”</button>
+          <button type="button" data-giai="Vẫn chung chung: Líp không biết sai ở đâu, phải sửa thế&nbsp;nào.">“Chưa đúng ý, sửa lại nhé.”</button>
+          <button type="button" data-dung data-giai="Chỉ rõ chỗ nào, sửa thế&nbsp;nào: Líp biết chính xác phải sửa&nbsp;gì.">“Đoạn 2 rút còn 3 câu, giữ nguyên số&nbsp;liệu. Viết như chuyên gia tư&nbsp;vấn, bỏ từ ‘tuyệt vời’, ‘đột phá’.”</button>
+        </div>
+        <p class="phan-hoi"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -795,9 +802,20 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
 <!-- 4.3 · BÀN GIAO SANG HỘI THOẠI MỚI -->
 <section id="ban-giao">
   <div class="khung">
-    <div class="dau-canh">
-      <h2 class="tieu-de">Bàn&nbsp;giao sang hội&nbsp;thoại mới</h2>
-      <p class="dan">Hội&nbsp;thoại càng dài, Líp càng dễ quên, dễ bịa, mỗi tin&nbsp;nhắn càng tốn lượt. Nhờ Líp viết lời nhắn bàn&nbsp;giao, dán vào đầu hội&nbsp;thoại mới.</p>
+    <div class="hai ban-giao-dau">
+      <div class="cot">
+        <h2 class="tieu-de">Bàn&nbsp;giao sang hội&nbsp;thoại mới</h2>
+        <p class="dan">Hội&nbsp;thoại càng dài, Líp càng dễ quên, dễ bịa, mỗi tin&nbsp;nhắn càng tốn lượt.</p>
+      </div>
+      <div class="hoi-nhanh" data-hoi data-hien>
+        <p class="hoi-cau">Hội&nbsp;thoại đã rất dài, Líp quên điều đã chốt. Bạn&nbsp;làm&nbsp;gì?</p>
+        <div class="hoi-chon">
+          <button type="button" data-giai="Hội&nbsp;thoại vẫn dài: Líp còn dễ quên, dễ bịa, mỗi tin&nbsp;nhắn càng tốn lượt.">Nhắc lại, làm tiếp ở&nbsp;đây</button>
+          <button type="button" data-giai="Mở mới thì được, nhưng không cần tự kể lại từ đầu: nhờ Líp viết lời nhắn bàn&nbsp;giao rồi dán&nbsp;vào.">Mở hội&nbsp;thoại mới, kể lại từ&nbsp;đầu</button>
+          <button type="button" data-dung data-giai="Lời nhắn 4 mục: đã xong gì, còn lại gì, tài&nbsp;liệu ở đâu, đã chốt gì. Dán vào đầu hội&nbsp;thoại mới.">Nhờ Líp viết lời nhắn bàn&nbsp;giao</button>
+        </div>
+        <p class="phan-hoi"></p>
+      </div>
     </div>
     <div class="chuyen-giao">
       <div class="ht" data-hien>
@@ -836,11 +854,12 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
       <h2 class="tieu-de">Thang&nbsp;4&nbsp;nấc tự&nbsp;kiểm</h2>
       <p class="dan">Để Líp tự kiểm trước khi bạn kiểm. Việc càng quan trọng, càng leo cao.</p>
     </div>
-    <div class="bac thang" style="--so:4">
-      <div style="--c:var(--chanh);--h:.3" data-hien><span class="nac">Nấc 1</span><h3>Tự đối&nbsp;chiếu</h3><p>So kết&nbsp;quả với từng tiêu chí đã giao, liệt kê điểm chưa chắc.</p></div>
-      <div style="--c:var(--xanh);--h:.8" data-hien><span class="nac">Nấc 2</span><h3>Hỏi lại</h3><p class="cau">“Đã làm đủ hết yêu cầu chưa? Còn gì bỏ sót?”</p><p>Lần hỏi này Líp thường tìm thêm chỗ thiếu.</p></div>
-      <div style="--c:var(--tia);--h:1.3" data-hien><span class="nac">Nấc 3</span><h3>Đòi bằng&nbsp;chứng</h3><p>Đặt điều kiện “xong” kiểm được: đủ 25 hạng mục, tổng tiền khớp từng dòng cộng lại.</p></div>
-      <div style="--c:var(--hong);--h:1.8" data-hien><span class="nac">Nấc 4</span><h3>Người soát thứ hai</h3><p>Hội&nbsp;thoại mới, không có lịch sử: đưa kết&nbsp;quả và yêu cầu gốc, nhờ tìm lỗi.</p><div class="ms troi" data-ms="lip" data-mood="vui"></div></div>
+    <!-- hình động: bốn nấc sáng lần lượt, Líp leo lên nấc đang sáng; khung tĩnh = sáng đủ 4 nấc, Líp ở nấc 4 -->
+    <div class="bac thang" style="--so:4;--b:4" data-dong data-buoc="4" data-nhip="1000" data-nghi="3">
+      <div style="--c:var(--chanh);--h:.3;--n:1"><p class="nac-dau"><span class="nac">Nấc 1</span><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></p><h3>Tự đối&nbsp;chiếu</h3><p>So kết&nbsp;quả với từng tiêu chí đã giao, liệt kê điểm chưa chắc.</p></div>
+      <div style="--c:var(--xanh);--h:.8;--n:2"><p class="nac-dau"><span class="nac">Nấc 2</span><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></p><h3>Hỏi lại</h3><p class="cau">“Đã làm đủ hết yêu cầu chưa? Còn gì bỏ sót?”</p><p>Lần hỏi này Líp thường tìm thêm chỗ thiếu.</p></div>
+      <div style="--c:var(--tia);--h:1.3;--n:3"><p class="nac-dau"><span class="nac">Nấc 3</span><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></p><h3>Đòi bằng&nbsp;chứng</h3><p>Đặt điều kiện “xong” kiểm được: đủ 25 hạng mục, tổng tiền khớp từng dòng cộng lại.</p></div>
+      <div style="--c:var(--hong);--h:1.8;--n:4"><p class="nac-dau"><span class="nac">Nấc 4</span><span class="ms" data-ms="lip" data-dang="dau" data-mood="vui"></span></p><h3>Người soát thứ hai</h3><p>Hội&nbsp;thoại mới, không có lịch sử: đưa kết&nbsp;quả và yêu cầu gốc, nhờ tìm lỗi.</p></div>
     </div>
     <p class="chot">Sau 4 nấc, <mark>bạn vẫn là người kiểm cuối</mark>, theo bảng soát ngay dưới đây.</p>
   </div>
@@ -948,6 +967,7 @@ p > .kep:last-child:not(:first-child) { display: flex; width: fit-content; margi
           <li><a href="m1-ban-chat-ai.html">M1 · Bản chất AI</a></li>
           <li><a href="m2-cac-loai-ai.html">M2 · Các loại AI</a></li>
           <li><a href="m3-cong-cu-ai.html">M3 · Công&nbsp;cụ AI</a></li>
+          <li><a href="m3-2-dung-claude-hieu-qua.html">M3-2 · Dùng Claude hiệu&nbsp;quả</a></li>
           <li><a href="m4-dung-ai-hieu-qua.html" aria-current="page">M4 · Dùng AI hiệu&nbsp;quả</a></li>
           <li><a href="m4-2-skill.html">M4-2 · Skill</a></li>
           <li><a href="m5-vibe-coding.html">M5 · Vibe&nbsp;coding</a></li>
