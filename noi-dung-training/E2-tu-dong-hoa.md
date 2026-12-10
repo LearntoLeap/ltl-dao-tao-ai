@@ -1,6 +1,6 @@
 # E2. Tự động hoá quy trình
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026 · Phần mở rộng, phù hợp nhất với HCNS-KT và Dự án_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai · Phần mở rộng, phù hợp nhất với HCNS-KT và Dự án_
 
 **Sau phần này, người học:**
 - Hiểu tự động hoá quy trình là gì và các thành phần của một luồng tự động.
@@ -131,6 +131,10 @@ Nên bắt đầu từ **mức 1 và 2**: ổn định, dễ kiểm soát. Mức
 | Báo cáo tuần | Chiều thứ 6 | Lấy tiến độ dự án từ bảng theo dõi, AI viết tóm tắt, gửi email cho BOD |
 | Lưu file đính kèm | Có email kèm file từ khách hàng | Lưu file vào đúng thư mục dự án trên Drive |
 | Phân loại yêu cầu | Có email mới vào hộp thư tư vấn | AI đọc, phân loại, trích thông tin, ghi vào bảng khách hàng, báo người phụ trách |
+| Ghi lại trao đổi với khách | Nhân viên dán đoạn chat Zalo hoặc email với khách | AI trích: khách hàng, nhu cầu, việc mình đã hứa, hạn, bước tiếp theo; người phụ trách duyệt rồi mới ghi vào bảng khách hàng |
+| Nhập hoá đơn | Có lô hoá đơn mới (ảnh, PDF) | AI đọc từng hoá đơn, tự đối chiếu (tiền trước thuế + VAT = tổng); chỗ đọc không rõ hoặc không khớp ghi "không rõ" và đưa vào danh sách cho kế toán kiểm |
+
+**Hai ví dụ cuối có chung một nguyên tắc:** AI làm phần đọc và trích, **nhưng không tự điền chỗ không chắc**. Những chỗ đó được gom thành danh sách để người kiểm. Trước khi chạy thật, nên **thí điểm bằng cách so sánh**: cho AI xử lý 10 hoá đơn của tuần trước, so với bảng kế toán đã tự nhập; ô nào lệch là chỗ cần kiểm kỹ khi giao việc này cho AI.
 
 ---
 
@@ -141,3 +145,7 @@ Nên bắt đầu từ **mức 1 và 2**: ổn định, dễ kiểm soát. Mức
 3. Bắt đầu từ **workflow cố định** và **workflow có bước AI**, trước khi nghĩ tới agent.
 4. **Chuẩn hoá trước, tự động hoá sau.** Bắt đầu nhỏ, có người phụ trách, có thông báo lỗi, có cách tắt.
 5. Với LtL, **Google Apps Script** là điểm bắt đầu tự nhiên vì công ty làm việc trên Google Drive.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

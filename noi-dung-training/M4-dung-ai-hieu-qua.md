@@ -1,6 +1,6 @@
 # M4. Cách sử dụng AI hiệu quả
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai_
 
 **Sau module này, người học:**
 - Hiểu vì sao **tài liệu đưa cho AI (source)** quyết định chất lượng kết quả, và biết cách quản trị source.
@@ -134,6 +134,10 @@ Một file context tốt thường có:
 
 > **Ví dụ thực tế:** chương trình đào tạo này được xây dựng cùng AI qua nhiều buổi, dựa trên một file `context.md` ghi lại vai trò, định hướng, các quyết định và nhật ký. Mỗi buổi, AI đọc file này và làm tiếp đúng chỗ đã dừng.
 
+**Hai nguyên tắc giữ hướng dẫn của Project và file context luôn tốt:**
+- **Nhắc đến lần thứ hai thì ghi thành quy tắc.** Lần đầu phải nhắc AI một điều (ví dụ "không tự đưa giá"), chỉ cần nhắc trong hội thoại. Đến lần thứ hai thì thêm điều đó vào hướng dẫn của Project để không phải nhắc nữa.
+- **Giữ hướng dẫn ngắn.** Phần hướng dẫn chỉ nên là các quy tắc chính và "mục lục" trỏ tới tài liệu chi tiết. Hướng dẫn quá dài làm AI dễ bỏ sót, và tốn lượt vì AI đọc lại ở mọi tin nhắn. Định kỳ rà lại để bỏ những quy tắc đã cũ hoặc trùng nhau.
+
 ### 6.3. Bộ nhớ của AI
 
 Một số công cụ có **bộ nhớ (memory)**: tự ghi nhớ thông tin về người dùng và công việc qua các cuộc hội thoại. Bộ nhớ tiện cho những thông tin chung (mình là ai, làm phòng nào, thích văn phong thế nào), nhưng **không thay được source chuẩn**: bộ nhớ có thể thiếu, cũ, hoặc nhớ sai.
@@ -180,6 +184,11 @@ Thời kỳ đầu, người ta tìm các câu chữ "thần chú" để AI làm
 
 Không phải lúc nào cũng cần đủ 6 thành phần. Việc càng quan trọng, càng phức tạp thì càng nên đầy đủ. **Bối cảnh và tiêu chí** là hai thành phần hay bị thiếu nhất.
 
+**Câu chống bịa:** nên có trong mọi việc giao có số liệu, tên riêng hoặc căn cứ:
+> "Chỉ dùng thông tin trong tài liệu tôi đưa. Chỗ nào thiếu thông tin, ghi **[cần bổ sung]**; chỗ nào đọc không rõ, ghi **[không rõ]**; không tự điền. Phần nào là ước lượng của bạn thì đánh dấu rõ."
+
+Câu này biến chỗ AI có thể bịa thành chỗ mình thấy ngay để bổ sung. Nên đưa vào hướng dẫn của Project và vào mọi skill nội bộ.
+
 ## 4. Ví dụ: trước và sau
 
 **Giao việc ngây thơ:**
@@ -220,14 +229,18 @@ Không phải lúc nào cũng cần đủ 6 thành phần. Việc càng quan tr�
 **Chia nhỏ việc lớn.**
 Việc lớn làm một lần thường ra kết quả kém. Chia thành bước: dàn ý → duyệt dàn ý → viết từng phần → rà soát tổng thể.
 
-**Yêu cầu AI hỏi lại khi thiếu thông tin.**
-> "Trước khi làm, hãy hỏi tôi những thông tin bạn còn thiếu để làm tốt việc này."
+**Để AI phỏng vấn mình trước khi làm.**
+> "Trước khi làm, hãy phỏng vấn tôi để nắm đủ yêu cầu: mỗi lần hỏi một câu, kèm gợi ý câu trả lời để tôi chọn hoặc sửa. Hỏi xong, tóm tắt toàn bộ yêu cầu để tôi duyệt rồi mới làm."
+
+Cách này hợp với việc lớn hoặc khi mình chưa rõ mình muốn gì: AI hỏi đúng những điều mình chưa nghĩ tới. Sửa lúc còn là yêu cầu bao giờ cũng rẻ hơn sửa khi đã làm xong.
+
+**Nói thay vì gõ.** Nói nhanh hơn gõ nhiều lần, và khi nói, mình thường kể được nhiều bối cảnh hơn. Trên Windows, bấm **Windows + H** để đọc chính tả vào bất kỳ ô nhập nào. Nói như đang giao việc cho đồng nghiệp: việc gì, vì sao, tài liệu ở đâu, thế nào là xong. Không cần nói gọn gàng, nhưng đọc lại một lượt để sửa chỗ máy nghe nhầm (thường là tên riêng) trước khi gửi.
 
 **Yêu cầu AI đề xuất cách làm trước.**
 > "Đề xuất cách bạn sẽ làm việc này. Tôi duyệt rồi bạn mới làm."
 
 **Cho ví dụ (few-shot).**
-Đưa 1–3 mẫu tốt để AI bắt chước cấu trúc và văn phong. Đây là cách nhanh nhất để AI hiểu "thế nào là đạt".
+Đưa 1–3 mẫu tốt để AI bắt chước cấu trúc và văn phong. Đây là cách nhanh nhất để AI hiểu "thế nào là đạt". **Một mẫu thật đáng giá hơn mười tính từ:** những chữ như "hiện đại", "chuyên nghiệp" mỗi người hiểu một kiểu, còn một mẫu cụ thể thì không. Khi đưa mẫu, nói rõ **phần nào giữ, phần nào đổi**.
 
 **Yêu cầu AI tự kiểm tra.**
 > "Đối chiếu kết quả với các yêu cầu tôi đưa ra, và liệt kê những điểm bạn chưa chắc chắn."
@@ -249,7 +262,13 @@ Kết quả đầu tiên hiếm khi hoàn hảo. Trao đổi qua lại để ch�
 | "Chưa đúng ý." | "Giọng văn quá quảng cáo. Viết như một chuyên gia tư vấn, bỏ các từ 'tuyệt vời', 'đột phá'." |
 | "Thêm nội dung vào." | "Thêm một đoạn về chế độ bảo hành 24 tháng và đào tạo giáo viên sau lắp đặt." |
 
-**Khi hội thoại quá dài hoặc lạc hướng:** nhờ AI tóm tắt những gì đã thống nhất, rồi mở hội thoại mới bắt đầu bằng bản tóm tắt đó. Hội thoại mới, "bàn làm việc" sạch, AI làm việc tốt hơn.
+**Khi hội thoại quá dài hoặc lạc hướng: bàn giao sang hội thoại mới.** Hội thoại càng dài, AI càng dễ quên điều đã thống nhất, dễ bịa hơn, và mỗi tin nhắn càng tốn lượt (xem M3, mục 5.4). Nhờ AI viết **lời nhắn bàn giao** gồm 4 phần:
+1. Đã làm xong những gì.
+2. Còn lại những việc gì, theo thứ tự.
+3. Tài liệu, file liên quan nằm ở đâu.
+4. Những điều đã chốt, kèm lý do.
+
+Mở hội thoại mới và dán lời nhắn này vào đầu. "Bàn làm việc" sạch, AI làm việc tốt hơn.
 
 ## 8. Kiểm duyệt đầu ra
 
@@ -263,6 +282,14 @@ Trước khi dùng kết quả của AI, kiểm tra:
 - [ ] **Thông tin nhạy cảm:** có lộ thông tin không nên đưa ra ngoài không?
 
 Mức độ kiểm tra tuỳ theo mức độ quan trọng: bài đăng nội bộ kiểm tra nhanh; hồ sơ thầu, hợp đồng, báo giá kiểm tra kỹ từng dòng.
+
+**Để AI tự kiểm trước khi mình kiểm: thang 4 nấc.** Việc càng quan trọng, càng dùng nhiều nấc:
+1. **Tự đối chiếu:** yêu cầu AI so kết quả với từng tiêu chí đã giao và liệt kê điểm chưa chắc.
+2. **Hỏi lại:** "Đã làm đủ hết yêu cầu chưa? Còn gì bỏ sót?". AI thường tìm ra thêm chỗ thiếu ở lần hỏi này.
+3. **Đặt điều kiện "xong" kiểm được và đòi bằng chứng:** ví dụ "đủ 25 hạng mục, tổng tiền khớp với từng dòng cộng lại; dán phép kiểm vào cuối". Không chấp nhận "đã kiểm tra" suông.
+4. **Cho người soát thứ hai:** mở một hội thoại mới (không có lịch sử của hội thoại cũ), đưa kết quả cùng yêu cầu gốc và nhờ tìm lỗi.
+
+Sau 4 nấc này, mình vẫn là người kiểm cuối cùng theo danh sách ở trên.
 
 ## 9. Thư viện prompt
 
@@ -279,6 +306,8 @@ Mức độ kiểm tra tuỳ theo mức độ quan trọng: bài đăng nội b�
 | Tin ngay kết quả đầu tiên | Sai sót lọt ra ngoài | Kiểm duyệt trước khi dùng |
 | Hỏi kiểu gõ từ khoá Google ("báo giá phòng STEM") | AI không biết mình cần gì | Viết thành câu giao việc đầy đủ |
 | Phản hồi chung chung ("chưa hay") | AI sửa lung tung | Chỉ rõ chỗ nào, sửa thế nào |
+| Một hội thoại kéo dài cho mọi việc | AI quên, bịa; tốn lượt | Mỗi việc một hội thoại; dài thì bàn giao sang hội thoại mới |
+| Không cho AI chỗ để nói "không biết" | AI tự điền cho đủ | Thêm câu chống bịa: [cần bổ sung], [không rõ] |
 
 ---
 
@@ -289,3 +318,8 @@ Mức độ kiểm tra tuỳ theo mức độ quan trọng: bài đăng nội b�
 3. **Skill là sổ tay quy trình chuẩn cho AI**, biến kinh nghiệm của người giỏi nhất thành tài sản chung. Kiểm tra kỹ skill bên ngoài trước khi dùng.
 4. **Giao việc theo 6 thành phần:** vai trò, bối cảnh, nhiệm vụ, tiêu chí, định dạng, ví dụ. Bối cảnh và tiêu chí hay bị thiếu nhất.
 5. **Phản hồi cụ thể, kiểm duyệt trước khi dùng.** Người dùng chịu trách nhiệm về kết quả cuối cùng.
+6. **Cho AI chỗ để nói "không biết"** (câu chống bịa), để AI tự kiểm theo thang 4 nấc, và **bàn giao sang hội thoại mới** khi hội thoại đã dài.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

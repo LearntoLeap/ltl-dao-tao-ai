@@ -1,6 +1,6 @@
 # Nội dung đào tạo AI cơ bản – Giai đoạn 1
 
-_Bản v5 · đã duyệt · 09/12/2026_
+_Bản v6 · đã duyệt · 10/12/2026 · thêm thuật ngữ từ đợt bổ sung nhatanh.ai_
 
 - **Phạm vi:** định nghĩa và khái niệm cho từng chủ đề, dùng làm nội dung gốc để training. Cách truyền tải và trình bày do người đứng lớp tự thiết kế.
 - **Gồm:** 5 module cốt lõi (M1–M5), 4 phần mở rộng (E2, E3, E5, E7), và bảng thuật ngữ ở cuối.
@@ -680,6 +680,12 @@ Ví dụ: "Giảm thời gian lập dự toán sơ bộ một phòng STEM từ X
 | Multi-agent | Nhiều agent phối hợp, mỗi agent một vai |
 | Workflow | Chuỗi bước tự động do con người thiết kế sẵn |
 | Human-in-the-loop | Con người duyệt ở các bước quan trọng |
+| Lệnh giấu (prompt injection) | Câu viết sẵn trong email, trang web, tài liệu nhằm ra lệnh cho AI; nội dung AI đọc vào là dữ liệu, không phải mệnh lệnh |
+| Lỗi cộng dồn | Mỗi bước đúng 99% nhưng chuỗi 69 bước chỉ còn khoảng 50% đúng; lý do cần điểm duyệt giữa chừng |
+| Mức suy nghĩ (effort) | Mức AI suy nghĩ trước khi trả lời; chọn theo độ khó và hậu quả nếu sai |
+| Câu chống bịa | Dặn AI ghi [cần bổ sung], [không rõ] thay vì tự điền chỗ thiếu thông tin |
+| Lời nhắn bàn giao | Bản tóm tắt 4 phần (đã xong, còn lại, file ở đâu, điều đã chốt) để chuyển sang hội thoại mới |
+| Bộ đề chuẩn | Bộ việc mẫu kèm kết quả mong muốn, chạy lại để đo chất lượng AI khi có mô hình hoặc cách làm mới |
 | Vibe coding | Mô tả bằng lời để AI viết phần mềm |
 | Agentic coding | AI agent tự lập kế hoạch, viết, chạy thử và sửa code |
 | Artifact | Trang, tài liệu hoặc công cụ chạy được do AI tạo ngay trong cuộc hội thoại |

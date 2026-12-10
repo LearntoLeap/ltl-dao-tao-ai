@@ -45,8 +45,8 @@ _Tạo: 09/12/2026 · Cập nhật lần cuối: 09/12/2026_
 - **Phân vai:** Claude chỉ hoàn thiện **nội dung** (định nghĩa, khái niệm). **Cách truyền tải, cách thể hiện do người dùng tự thiết kế.** Người dùng đánh giá các đề xuất về cách triển khai (demo, lộ trình, cơ chế động lực) là chưa thực tế.
 
 **Chi tiết:**
-- Khung: [khung-dao-tao-co-ban.md](khung-dao-tao-co-ban.md) (**v5 · đã duyệt**): định nghĩa, khái niệm cô đọng cho M1–M5, E2, E3, E5, E7 và bảng thuật ngữ.
-- Nội dung training chi tiết (**v2 · đã duyệt**, 09/12/2026): thư mục [noi-dung-training/](noi-dung-training/), mỗi phần một file: M1-ban-chat-ai, M2-cac-loai-ai, M3-cong-cu-ai, M4-dung-ai-hieu-qua, M5-vibe-coding, E2-tu-dong-hoa, E3-noi-dung-da-phuong-tien, E5-do-hieu-qua, E7-tu-cap-nhat-ai. Mỗi file: mục tiêu, giải thích, ví dụ tại LtL, hiểu lầm thường gặp, ý chính cần nhớ.
+- Khung: [khung-dao-tao-co-ban.md](khung-dao-tao-co-ban.md) (**v6 · đã duyệt**, 10/12/2026): định nghĩa, khái niệm cô đọng cho M1–M5, E2, E3, E5, E7 và bảng thuật ngữ.
+- Nội dung training chi tiết (**v3 · đã duyệt**, 10/12/2026): thư mục [noi-dung-training/](noi-dung-training/), mỗi phần một file: M1-ban-chat-ai, M2-cac-loai-ai, M3-cong-cu-ai, M4-dung-ai-hieu-qua, M5-vibe-coding, E2-tu-dong-hoa, E3-noi-dung-da-phuong-tien, E5-do-hieu-qua, E7-tu-cap-nhat-ai. Mỗi file: mục tiêu, giải thích, ví dụ tại LtL, hiểu lầm thường gặp, ý chính cần nhớ.
 - Bài chuyên sâu về skill: [noi-dung-training/M4-2-skill.md](noi-dung-training/M4-2-skill.md): định nghĩa, nguồn tìm, skill nổi bật nên dùng (chung và theo phòng), thư viện skill nội bộ LtL, cách tạo, cách tuỳ chỉnh. Phần 4.2 trong M4 chỉ còn tóm tắt và trỏ sang bài này.
 - Số liệu minh hoạ (ví dụ trong E5): người dùng đồng ý dùng **số liệu giả định**.
 
@@ -54,6 +54,7 @@ _Tạo: 09/12/2026 · Cập nhật lần cuối: 09/12/2026_
 - Hướng **B · Gradient LtL**, dựa trên bộ nhận diện: tím chủ đạo `#6C43B1`, gradient hồng → tím, font Montserrat.
 - Slide **HTML tương tác 16:9**, không có tài liệu phát tay. Mẫu 9 slide: `visual/deck/slide-mau.html`; CSS và JS dùng chung: `visual/deck/ltl-deck.css`, `visual/deck/ltl-deck.js`.
 - Chưa thử trên máy chiếu thật; font cần có Internet.
+- **Cập nhật 09–10/12/2026:** người dùng bỏ hướng slide, chuyển sang **trang học cuộn** (scroll-story, robot Líp), mỗi phần một trang trong `visual/cuon/`. Đã có đủ 10 trang (M1–M5, M4-2, E2, E3, E5, E7) và trang mục lục; đã sửa chồng chữ và ngắt dòng (commit `9c8f001`). Repo công khai LearntoLeap/ltl-dao-tao-ai, xem qua GitHub Pages.
 
 **Triển khai (đã chốt bản gọn 09/12/2026):** [trien-khai/nghien-cuu-platform-va-trien-khai.md](trien-khai/nghien-cuu-platform-va-trien-khai.md)
 - Mỗi buổi gồm 3 thứ: tài liệu buổi học; tổng kết + key takeaway (1 trang); 2 bài tập trên việc thật.
@@ -61,10 +62,23 @@ _Tạo: 09/12/2026 · Cập nhật lần cuối: 09/12/2026_
 - Tổng kết và bài tập cho 10 phần: [trien-khai/tong-ket-bai-tap/](trien-khai/tong-ket-bai-tap/) (chưa duyệt; soạn theo nội dung v1).
 - Tài khoản Claude: **giữ cách đang dùng (mỗi phòng một tài khoản dùng chung)**. Rủi ro đã ghi: điều khoản của Anthropic không cho chia sẻ tài khoản, có thể bị khoá; gói Team 25 USD/người/tháng (trả tháng) hoặc 20 USD (trả năm).
 
-**Bước tiếp theo (cập nhật 09/12/2026):**
+**Bổ sung từ nhatanh.ai (10/12/2026, đã duyệt):** đọc 13 bài hướng dẫn trên nhatanh.ai (Nhật Anh AI), đưa các ý phù hợp vào cả 10 file, viết lại theo bối cảnh LtL:
+- M1 xét từng đầu việc theo 3 điểm.
+- M2 lỗi cộng dồn, quy tắc phân quyền đọc/ghi/tiền, lệnh giấu (prompt injection).
+- M3 chọn mô hình và mức suy nghĩ theo việc, dùng Claude không hết lượt (cả phòng chung hạn mức), mẹo bảng tính, sửa có mục tiêu.
+- M4 nhắc lần hai thì ghi thành quy tắc, câu chống bịa, để AI phỏng vấn trước, nói thay gõ (Windows + H), lời nhắn bàn giao 4 phần, thang tự kiểm 4 nấc.
+- M4-2 nhờ Claude đọc trước khi cài; phân biệt skill, kết nối, công cụ.
+- M5 bắt đầu từ vấn đề, báo lỗi theo khuôn "mong đợi, thực tế", không dán key, chạy thử nhiều lần.
+- E2 trích chat Zalo, nhập hoá đơn kèm danh sách "không rõ".
+- E3 video dựng bằng code, kiểm video trên điện thoại.
+- E5 bộ đề chuẩn của phòng.
+- E7 chạy lại bộ đề khi có mô hình mới.
+- Bỏ qua phần cần kỹ thuật hoặc dành cho YouTuber; không đưa giá, số liệu chưa kiểm chứng vào bài.
+
+**Bước tiếp theo (cập nhật 10/12/2026):**
 1. ~~Người dùng duyệt nội dung 10 file training~~ (xong).
 2. ~~Kiểm chứng thông tin công cụ (M3) và các điểm chưa chắc chắn~~ (xong trong đợt duyệt).
-3. Cập nhật tổng kết và bài tập (`trien-khai/tong-ket-bai-tap/`) theo nội dung v2 đã duyệt, rồi người dùng duyệt.
+3. ~~Cập nhật tổng kết, bài tập và 10 trang học cuộn theo nội dung v3~~ (xong 10/12/2026).
 4. Chuẩn bị môi trường Claude: quyết định giữ tài khoản dùng chung theo phòng hay chuyển gói Team; bật tạo và chỉnh sửa file; đưa skill nội bộ lên dùng chung.
 5. Rà soát thư viện skill nội bộ LtL (ví dụ skill dự toán đang xuất JSON cho "Platform Gen" chưa tồn tại); làm skill bộ nhận diện LtL từ thư mục `Bộ nhận diện`.
 6. Dựng bộ source chuẩn tối thiểu trên Drive (`00_TaiLieuChuan`): hồ sơ năng lực, bảng giá hiện hành, mẫu biểu, bộ nhận diện.
@@ -133,3 +147,7 @@ _Tạo: 09/12/2026 · Cập nhật lần cuối: 09/12/2026_
 | 09/12/2026 | Chốt visual: hướng B · Gradient LtL, slide HTML tương tác 16:9 (`visual/visual-guide.md`, `visual/deck/`). |
 | 09/12/2026 | Chốt cách triển khai bản gọn (`trien-khai/nghien-cuu-platform-va-trien-khai.md`): mỗi buổi gồm tài liệu, tổng kết + key takeaway, 2 bài tập; Drive + Zalo; giữ tài khoản Claude dùng chung theo phòng (đã ghi rủi ro điều khoản). Soạn tổng kết và bài tập cho 10 phần (`trien-khai/tong-ket-bai-tap/`), chưa duyệt. |
 | 09/12/2026 | Cập nhật mục 5, 6, 7 theo kết quả 3 phiên song song: nhãn phiên bản, visual, triển khai, bước tiếp theo. |
+| 10/12/2026 | Phiên Visual: thêm trang học cuộn M4-2, E2, E3, E5, E7; sửa chồng chữ và ngắt dòng ở M1–M5; push commit `9c8f001` lên GitHub Pages. |
+| 10/12/2026 | Đọc nhatanh.ai (13 bài), bổ sung các ý phù hợp vào cả 10 file nội dung (v3, chờ duyệt) và 6 thuật ngữ vào khung (v6). Trang học cuộn và tổng kết, bài tập chưa cập nhật theo v3. |
+| 10/12/2026 | Người dùng duyệt bổ sung v3 (10 file nội dung) và khung v6; đổi nhãn thành đã duyệt. Giao phiên Visual cập nhật trang học cuộn, phiên Platform cập nhật tổng kết và bài tập theo v3. |
+| 10/12/2026 | Phiên Platform cập nhật tổng kết và bài tập 10 phần theo v3 (`trien-khai/tong-ket-bai-tap/` lên v2). Phiên Visual đưa ý mới v3 lên 10 trang học, thêm dòng ghi nguồn nhatanh.ai; đo bố cục 0 lỗi trên 11 trang ở 7 bề rộng; commit `d1eb005` (chưa push). |

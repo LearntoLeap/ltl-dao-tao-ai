@@ -1,6 +1,6 @@
 # E3. AI tạo nội dung đa phương tiện
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026 · Phần mở rộng, phù hợp nhất với Marketing và Chuyên môn_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai · Phần mở rộng, phù hợp nhất với Marketing và Chuyên môn_
 
 **Sau phần này, người học:**
 - Nắm các khái niệm chính về AI tạo hình ảnh, video, âm thanh, slide.
@@ -41,6 +41,11 @@ Những việc trước đây cần nhiếp ảnh gia, người dựng phim, ng�
 | **Lip-sync** | Khớp khẩu hình miệng với lời thoại | Lồng tiếng video sang ngôn ngữ khác mà miệng vẫn khớp |
 | **Phụ đề tự động** | Nhận giọng nói và tạo phụ đề | Phụ đề cho video tập huấn |
 | **Dựng video có AI hỗ trợ** | Tự cắt đoạn thừa, chọn cảnh hay, thêm hiệu ứng | Cắt video sự kiện dài thành các clip ngắn |
+| **Video dựng bằng code** | AI không "vẽ" từng khung hình mà viết ra video gồm chữ, hình, sơ đồ chuyển động, rồi xuất thành file video | Video hướng dẫn sử dụng thiết bị, video trả lời câu hỏi hay gặp gửi khách qua Zalo |
+
+**Hai cách làm video bằng AI khác nhau thế nào:**
+- **Tạo từ mô tả (text-to-video):** ra được cảnh như quay thật, nhưng sai một chi tiết thường phải tạo lại cả đoạn, và hay sai chữ, nhất là tiếng Việt có dấu.
+- **Dựng bằng code:** không ra cảnh người thật, nhưng sửa được đúng chỗ cần sửa, chữ tiếng Việt luôn đúng, đúng màu và logo. Hợp với video giải thích, hướng dẫn, có nhiều chữ và sơ đồ.
 
 ---
 
@@ -120,6 +125,8 @@ Nội dung do AI tạo rất dễ "trông giống AI" và lệch khỏi nhận d
 - **Chỉnh sửa:** sửa lỗi, đưa về đúng bộ nhận diện.
 - **Duyệt:** người có thẩm quyền kiểm tra trước khi đăng.
 
+**Với video:** duyệt **kịch bản và bảng phân cảnh** trước khi dựng, vì sửa trên giấy rẻ hơn nhiều so với sửa video đã dựng. Chưa chắc phong cách thì cho làm thử vài giây trước. Xem bản nháp **trên điện thoại** và kiểm 4 điểm: chữ đủ to; không bị nút của ứng dụng che; không bị cắt mép; mỗi cảnh đủ lâu để đọc hết chữ.
+
 ---
 
 ## 9. Giới hạn và lưu ý
@@ -143,3 +150,7 @@ Nội dung do AI tạo rất dễ "trông giống AI" và lệch khỏi nhận d
 3. Giữ **nhất quán thương hiệu** bằng brand kit, ảnh tham chiếu, mô tả phong cách cố định.
 4. **Sản phẩm thật dùng ảnh thật.** Ảnh AI chỉ để minh hoạ, và ghi rõ khi có thể gây hiểu lầm.
 5. Tôn trọng **bản quyền** và **hình ảnh, giọng nói của người thật**, đặc biệt là học sinh.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

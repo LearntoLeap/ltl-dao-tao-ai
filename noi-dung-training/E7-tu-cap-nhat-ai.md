@@ -1,6 +1,6 @@
 # E7. Tự cập nhật AI
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026 · Phần mở rộng, dành cho tất cả_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai · Phần mở rộng, dành cho tất cả_
 
 **Sau phần này, người học:**
 - Hiểu vì sao kiến thức về AI cần được cập nhật liên tục.
@@ -62,6 +62,8 @@ Không cần biết mọi công cụ mới. Với mỗi tin mới, tự hỏi: *
 - Dùng **dữ liệu không nhạy cảm**.
 - Với công cụ mới bên ngoài: kiểm tra chính sách dữ liệu trước khi đưa bất kỳ tài liệu công ty nào vào.
 - So sánh với cách đang làm: có thật sự tốt hơn không?
+- Với mô hình mới: đừng chỉ tin bảng xếp hạng hay lời quảng cáo. Chạy lại **bộ đề chuẩn của phòng** (E5, mục 4.3) và so với kết quả cũ.
+- Mỗi lần chỉ áp dụng **một** mẹo hoặc công cụ mới, dùng vài tuần cho thành thói quen rồi mới thêm cái khác.
 
 **3. Ghi lại và chia sẻ.**
 Cái gì hiệu quả thì ghi lại: prompt mẫu, cách làm, kết quả. Đưa vào **kho chia sẻ chung** để cả công ty dùng.
@@ -116,3 +118,7 @@ Cái gì hiệu quả thì ghi lại: prompt mẫu, cách làm, kết quả. Đ�
 3. Ưu tiên **nguồn chính thức**; cảnh giác với tin giật gân, không dẫn nguồn.
 4. Phương pháp: **lọc → thử có kiểm soát → ghi lại và chia sẻ → rà soát định kỳ**.
 5. **AI champion** ở mỗi phòng giúp việc học AI lan toả và bền vững.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

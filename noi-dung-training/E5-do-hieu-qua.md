@@ -1,6 +1,6 @@
 # E5. Đo hiệu quả dùng AI
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026 · Phần mở rộng, phù hợp nhất với trưởng phòng; mọi người cùng ghi số liệu_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai · Phần mở rộng, phù hợp nhất với trưởng phòng; mọi người cùng ghi số liệu_
 
 **Sau phần này, người học:**
 - Hiểu vì sao phải đo, và các khái niệm baseline, metric, KPI, ROI.
@@ -75,6 +75,16 @@ Cách đo đơn giản nhất là ghi **nhật ký công việc** trên một b�
 
 Ghi nhật ký trong 1–2 tuần là đủ để có số liệu đáng tin cho một việc.
 
+### 4.3. Bộ đề chuẩn của phòng
+
+Nhật ký đo **thời gian**; còn **chất lượng** thì đo bằng **bộ đề chuẩn**: một số việc tiêu biểu của phòng, mỗi việc kèm dữ liệu mẫu (không nhạy cảm) và **kết quả mong muốn** đã được trưởng phòng duyệt. Ví dụ phòng Dự án: 3 hồ sơ mời thầu cũ cùng bản tóm tắt chuẩn; phòng Kế toán: 10 hoá đơn cùng bảng nhập đúng.
+
+- Chạy bộ đề khi bắt đầu dùng AI cho việc đó, và **chạy lại mỗi khi có mô hình, skill hoặc cách làm mới**.
+- Chấm mỗi việc theo 3 mức: **đúng**, **đúng một phần**, **chưa làm được**.
+- Việc nào lên mức "đúng" ổn định qua nhiều lần chạy thì có thể giao cho AI nhiều hơn, giảm bớt mức kiểm tra.
+
+Vì AI có thể cho kết quả khác nhau mỗi lần (M1, mục 3.6), mỗi việc trong bộ đề nên chạy vài lần chứ không chỉ một lần.
+
 ---
 
 ## 5. Quy đổi ra giá trị
@@ -136,3 +146,7 @@ Ghi nhật ký trong 1–2 tuần là đủ để có số liệu đáng tin cho
 3. Bốn nhóm chỉ số: **thời gian, chất lượng, khối lượng, mức độ áp dụng**. Mỗi việc chọn 1–2 chỉ số.
 4. **Luôn tính cả thời gian kiểm tra và sửa** kết quả của AI.
 5. Viết KPI theo **SMART**, kết hợp chỉ số hoạt động và chỉ số kết quả. Đây là nền cho kế hoạch và KPI của các phòng ở Giai đoạn 2.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

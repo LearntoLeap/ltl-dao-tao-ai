@@ -1,6 +1,6 @@
 # M1. Bản chất của việc sử dụng AI vào công việc
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai_
 
 **Sau module này, người học hiểu được:**
 - AI tạo sinh là gì và "làm việc" như thế nào.
@@ -214,6 +214,15 @@ Phần lớn người mới dùng AI dừng ở **cấp độ 1**. Giá trị l�
 
 **Trách nhiệm:** người dùng chịu trách nhiệm hoàn toàn về kết quả gửi đi dưới tên mình hoặc tên công ty. "Do AI viết" không phải là lý do khi có sai sót.
 
+**Xét từng đầu việc, không xét cả nghề.** Một vị trí công việc gồm nhiều đầu việc nhỏ. Với mỗi đầu việc, đánh dấu ba điểm:
+1. Làm **hoàn toàn trên máy tính**.
+2. **Lặp lại** hằng ngày hoặc hằng tuần.
+3. **Dễ kiểm** đúng hay sai.
+
+Đủ ba điểm thì sớm muộn việc đó nên giao cho AI làm phần lớn, mình chuyển sang kiểm duyệt. Thiếu điểm nào thì AI chỉ hỗ trợ một phần. Ví dụ: tổng hợp chấm công hằng tháng đủ cả ba điểm; gặp hiệu trưởng để tư vấn thì không đạt điểm nào.
+
+Khi phần việc lặp lại được giao cho AI, người được trọng dụng là người **hiểu quy trình**, **biết kiểm tra kết quả của AI** và **hướng dẫn được đồng nghiệp**.
+
 ---
 
 ## 8. Những hiểu lầm thường gặp
@@ -237,3 +246,7 @@ Phần lớn người mới dùng AI dừng ở **cấp độ 1**. Giá trị l�
 4. Bản chất của việc dùng AI là **giao việc**: AI thực hiện, mình giao việc, kiểm duyệt và chịu trách nhiệm.
 5. AI **khuếch đại** chuyên môn chứ không thay thế chuyên môn.
 6. Giá trị lớn nhất của AI nằm ở cấp độ **cộng tác** và **uỷ thác**, không phải hỏi đáp.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

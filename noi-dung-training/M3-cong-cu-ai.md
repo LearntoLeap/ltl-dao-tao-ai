@@ -1,6 +1,6 @@
 # M3. Các công cụ AI và tính chất của từng công cụ
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai_
 
 > **Lưu ý cho người đứng lớp:** thông tin công cụ trong module này đã đối chiếu với trang chính thức và báo chí đến 09/12/2026. Công cụ AI thay đổi tính năng, giá và tên gói theo tháng: cần kiểm tra lại trên trang chính thức của từng hãng trước khi dạy.
 
@@ -167,6 +167,16 @@ Chính sách khác nhau giữa các hãng và thay đổi theo thời gian: cầ
 
 Claude có trên web, ứng dụng máy tính và ứng dụng điện thoại; một số tính năng chỉ có trên một số nền tảng hoặc một số gói.
 
+**Chọn dạng sản phẩm theo việc:** nội dung chủ yếu là chữ → tài liệu; con số phải đúng → bảng tính; cần trình bày → slide; cần xem, bấm, dùng thử → trang web hoặc công cụ nhỏ.
+
+**Mẹo khi nhờ Claude làm bảng tính** (ví dụ bảng dự toán):
+- Các giả định (đơn giá, tỉ lệ, số lượng) nhập một lần ở một trang riêng; các ô khác tham chiếu tới đó.
+- Tô hai màu khác nhau cho ô lấy từ nguồn và ô ước tính.
+- Đặt quy tắc tự tô đỏ khi vượt ngân sách.
+- Yêu cầu dùng công thức chứ không điền số cứng, để kiểm được bằng cách bấm vào ô.
+
+**Sửa có mục tiêu:** chỉ rõ chỗ cần sửa (bôi đen đoạn văn, nêu số mục, số slide) và dặn giữ nguyên phần còn lại. Với slide và tài liệu dài, duyệt dàn ý trước khi để Claude làm chi tiết.
+
 ### 5.2. Các mô hình của Claude
 
 Claude có các dòng mô hình với kích cỡ khác nhau:
@@ -177,7 +187,41 @@ Claude có các dòng mô hình với kích cỡ khác nhau:
 
 Số phiên bản (ví dụ Opus 5.5) thay đổi theo từng đợt phát hành; tên dòng mô hình thì ổn định hơn.
 
-### 5.3. Khi nào dùng công cụ khác ngoài Claude
+### 5.3. Chọn mô hình và mức suy nghĩ theo việc
+
+**So chi phí để xong cả việc, không so giá từng lượt.** Mô hình nhỏ rẻ hơn, nhưng nếu làm sai phải làm lại nhiều lần thì tổng chi phí lại cao hơn.
+
+| Việc | Nên dùng |
+|---|---|
+| Đơn giản, có khuôn rõ: trích thông tin, phân loại, chuẩn hoá định dạng | Mô hình nhỏ, nhanh |
+| Phần lớn việc hằng ngày: soạn thảo, tóm tắt, phân tích thông thường | Mô hình cân bằng |
+| Lập kế hoạch, việc cần phán đoán, việc khó nhất | Mô hình mạnh nhất |
+
+Một cách kết hợp hay dùng: **mô hình mạnh lập kế hoạch, mô hình vừa làm theo kế hoạch.** Giao mọi việc cho mô hình mạnh nhất cũng giống như nhờ giám đốc đi photo tài liệu: làm được, nhưng lãng phí.
+
+**Mức suy nghĩ (effort).** Một số giao diện cho chọn AI suy nghĩ ít hay nhiều trước khi trả lời. Chọn theo câu hỏi:
+- Việc đơn giản? → mức thấp.
+- Sai mà không ai phát hiện thì mất tiền hoặc mất khách? → mức cao.
+- Việc dài, muốn giao rồi đi làm việc khác? → mức cao nhất.
+- Không thuộc các trường hợp trên → mức trung bình.
+
+**Tự đánh giá mô hình mới:** đừng chỉ tin bảng xếp hạng. Giao cùng một việc thật, cùng tài liệu, cho hai mô hình, rồi so kết quả theo danh sách tiêu chí viết sẵn từ trước.
+
+### 5.4. Dùng Claude không hết lượt
+
+Gói trả phí có **giới hạn lượt dùng**: một giới hạn theo khung vài giờ và một giới hạn theo tuần, tính chung cho mọi nơi dùng tài khoản đó. Ở LtL, mỗi phòng dùng chung một tài khoản nên **cả phòng dùng chung hạn mức**.
+
+**Vì sao hết lượt nhanh:** mỗi lần gửi tin nhắn, AI đọc lại **toàn bộ** hội thoại và tài liệu đã đính kèm. Tin nhắn thứ 50 phải "gánh" cả 49 tin nhắn trước đó.
+
+| Chỗ tốn lượt vô ích | Cách làm |
+|---|---|
+| Một hội thoại ôm nhiều việc, kéo dài | Mỗi việc một hội thoại; hội thoại dài thì bàn giao sang hội thoại mới (xem M4, mục 4.3.7) |
+| Tài liệu dài bị đọc lại ở mọi tin nhắn | Mở một hội thoại riêng để trích đúng phần cần (ví dụ chỉ phần yêu cầu kỹ thuật của hồ sơ mời thầu), rồi chỉ đưa phần đó vào hội thoại chính |
+| Dùng mô hình mạnh nhất cho việc nhỏ | Chọn mô hình theo việc (mục 5.3) |
+| Để mức suy nghĩ cao cho việc đơn giản | Chọn mức suy nghĩ theo việc |
+| Giao việc mơ hồ, phải sửa qua lại nhiều lần | Giao việc đủ 6 thành phần ngay từ đầu (M4) |
+
+### 5.5. Khi nào dùng công cụ khác ngoài Claude
 
 - **Tạo ảnh, video, giọng nói:** dùng công cụ chuyên dụng (mục 3.5 – 3.7).
 - **Thiết kế ấn phẩm theo bộ nhận diện:** Canva.
@@ -205,3 +249,8 @@ Số phiên bản (ví dụ Opus 5.5) thay đổi theo từng đợt phát hành
 3. **Claude là công cụ chính của LtL**; dùng công cụ khác khi Claude không có năng lực tương ứng (ảnh, video, giọng nói, thiết kế).
 4. **Dùng tài khoản công ty cho công việc** để bảo vệ dữ liệu và giữ tài sản cho công ty.
 5. Công cụ thay đổi liên tục: **hiểu tiêu chí quan trọng hơn nhớ tên**.
+6. **Chọn mô hình và mức suy nghĩ theo việc**; mỗi việc một hội thoại để không hết lượt, nhất là khi cả phòng dùng chung một tài khoản.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

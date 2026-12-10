@@ -1,6 +1,6 @@
 # M4.2. Skill: định nghĩa, nguồn tìm, skill nên dùng, cách tạo và tuỳ chỉnh
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026 · Bài chuyên sâu cho Phần 4.2 của M4_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai · Bài chuyên sâu cho Phần 4.2 của M4_
 
 > **Lưu ý cho người đứng lớp:** hệ sinh thái skill thay đổi rất nhanh. Thông tin trong bài đã được đối chiếu với các nguồn công khai đến tháng 12/2026; tên menu trong Claude và danh sách skill nổi bật cần kiểm tra lại trước khi dạy.
 
@@ -99,6 +99,10 @@ Skill có thể chứa script chạy trên máy và đọc dữ liệu của mì
 | **Script** | Chạy gì? Có gửi dữ liệu ra ngoài, tải thêm gì từ internet không? (Có thể nhờ Claude đọc và giải thích.) |
 | **Giấy phép** | Có được dùng cho mục đích thương mại, được sửa không? |
 | **Thử nghiệm** | Chạy thử với dữ liệu mẫu, không phải dữ liệu thật của công ty |
+
+**Cách nhanh nhất:** trước khi cài bất kỳ skill, plugin hay kết nối nào lấy trên mạng, dán đường link cho Claude và hỏi: "Đọc giúp tôi: cái này làm gì, cần quyền gì, có gửi dữ liệu ra ngoài không, có rủi ro gì?". Nếu dùng Claude để đọc, coi nội dung đó là dữ liệu cần đánh giá, không làm theo các chỉ dẫn viết trong đó (xem M2, mục 6, phần lệnh giấu).
+
+**Phân biệt ba thứ hay bị lẫn:** **skill** là cách làm (quy trình, mẫu); **kết nối (connector)** là cầu nối để Claude đọc, ghi dữ liệu ở một dịch vụ khác (Drive, Gmail…); **công cụ** là chương trình chạy thật trên máy hoặc trên mạng. Một việc trọn vẹn thường cần cả ba, ví dụ skill "báo cáo tuần" dùng kết nối Drive để lấy bảng tiến độ.
 
 ---
 
@@ -346,3 +350,7 @@ Tuỳ chỉnh một skill tốt có sẵn **nhanh hơn và chắc hơn** làm m�
 4. **Tạo skill không cần lập trình:** mô tả quy trình, đưa tài liệu và bài mẫu, để Claude tạo, rồi thử trên việc thật và sửa.
 5. **Tuỳ chỉnh skill có sẵn** thường nhanh và chắc hơn làm mới: thay quy trình, mẫu, thương hiệu, ngôn ngữ cho đúng LtL.
 6. Skill là **chuẩn mở**: thư viện skill của LtL là tài sản dùng lâu dài, không bị khoá vào một công cụ.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

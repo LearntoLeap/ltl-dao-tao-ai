@@ -1,6 +1,6 @@
 # M5. Vibe coding
 
-_Nội dung training · v2 · đã duyệt · 09/12/2026_
+_Nội dung training · v3 · đã duyệt · 10/12/2026 · bổ sung từ nhatanh.ai_
 
 **Sau module này, người học:**
 - Hiểu vibe coding là gì, khác gì với lập trình truyền thống.
@@ -58,7 +58,9 @@ Mô tả → AI dựng → Chạy thử → Phản hồi → Lặp lại → Đ�
 
 ## 4. Mô tả yêu cầu thế nào cho tốt
 
-Kỹ năng quan trọng nhất trong vibe coding là **mô tả yêu cầu**. Một mô tả tốt trả lời được:
+Kỹ năng quan trọng nhất trong vibe coding là **mô tả yêu cầu**. Trước khi mô tả công cụ, hãy bắt đầu từ **vấn đề**, với 3 câu hỏi: ai đang gặp vấn đề; gặp vào lúc nào và hiện đang xoay xở ra sao; nếu không giải quyết thì mất gì. Trả lời được 3 câu này thì mới biết có nên làm công cụ hay không.
+
+Một mô tả tốt trả lời được:
 
 | Câu hỏi | Ví dụ |
 |---|---|
@@ -74,8 +76,9 @@ Kỹ năng quan trọng nhất trong vibe coding là **mô tả yêu cầu**. M�
 **Mẹo:**
 - **Bắt đầu nhỏ:** làm phiên bản đơn giản nhất chạy được trước, rồi thêm dần tính năng.
 - **Mỗi lần phản hồi một vài điểm**, không dồn hai mươi yêu cầu vào một lần.
-- **Mô tả hiện tượng khi gặp lỗi:** "Bấm nút Tính thì không có gì xảy ra", "Nhập 40 học sinh mà ra 0 bộ thiết bị". Có thể chụp màn hình gửi cho AI.
-- **Nhờ AI hỏi lại:** "Trước khi làm, hãy hỏi tôi những điều chưa rõ."
+- **Mô tả hiện tượng khi gặp lỗi** theo khuôn "mong đợi gì, thực tế ra sao": "Bấm nút Tính, mong đợi hiện tổng tiền, thực tế không có gì xảy ra", "Nhập 40 học sinh, mong đợi 8 bộ, thực tế ra 0 bộ". Chụp màn hình và khoanh đỏ đúng chỗ lỗi.
+- **Để AI phỏng vấn trước, chưa làm ngay:** "Trước khi làm, hãy hỏi tôi từng câu những điều chưa rõ, rồi trình bày kế hoạch để tôi duyệt." Sửa lúc còn là kế hoạch rẻ nhất; sửa khi đã làm xong đắt hơn nhiều.
+- **Không bao giờ dán mật khẩu, mã truy cập (key) của dịch vụ vào khung chat.**
 
 ---
 
@@ -87,6 +90,7 @@ Không đọc code thì phải **kiểm tra bằng cách dùng thử thật kỹ
 2. **Đối chiếu với cách làm tay:** tính tay vài trường hợp rồi so với kết quả của công cụ, nhất là với các phép tính tiền.
 3. **Trường hợp đặc biệt:** nhập 0, để trống, nhập số rất lớn, nhập chữ vào ô số. Công cụ có báo lỗi hợp lý không, hay ra kết quả vô lý?
 4. **Người khác dùng thử:** nhờ đồng nghiệp dùng mà không hướng dẫn, xem có chỗ nào khó hiểu không.
+5. **Nếu bên trong công cụ có dùng AI** (ví dụ công cụ tự trích thông tin từ email): AI có thể cho kết quả khác nhau mỗi lần, nên mỗi trường hợp thử phải chạy **nhiều lần** (ví dụ 10 lần), không chỉ một lần. Công cụ chỉ đọc dữ liệu thì có thể tự chạy; công cụ ghi, sửa dữ liệu thì nên có nút để người xác nhận trước khi ghi.
 
 ---
 
@@ -182,3 +186,7 @@ Không cần biết lập trình, nhưng biết các khái niệm sau giúp mô 
 3. Quy trình: **mô tả → AI dựng → chạy thử → phản hồi → lặp lại → đưa vào dùng**. Bắt đầu nhỏ, thêm dần.
 4. Với LtL, vibe coding giúp **người hiểu nghiệp vụ tự làm công cụ cho nghiệp vụ của mình**, không phụ thuộc đội lập trình.
 5. Phù hợp với **công cụ nhỏ, nội bộ, bản thử**. Dữ liệu nhạy cảm và hệ thống quan trọng cần người chuyên môn kiểm tra.
+
+---
+
+_Tham khảo bổ sung (10/12/2026): các bài hướng dẫn trên [nhatanh.ai](https://nhatanh.ai/) (Nhật Anh AI). Ý tưởng đã được viết lại và điều chỉnh cho bối cảnh LtL._

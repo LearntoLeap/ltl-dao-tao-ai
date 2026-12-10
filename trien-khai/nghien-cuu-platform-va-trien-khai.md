@@ -8,7 +8,7 @@ _v2 · 09/12/2026 · Rút gọn theo góp ý: chỉ cần các buổi training, 
 |---|---|---|
 | Tài liệu buổi học | Tài liệu bạn dùng để dạy | Trước hoặc trong buổi |
 | Tổng kết + key takeaway | 1 trang: buổi học nói gì, các ý cần nhớ | Ngay sau buổi |
-| Bài tập | 2 bài trên việc thật, nộp trước buổi sau | Ngay sau buổi |
+| Bài tập | 2–3 bài trên việc thật, nộp trước buổi sau | Ngay sau buổi |
 
 Đã soạn sẵn tổng kết, key takeaway và bài tập cho từng phần, ở thư mục [tong-ket-bai-tap/](tong-ket-bai-tap/). Quy ước nộp bài nằm trong `00-huong-dan-chung.md`.
 
