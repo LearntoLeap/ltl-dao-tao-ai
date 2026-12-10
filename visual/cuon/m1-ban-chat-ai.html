@@ -127,7 +127,7 @@ button.tich:hover { background: var(--tia-nhat); }
   <div class="khung hai">
     <div>
       <p class="chuong"><b>M1</b> Đào tạo AI cơ bản</p>
-      <h1 class="khong-lo"><span aria-hidden="true">Giao&nbsp;việc<br>Ch<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span> AI</span><span class="an-di">Giao&nbsp;việc cho AI</span></h1>
+      <h1 class="khong-lo"><span aria-hidden="true">Giao&nbsp;việc<br>Cho&nbsp;AI&nbsp;<span class="chen"><span class="ms" data-ms="lip" data-dang="dau"></span></span></span><span class="an-di">Giao&nbsp;việc cho AI</span></h1>
       <p class="tom">Gặp Líp, trợ&nbsp;lý AI cực kỳ giỏi nhưng chưa biết gì về LtL. Hiểu Líp làm&nbsp;việc thế nào là biết cách giao&nbsp;việc cho ra kết&nbsp;quả.</p>
       <a class="nut" href="#vi-sao">Bắt đầu <span aria-hidden="true">↓</span></a>
     </div>
@@ -250,6 +250,11 @@ button.tich:hover { background: var(--tia-nhat); }
           <div class="goi-y"><span class="chon">mới</span><span>nay</span><span>học</span></div>
         </div>
         <p class="dan">Như bàn phím gợi ý chữ, nhưng Líp đã đọc lượng văn&nbsp;bản khổng lồ. Líp trả lời bằng cách đoán từng chút một.</p>
+        <figure class="hinh-dong" data-dong data-buoc="12" data-nhip="380" data-nghi="6" style="--b:12" role="img" aria-label="Minh hoạ: câu Viết thư mời phụ huynh dự lễ khai giảng được Líp chia thành 12 mảnh nhỏ gọi là token, có mảnh là cả từ, có mảnh chỉ là một phần của từ hay dấu câu.">
+          <p class="token-hang" aria-hidden="true"><span style="--n:1">Viết</span><span style="--n:2">thư</span><span style="--n:3">mời</span><span style="--n:4">phụ</span><span style="--n:5">hu</span><span style="--n:6">ynh</span><span style="--n:7">dự</span><span style="--n:8">lễ</span><span style="--n:9">khai</span><span style="--n:10">gi</span><span style="--n:11">ảng</span><span style="--n:12">.</span></p>
+          <div class="token-dem" aria-hidden="true"><span class="ms" data-ms="lip" data-dang="dau"></span><b>Token: <span data-dem>12</span></b></div>
+          <figcaption>Token là mảnh chữ: một từ, một phần của từ, hay dấu câu. Độ dài và chi phí AI đều tính theo token. (Minh hoạ; cách chia thật tuỳ mô&nbsp;hình.)</figcaption>
+        </figure>
         <div class="dong-nhan">
           <span class="dan-nhan chanh"><b>Huấn luyện trước:</b> đọc và đoán chữ</span>
           <span class="dan-nhan xanh"><b>Tinh chỉnh:</b> học làm trợ&nbsp;lý</span>
@@ -266,7 +271,15 @@ button.tich:hover { background: var(--tia-nhat); }
           <span class="dau-moc">Nghe rất thật · có thể bịa</span>
           <p style="margin:0">Líp không tra cứu, Líp đoán câu nghe hợp lý nhất. Sai vẫn nói rất tự tin. Đó là <b>ảo giác</b>.</p>
         </div>
-        <div class="dong-nhan"><span class="dan-nhan">Đưa nguồn</span><span class="dan-nhan">Bắt dẫn nguồn</span><span class="dan-nhan">Tự kiểm chứng</span></div>
+        <div class="hoi-nhanh" data-hoi>
+          <p class="hoi-cau">Líp đưa số hiệu thông tư nghe rất thật. Bạn làm gì?</p>
+          <div class="hoi-chon">
+            <button type="button" data-giai="Giọng chắc chắn không phải bằng chứng. Ảo giác nghe y như câu đúng.">Dùng luôn, Líp nói rất chắc</button>
+            <button type="button" data-giai="Hỏi lại, Líp vẫn có thể khẳng định, hoặc đổi sang một số khác cũng bịa. Cần nguồn để đối&nbsp;chiếu.">Hỏi lại “có chắc không?”</button>
+            <button type="button" data-dung data-giai="Đưa nguồn, bắt dẫn nguồn, rồi tự kiểm chứng điều khoản trước khi dùng.">Đưa văn&nbsp;bản gốc, bắt Líp dẫn&nbsp;nguồn</button>
+          </div>
+          <p class="phan-hoi"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -284,16 +297,21 @@ button.tich:hover { background: var(--tia-nhat); }
         <div class="ve" aria-hidden="true">
           <div class="ms" data-ms="lip" data-mood="lo" style="--co:120px"></div>
           <div class="ban-nho"></div>
-          <div class="dong-nhan"><span class="giay-to mo">Logo.png</span><span class="giay-to mo">Lịch sự&nbsp;kiện</span><span class="giay-to mo">Poster cũ</span></div>
+          <div class="dong-nhan"><span class="giay-to mo">Logo.png</span><span class="giay-to mo">Lịch sự&nbsp;kiện</span><span class="giay-to mo">Poster&nbsp;cũ</span></div>
         </div>
         <p><b>Chưa đặt lên bàn</b>Tài&nbsp;liệu trong máy bạn, trong đầu bạn: Líp không thấy, phải đoán.</p>
       </div>
       <div class="tranh" data-hien>
-        <div class="ve" aria-hidden="true">
+        <div class="ve" aria-hidden="true" data-dong data-buoc="4" data-tinh="3" data-nhip="900" data-nghi="4" style="--b:3">
           <div class="ms" data-ms="lip" data-mood="vui" style="--co:120px"></div>
-          <div class="ban-nho"><span class="giay-to" style="--r:-4deg">Logo.png</span><span class="giay-to" style="--r:3deg">Lịch sự&nbsp;kiện</span><span class="giay-to" style="--r:-2deg">Poster cũ</span></div>
+          <div class="ban-dong"><ol>
+            <li style="--n:1"><span class="giay-to" style="--r:-4deg">Logo.png</span></li>
+            <li style="--n:2"><span class="giay-to" style="--r:3deg">Lịch sự&nbsp;kiện</span></li>
+            <li style="--n:3"><span class="giay-to" style="--r:-2deg">Poster&nbsp;cũ</span></li>
+            <li style="--n:4"><span class="giay-to" style="--r:2deg">Bản sửa 2</span></li>
+          </ol><p class="quen">Logo.png bị đẩy khỏi bàn: Líp quên&nbsp;logo.</p></div>
         </div>
-        <p><b>Đặt lên bàn</b>Câu hỏi, tài&nbsp;liệu, lượt trao đổi trước: Líp dùng được. Bàn có giới hạn.</p>
+        <p><b>Đặt lên bàn</b>Câu hỏi, tài&nbsp;liệu, lượt trao đổi trước: Líp dùng được. Bàn đầy thì thứ cũ bị đẩy&nbsp;ra.</p>
       </div>
       <div class="tranh" data-hien>
         <div class="ve" aria-hidden="true">
@@ -510,7 +528,25 @@ button.tich:hover { background: var(--tia-nhat); }
       </ul>
     </div>
   </div>
-  <div class="khung"><p class="phat-bieu" style="margin-top:clamp(36px,5vw,64px)">“Do AI viết” không phải lý do.</p></div>
+  <div class="khung">
+    <div class="xep hoi-nhanh" data-xep style="margin-top:clamp(32px,4vw,56px)">
+      <p class="hoi-cau">Thử xếp: kéo từng việc vào ô, hoặc bấm việc rồi bấm ô.</p>
+      <div class="xep-kho">
+          <button type="button" data-vao="giao" data-giai="Soạn nháp là việc Líp làm tốt; bạn đọc lại rồi gửi.">Soạn nháp thư mời phụ huynh</button>
+          <button type="button" data-vao="giu" data-giai="Giá chốt là quyết định cuối: Líp tính nháp, người chốt.">Chốt giá gửi chủ đầu tư</button>
+          <button type="button" data-vao="giao" data-giai="Tóm tắt tài liệu dài là việc nên giao; bạn soát ý chính.">Tóm tắt biên bản họp 20&nbsp;trang</button>
+          <button type="button" data-vao="giu" data-giai="Dữ liệu nhạy cảm: chỉ dùng tài khoản công ty, đúng quy định.">Dán bảng lương vào AI cá&nbsp;nhân</button>
+          <button type="button" data-vao="giao" data-giai="Lên ý tưởng là việc nên giao; bạn chọn ý hay.">Lên 10 ý tên khoá học&nbsp;hè</button>
+          <button type="button" data-vao="giu" data-giai="Việc cần niềm tin: bạn gọi, Líp chỉ giúp soạn ý.">Gọi điện xin lỗi khách</button>
+      </div>
+      <div class="xep-thung">
+        <div class="o-thung" style="--c:#F3F8D0"><button type="button" data-thung="giao">Giao cho Líp</button><div class="trong-thung"></div></div>
+        <div class="o-thung" style="--c:var(--hong-nhat)"><button type="button" data-thung="giu">Đừng giao trọn</button><div class="trong-thung"></div></div>
+      </div>
+      <div class="xep-chan"><p class="phan-hoi"></p><button type="button" class="nut-phu" data-xep-lai>Làm lại</button></div>
+    </div>
+    <p class="phat-bieu" style="margin-top:clamp(36px,5vw,64px)">“Do AI viết” không phải lý do.</p>
+  </div>
 </section>
 
 <!-- HIỂU LẦM -->

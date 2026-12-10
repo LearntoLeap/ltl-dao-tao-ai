@@ -1,4 +1,4 @@
-// node bocuc.mjs <url> [width...]  → báo: chữ đè chữ (theo nét mực thật), mascot/nhãn đè chữ, chữ tràn khung,
+// node bo-cuc.mjs <url> [width...]  → báo: chữ đè chữ (theo nét mực thật), mascot/nhãn đè chữ, chữ tràn khung, chữ hoặc hình trong tiêu đề bị cắt (overflow, mép màn hình),
 // tiêu đề nhiều dòng (in từng dòng) và chữ mồ côi (1 tiếng đứng một mình ở dòng cuối).
 // Đo: trang như mở ra; rồi bấm lần lượt từng tab (role=tab) và đo trong nhóm tab đó; rồi hiện các phần [hidden] khác (ngoài nhóm tab).
 import { createRequire } from 'module';
@@ -18,17 +18,25 @@ function measure(vungTab) {
   const khoi = e => { if (khoiCache.has(e)) return khoiCache.get(e); let k = e; while (k.parentElement && getComputedStyle(k).display.startsWith('inline')) k = k.parentElement; khoiCache.set(e, k); return k; };
   const tu = [];
   const catCache = new Map();
-  const vungCat = e => {  // hình chữ nhật nhìn thấy được, sau khi cắt bởi các tổ tiên overflow != visible
+  const vungCat = e => {  // hình chữ nhật nhìn thấy được (màn hình theo chiều ngang, rồi các tổ tiên overflow != visible); cuon = có tổ tiên cuộn được
     if (catCache.has(e)) return catCache.get(e);
-    let r = { l: -1e9, t: -1e9, r: 1e9, b: 1e9 };
+    let r = { l: 0, t: -1e9, r: innerWidth, b: 1e9, cuon: false };
     for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) {
       const cs = getComputedStyle(x);
       if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
         const q = x.getBoundingClientRect();
-        r = { l: Math.max(r.l, q.left), t: Math.max(r.t, q.top), r: Math.min(r.r, q.right), b: Math.min(r.b, q.bottom) };
+        r = { l: Math.max(r.l, q.left), t: Math.max(r.t, q.top), r: Math.min(r.r, q.right), b: Math.min(r.b, q.bottom), cuon: r.cuon || /auto|scroll/.test(cs.overflowX + cs.overflowY) };
       }
     }
     catCache.set(e, r); return r;
+  };
+  const cat = [];  // chữ, hình bị cắt mất một phần: overflow hidden/clip hoặc ra ngoài màn hình (khung cuộn được thì bỏ qua)
+  const thuCat = (q, el, ten) => {
+    const c = vungCat(el);
+    if (c.cuon) return true;  // trong khung cuộn: phần ngoài là phần chưa cuộn tới
+    const ra = Math.max(c.l - q.left, q.right - c.r, c.t - q.top, q.bottom - c.b);
+    if (ra > 2) cat.push(`${ten} bị cắt ${Math.round(ra)}px`);
+    return ra <= 2;
   };
   const wk = document.createTreeWalker(goc, NodeFilter.SHOW_TEXT);
   let n;
@@ -45,13 +53,20 @@ function measure(vungTab) {
       const mm = cv.measureText(hoa ? m[0].toUpperCase() : m[0]);
       for (const q of r.getClientRects()) {
         if (q.width < 1) continue;
-        { const c = vungCat(par), cx = (q.left + q.right) / 2, cy = (q.top + q.bottom) / 2; if (cx < c.l || cx > c.r || cy < c.t || cy > c.b) continue; }
+        { const c = vungCat(par), cx = (q.left + q.right) / 2, cy = (q.top + q.bottom) / 2;
+          if (!c.cuon) thuCat({ left: q.left, right: q.right, top: q.top + q.height * .25, bottom: q.bottom - q.height * .25 }, par, `"${m[0]}" (${tenEl(khoi(par))})`);
+          if (cx < c.l || cx > c.r || cy < c.t || cy > c.b) continue; }
         const base = q.bottom - mm.fontBoundingBoxDescent;
         tu.push({ n, s: m.index, f, hoa, t: m[0], x0: q.left, x1: q.right, it: base - mm.actualBoundingBoxAscent, ib: base + mm.actualBoundingBoxDescent, base, k: khoi(par), ng: par.closest(NGAN), td: par.closest(TIEU) });
       }
     }
   }
-  const out = { de: [], vat: [], tran: [], dong: [], mo: [] };
+  // hình đặt trong tiêu đề (đầu Líp thay chữ, biểu tượng): không được bị cắt
+  for (const e of goc.querySelectorAll(`:is(${TIEU}) :is(.chen,.ms,svg,img)`)) {
+    if (!e.checkVisibility({ opacityProperty: true }) || e.closest('.an-di')) continue;
+    thuCat(e.getBoundingClientRect(), e, `hình ${tenEl(e)} trong ${tenEl(e.closest(TIEU))}`);
+  }
+  const out = { de: [], vat: [], tran: [], dong: [], mo: [], cat: [...new Set(cat)] };
   const kyTu = w => {
     if (w.c) return w.c;
     cv.font = w.f; w.c = []; let i = 0;
@@ -116,11 +131,11 @@ function measure(vungTab) {
 
 const b = await chromium.launch({ channel: 'chrome' });
 const inRa = (nhan, r, dong) => {
-  const viec = [['ĐÈ CHỮ', r.de], ['VẬT ĐÈ', r.vat], ['TRÀN', r.tran], ['MỒ CÔI', r.mo], ...(dong ? [['TIÊU ĐỀ NHIỀU DÒNG', r.dong]] : [])];
-  console.log(`== ${nhan}: đè ${r.de.length} · vật ${r.vat.length} · tràn ${r.tran.length} · mồ côi ${r.mo.length}`);
+  const viec = [['ĐÈ CHỮ', r.de], ['VẬT ĐÈ', r.vat], ['TRÀN', r.tran], ['CẮT', r.cat], ['MỒ CÔI', r.mo], ...(dong ? [['TIÊU ĐỀ NHIỀU DÒNG', r.dong]] : [])];
+  console.log(`== ${nhan}: đè ${r.de.length} · vật ${r.vat.length} · tràn ${r.tran.length} · cắt ${r.cat.length} · mồ côi ${r.mo.length}`);
   for (const [t, a] of viec) for (const x of [...new Set(a)].slice(0, 25)) console.log(`  [${t}] ${x}`);
 };
-const gop = rs => ({ de: rs.flatMap(r => r.de), vat: rs.flatMap(r => r.vat), tran: rs.flatMap(r => r.tran), mo: rs.flatMap(r => r.mo), dong: [] });
+const gop = rs => ({ de: rs.flatMap(r => r.de), vat: rs.flatMap(r => r.vat), tran: rs.flatMap(r => r.tran), cat: rs.flatMap(r => r.cat), mo: rs.flatMap(r => r.mo), dong: [] });
 for (const w of widths) {
   const p = await b.newPage({ viewport: { width: w, height: 900 } });
   for (let lan = 0; ; lan++) { try { await p.goto(url, { waitUntil: 'networkidle' }); break; } catch (e) { if (lan > 4) throw e; await p.waitForTimeout(1500); } }

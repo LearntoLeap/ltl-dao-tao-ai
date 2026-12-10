@@ -109,8 +109,34 @@ Vẽ bằng `ltl-cuon.js`, chỉ cần một thẻ rỗng:
 Hiện dần khi cuộn: thêm `data-hien` vào khối (tối đa ~6 khối mỗi phần).
 
 Lưu ý khi viết phần riêng của trang:
-- **Tên lớp đã dùng chung, không đặt trùng:** `hong vang tia xanh chanh cam la den trang vien toi dac nho mono chot`. Ví dụ đặt `.cam` cho một sơ đồ sẽ làm hỏng mọi nhãn dán màu cam.
+- **Tên lớp đã dùng chung, không đặt trùng:** `hong vang tia xanh chanh cam la den trang vien toi dac nho mono chot hoi mo dang-chon`. Ví dụ đặt `.cam` cho một sơ đồ sẽ làm hỏng mọi nhãn dán màu cam.
 - `[hidden]` luôn ẩn, kể cả khối có `display` riêng. Thẻ chọn tự gắn `role="tabpanel"`, `aria-controls` và hỗ trợ phím mũi tên.
+
+## 5b. Hình động tự chạy và tương tác (thêm ngày 11/12/2026)
+
+Người dùng muốn trang bớt “chỉ đọc chữ”: hình động tự chạy khi cuộn tới (kiểu video minh hoạ ngắn), và vài chỗ để bấm, kéo, chọn. Mẫu đã làm ở M1 (`#doan`: token, hỏi nhanh; `#mat-ban`: bàn có giới hạn; `#nen-giao`: xếp việc).
+
+**Hình động `[data-dong]`** (khung chung trong `ltl-cuon.js`): vào giữa màn hình thì chạy và lặp; cuộn đi thì dừng và về khung tĩnh; giảm chuyển động thì chỉ có khung tĩnh.
+- Đồng hồ nhịp: `data-buoc="N"` cho biến `--b` đi 0 → N, mỗi nhịp `data-nhip` ms (mặc định 400), đứng ở N thêm `data-nghi` nhịp (mặc định 4) rồi lặp. Khi không chạy, `--b` = `data-tinh` (mặc định N).
+- Phần tử có `style="--n:3"` (viết liền, không dấu cách) tự có `--da` = 0 trước nhịp 3, = 1 từ nhịp 3. Dùng `--da` cho `opacity`, `translate`, màu nền… kèm `transition` để mượt. Muốn “biến mất sau k nhịp” thì tự tính thêm biến (xem `.ban-dong li { --di }`).
+- `[data-dem]` bên trong hiện số nhịp hiện tại (đếm token, đếm lượt).
+- Hoạt ảnh liên tục (nhấp nháy, lắc) chỉ khai báo dưới `.dang-chay`, để cuộn đi là dừng.
+- **Khung tĩnh phải tự đọc được ý**: chọn `data-tinh` là khung nói rõ nhất. Đặt `style="--b:N"` trên khối để không có JS vẫn đúng.
+- Khối hình động: `<figure class="hinh-dong" … role="img" aria-label="nói ý của hình">` với phần vẽ `aria-hidden="true"` và một `figcaption` ngắn. Nếu hình nằm trong khung có sẵn (ví dụ `.tranh .ve` đã `aria-hidden`), chữ bên cạnh phải nói được ý.
+- Mỗi hình một ý, 4–12 nhịp, chu kỳ 4–8 giây, ít phần tử, chữ trong hình ≥ 13px. Phần tử chưa tới lượt để `opacity: 0` (công cụ đo bỏ qua chữ trong suốt), không đặt tuyệt đối đè lên chữ.
+- Có sẵn: `.token-hang` + `.token-dem` (câu tách thành token, đếm), `.ban-dong` (bàn chứa `--cho` tờ, tự còn 2 tờ khi bàn hẹp dưới 300px; tờ cũ bị đẩy ra bên trái) + `p.quen` đặt trong `.ban-dong` sau `ol` (hiện khi đã có tờ bị đẩy ra).
+
+**Hỏi nhanh `[data-hoi]`**: `.hoi-nhanh` > `.hoi-cau` + `.hoi-chon` > `button[data-giai]` (đáp án đúng thêm `data-dung`) + `p.phan-hoi`. Bấm là báo ngay “Đúng rồi. / Chưa đúng.” kèm lời giải; bấm lại được. Dùng cho câu hỏi kiểm hiểu, chọn mô hình theo việc, chọn cách làm.
+
+**Xếp loại `[data-xep]`**: `.xep.hoi-nhanh` > `.hoi-cau`, `.xep-kho` > `button[data-vao="khoa"][data-giai="giải thích khi xếp sai"]`, `.xep-thung` > `.o-thung` (`--c` màu nền) > `button[data-thung="khoa"]` + `.trong-thung`, rồi `.xep-chan` > `p.phan-hoi` + `button.nut-phu[data-xep-lai]`. Kéo bằng chuột/ngón tay, hoặc bấm thẻ rồi bấm ô (bàn phím dùng được). 5–8 thẻ, 2–3 ô.
+
+**Mở đáp án**: `<details class="mo-dap"><summary>Câu hỏi</summary>…</details>`.
+
+**Thanh kéo**: `<input type="range" class="keo">` + `<output>`; phần tính toán viết trong `<script>` của trang, nhãn đọc được bằng `aria-valuetext` nếu giá trị là chữ. Chỉ dùng số có trong nội dung nguồn; số minh hoạ phải ghi “minh hoạ”.
+
+**Trước / sau**: `.truoc-sau` có sẵn; muốn bấm để đổi thì dùng `[data-tab]` hai thẻ “Trước”, “Sau”.
+
+Nguyên tắc: mỗi trang 2–4 chỗ tương tác hoặc hình động, đặt ở ý chính, thay cho khối tĩnh cùng ý khi được (không làm trang dài thêm nhiều). Không chép mã, hình, minh hoạ của trang tham khảo (nhatanh.ai dùng video MP4 dựng sẵn, lặp, tắt tiếng); ở đây làm bằng HTML/CSS cho nhẹ và sửa chữ được.
 
 ## 6. Ví dụ dùng trong bài
 
@@ -122,7 +148,7 @@ Lưu ý khi viết phần riêng của trang:
 ## 7. Cấu trúc một trang module
 
 1. Đầu trang (`.dau-trang`): logo dẫn về `index.html`, 3–4 liên kết chương, nhãn “Mx · Tên”.
-2. Mở đầu (`.mo-dau`): h1 `.khong-lo` có mascot chèn giữa chữ, 1 câu tóm, nút “Bắt đầu”, Líp lớn + 1 lời thoại.
+2. Mở đầu (`.mo-dau`): h1 `.khong-lo` có đầu Líp chèn **sau một từ trọn vẹn** (`Hoá&nbsp;<span class="chen">…</span>`), **không bao giờ thay một chữ cái** (người đọc thấy “VIDE” thay vì “VIDEO”), 1 câu tóm, nút “Bắt đầu”, Líp lớn + 1 lời thoại.
 3. 8–12 phần nội dung, xen nền giấy và nền dải màu, mỗi phần một hình minh hoạ chính.
 4. Ít nhất **một thứ để bấm** gắn với ý chính của module (M1: công thức kết quả).
 5. Hiểu lầm (thẻ lật) nếu nội dung có.
@@ -138,6 +164,8 @@ NP="$(npm root -g)/@playwright/cli/node_modules" node visual/kiem-tra/bo-cuc.mjs
 ```
 
 Công cụ đo 7 bề rộng (1440 đến 360px), mỗi bề rộng hai lượt (như mở ra, và mở hết tab ẩn), báo: nét chữ đè nét chữ (tính theo dấu tiếng Việt thật), mascot hoặc nhãn đè chữ, chữ tràn khung, một tiếng đứng một mình ở dòng cuối. Phải bằng 0 hết. Thêm `DONG=1` để in từng dòng của mọi tiêu đề nhiều dòng, rồi đọc và nối các từ bị tách.
+
+Từ 11/12/2026 công cụ đo báo thêm loại **cắt**: chữ hoặc hình trong tiêu đề bị khung `overflow: hidden/clip` hay mép màn hình cắt mất một phần (khung cuộn được thì bỏ qua). Dòng kết quả sạch: `đè 0 · vật 0 · tràn 0 · cắt 0 · mồ côi 0`. Ở 320px một số trang (M4, M5) còn tràn nhẹ; chuẩn tối thiểu là 360px.
 
 Nối từ ghép: `python visual/kiem-tra/noi-tu.py visual/cuon/<trang>.html`. Script giữ một danh sách từ ghép hay bị tách (công cụ, tự động hoá, báo cáo…), thay dấu cách giữa chúng bằng `&nbsp;`, bỏ qua thẻ, `<script>`, `<style>`, chạy lại nhiều lần vẫn an toàn. Gặp từ mới bị tách thì thêm vào danh sách `CUM`. Sau khi nối phải đo lại: chữ nối dài có thể tràn ô hẹp, khi đó cho xuống dòng có chủ ý (`<br>`) hoặc rút gọn chữ.
 

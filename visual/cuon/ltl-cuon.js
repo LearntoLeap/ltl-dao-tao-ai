@@ -163,6 +163,97 @@
   /* ---------- thẻ lật ---------- */
   $$('.lat').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
 
+  /* ---------- hình động [data-dong]: chạy khi vào giữa màn hình, lặp lại, cuộn đi thì dừng và về đầu.
+     Hoạt ảnh chỉ khai báo dưới .dang-chay; khung tĩnh (không có lớp này) phải là khung đọc được ý. Giảm chuyển động: giữ khung tĩnh. ---------- */
+  /* Đồng hồ nhịp: data-buoc="N" thì khi chạy, --b tăng 0 → N mỗi data-nhip ms (mặc định 400), đứng ở N thêm data-nghi nhịp (mặc định 4) rồi lặp.
+     CSS so --b với số thứ tự --n của từng phần tử (xem [style*="--n:"] trong ltl-cuon.css). Khi không chạy, --b = data-tinh (mặc định N: khung cuối).
+     [data-dem] bên trong hiện số nhịp hiện tại (counter() của CSS không tự vẽ lại khi --b đổi). */
+  const khungTinh = el => el.dataset.tinh ?? el.dataset.buoc ?? 0;
+  const datB = (el, b) => { el.style.setProperty('--b', b); $$('[data-dem]', el).forEach(x => { x.textContent = b; }); };
+  const dongHo = new Map();
+  $$('[data-dong]').forEach(el => datB(el, khungTinh(el)));
+  if (!giam) {
+    const dong = new IntersectionObserver(es => es.forEach(e => {
+      const el = e.target;
+      el.classList.toggle('dang-chay', e.isIntersecting);
+      clearInterval(dongHo.get(el));
+      if (e.isIntersecting && el.dataset.buoc) {
+        const n = +el.dataset.buoc, vong = n + 1 + +(el.dataset.nghi ?? 4);
+        let b = 0; datB(el, 0);
+        dongHo.set(el, setInterval(() => { b = (b + 1) % vong; datB(el, Math.min(b, n)); }, +(el.dataset.nhip || 400)));
+      } else datB(el, khungTinh(el));
+    }), { rootMargin: '-15% 0px -15% 0px' });
+    $$('[data-dong]').forEach(el => dong.observe(el));
+  }
+
+  /* ---------- hỏi nhanh [data-hoi]: các button[data-giai] (đáp án đúng có thêm data-dung), .phan-hoi để báo ngay ---------- */
+  $$('[data-hoi]').forEach(h => {
+    const nut = $$('button[data-giai]', h), bao = $('.phan-hoi', h);
+    if (bao) { bao.setAttribute('aria-live', 'polite'); bao.setAttribute('role', 'status'); }
+    nut.forEach(b => {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        const dung = b.hasAttribute('data-dung');
+        nut.forEach(x => { x.classList.remove('chon-dung', 'chon-sai'); x.setAttribute('aria-pressed', x === b); });
+        b.classList.add(dung ? 'chon-dung' : 'chon-sai');
+        h.dataset.kq = dung ? 'dung' : 'sai';
+        if (bao) bao.textContent = (dung ? 'Đúng rồi. ' : 'Chưa đúng. ') + b.dataset.giai;
+      });
+    });
+  });
+
+  /* ---------- xếp loại [data-xep]: thẻ button[data-vao] kéo vào (hoặc bấm thẻ rồi bấm) ô button[data-thung].
+     Đúng ô: thẻ nằm lại trong ô. Sai ô: thẻ quay về, .phan-hoi giải thích (data-giai). [data-xep-lai] để làm lại. ---------- */
+  $$('[data-xep]').forEach(x => {
+    const the = $$('button[data-vao]', x), thung = $$('button[data-thung]', x), bao = $('.phan-hoi', x), kho = the[0]?.parentElement;
+    if (!kho) return;
+    if (bao) { bao.setAttribute('aria-live', 'polite'); bao.setAttribute('role', 'status'); }
+    let dangChon = null;
+    const chon = t => { dangChon = t; the.forEach(k => k.setAttribute('aria-pressed', k === t)); x.classList.toggle('xep-dang-chon', !!t); };
+    const bo = (t, o) => {
+      const dung = t.dataset.vao === o.dataset.thung;
+      if (dung) {
+        $('.trong-thung', o.parentElement).append(t); t.disabled = true; t.classList.add('da-xep');
+        const con = the.filter(k => !k.disabled).length;
+        if (bao) bao.textContent = con ? `Đúng: “${t.textContent.trim()}” → ${o.dataset.ten || o.textContent.trim()}. Còn ${con} thẻ.` : 'Xong! Bạn xếp đúng hết.';
+      } else {
+        t.classList.remove('lac'); void t.offsetWidth; t.classList.add('lac');
+        if (bao) bao.textContent = `Chưa đúng: ${t.dataset.giai || 'thử ô còn lại.'}`;
+      }
+      chon(null);
+    };
+    the.forEach(t => {
+      t.setAttribute('aria-pressed', 'false');
+      t.addEventListener('click', () => { if (!t.dataset.vuaKeo) chon(dangChon === t ? null : t); delete t.dataset.vuaKeo; });
+      // kéo bằng chuột hoặc ngón tay: bóng thẻ đi theo, thả lên ô nào thì bỏ vào ô đó
+      t.addEventListener('pointerdown', e => {
+        if (t.disabled || e.button > 0) return;
+        const x0 = e.clientX, y0 = e.clientY; let bong = null;
+        const di = m => {
+          if (!bong && Math.hypot(m.clientX - x0, m.clientY - y0) < 8) return;
+          if (!bong) { bong = t.cloneNode(true); bong.className = t.className + ' bong-keo'; bong.removeAttribute('id'); bong.setAttribute('aria-hidden', 'true'); document.body.append(bong); t.classList.add('dang-keo'); }
+          bong.style.left = m.clientX + 'px'; bong.style.top = m.clientY + 'px';
+          thung.forEach(o => { const r = o.getBoundingClientRect(); o.classList.toggle('sap-tha', m.clientX > r.left && m.clientX < r.right && m.clientY > r.top && m.clientY < r.bottom); });
+        };
+        const tha = m => {
+          removeEventListener('pointermove', di); removeEventListener('pointerup', tha); removeEventListener('pointercancel', tha);
+          if (!bong) return;
+          bong.remove(); t.classList.remove('dang-keo'); t.dataset.vuaKeo = '1'; setTimeout(() => delete t.dataset.vuaKeo, 60);
+          const o = thung.find(q => q.classList.contains('sap-tha')); thung.forEach(q => q.classList.remove('sap-tha'));
+          if (o && m.type === 'pointerup') bo(t, o);
+        };
+        addEventListener('pointermove', di); addEventListener('pointerup', tha); addEventListener('pointercancel', tha);
+      });
+    });
+    thung.forEach(o => o.addEventListener('click', () => {
+      if (dangChon) bo(dangChon, o); else if (bao) bao.textContent = 'Chọn một thẻ trước, rồi bấm ô muốn bỏ vào.';
+    }));
+    $('[data-xep-lai]', x)?.addEventListener('click', () => {
+      the.forEach(t => { t.disabled = false; t.classList.remove('da-xep', 'lac'); kho.append(t); });
+      chon(null); if (bao) bao.textContent = '';
+    });
+  });
+
   /* ---------- M1: bàn phím đoán chữ ---------- */
   const bp = $('.ban-phim');
   if (bp && !giam) {
